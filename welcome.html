@@ -71,7 +71,7 @@ a.btn{text-decoration:none}
 
   <section class="step on" data-req="Business">
     <h1 class="q">You're in. Let's get you live.</h1>
-    <p class="hint">Three quick things, about two minutes. Your site is already built, so this is just access. First, which business?</p>
+    <p class="hint">A few quick things, about three minutes. Your site is already built, so this is just access and setup. First, which business?</p>
     <div class="field"><input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization"></div>
   </section>
 
@@ -99,6 +99,28 @@ a.btn{text-decoration:none}
     </div>
   </section>
 
+  <section class="step" data-req="Phone choice">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Which number should customers text?</h2>
+    <p class="hint">Review requests and replies go out by text. Keeping your number is usually best: calls stay with your phone company, texts run through us.</p>
+    <input type="hidden" name="Phone choice">
+    <div class="chips" data-for="Phone choice">
+      <button class="chip" type="button" data-more>Keep my current number</button><button class="chip" type="button">Give me a new local number</button>
+    </div>
+    <div class="more"><input name="Business phone" data-need type="tel" aria-label="Your business number" placeholder="(612) 555-0100" autocomplete="tel"></div>
+  </section>
+
+  <section class="step" data-req="Legal name,Address">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Texting registration</h2>
+    <p class="hint">Phone carriers require this before any business can text customers. It's the same info on your tax papers, and it stays private.</p>
+    <div class="field">
+      <input name="Legal name" aria-label="Legal business name" placeholder="Legal name (e.g. Smith Electric LLC)" autocomplete="organization">
+      <input name="EIN" aria-label="EIN" placeholder="EIN (skip if none)" inputmode="numeric">
+      <input name="Address" aria-label="Business address" placeholder="Address, city, state, ZIP" autocomplete="street-address">
+    </div>
+  </section>
+
   <section class="step" data-req="Past customers">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Past customers to ask for reviews?</h2>
@@ -108,6 +130,16 @@ a.btn{text-decoration:none}
       <button class="chip" type="button" data-more>I'll paste them here</button><button class="chip" type="button">I'll email a file</button><button class="chip" type="button">No list</button>
     </div>
     <div class="more"><textarea name="Customer list" data-need aria-label="Past customers" placeholder="Jane Smith, 612-555-0100&#10;Mike Lee, mike@email.com"></textarea></div>
+  </section>
+
+  <section class="step" data-req="Photos">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Any recent job photos?</h2>
+    <p class="hint">Five to ten photos of real jobs make your Google profile and site stand out. Text or email them to everett@veloclose.com.</p>
+    <input type="hidden" name="Photos">
+    <div class="chips" data-for="Photos">
+      <button class="chip" type="button">I'll send some</button><button class="chip" type="button">Use what's on Google</button>
+    </div>
   </section>
 
   <div class="act" id="act"><button class="btn" id="next" type="submit">Next</button><span class="key" id="key">or press Enter</span></div>
@@ -150,6 +182,7 @@ function ok(){
   const s=steps[i],req=(s.dataset.req||'').split(',').filter(Boolean);
   for(const n of req){if(!val(n)){err.textContent=f.elements[n].type==='hidden'?'Pick one to keep going.':'Please fill this in.';return false}}
   for(const x of s.querySelectorAll('.more.on [data-need]'))if(!x.value.trim()){err.textContent='Please fill this in.';x.focus();return false}
+  if(s.contains(f.elements.EIN)&&val('EIN')&&val('EIN').replace(/\D/g,'').length!==9){err.textContent="An EIN is 9 digits. Leave it blank if you don't have one.";return false}
   return true;
 }
 function go(){if(!ok())return;if(i<steps.length-1)show(i+1);else send()}
@@ -167,8 +200,12 @@ async function send(){
     'Business name':val('Business'),
     'Google Manager invite':val('Google access'),
     'Domain':dom,
+    'Phone':val('Phone choice')+(val('Business phone')?': '+val('Business phone'):''),
+    'Texting registration (A2P)':'Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address'),
     'Past customers':val('Past customers')==="I'll paste them here"?val('Customer list'):val('Past customers'),
-    'Status':'paid, ready to set up (Everett)'
+    'Photos':val('Photos'),
+    'Owner cell for lead alerts':'phone they gave at Stripe checkout',
+    'Status':'paid, ready to set up (Everett). Submit A2P today'
   };
   next.disabled=true;next.textContent='Sending...';
   try{
@@ -183,7 +220,7 @@ async function send(){
   }
 }
 f.elements.Business.focus();
-console.assert(steps.length===4,'4 questions');
+console.assert(steps.length===7,'7 questions');
 </script>
 </body>
 </html>
