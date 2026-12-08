@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23f2f2ef%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VeloClose</title>
+<meta name="claude:search" content="A dark one-page website for VeloClose, a service that gets local service businesses more Google reviews, a better website and instant replies to new customers. Each section fills one screen: a headline beside a realistic phone lock screen filling with a new five-star review, an answered enquiry and a quote request; each fix drawn as a working example; a search list where an example plumber climbs to first; how it works; questions; and a closing call to get a free website.">
+<meta name="description" content="VeloClose gets local service businesses more Google reviews, a better website and an instant reply to every new customer. See your free website first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, plain-spoken and sure of itself, like leftclick.ai, written for owners of trades businesses
+   IDEA the owner's phone on a good day: a review lands, a late enquiry is already answered, a quote request comes in
+   PICTURE a realistic phone lock screen filling with those notifications, whole and in view on the first screen
+   COLOUR graphite ground #0f1012, raised surfaces #17191c, warm white ink, success green #34c47c, star gold #f5b301
+   TYPE Figtree 600 for headlines, Figtree 400 for text, Figtree 300 for the lock-screen clock
+   LAYOUT every section is one screen tall so only one is in view; laptop hero: words left, phone right, trades strip under the second screen */
+:root{color-scheme:dark;--bg:#0f1012;--surf:#17191c;--surf2:#1f2226;--ink:#f2f2ef;--mute:#9ba0a6;--line:#2a2d32;--green:#34c47c;--gtint:rgba(52,196,124,.13);--gold:#f5b301;--navh:70px;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:var(--navh)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Figtree",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;width:100%}
+/* one section = one screen */
+.sec{min-height:calc(100svh - var(--navh));display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7vh,80px) max(var(--gut),env(safe-area-inset-right,0px)) clamp(40px,7vh,80px) max(var(--gut),env(safe-area-inset-left,0px));scroll-snap-align:start;position:relative}
+h1{font-size:clamp(42px,5.2vw,72px);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance}
+h3{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0 0 10px}
+.lead{font-size:19px;color:var(--mute);max-width:32em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:#0f1012;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .2s ease,background .2s}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;height:var(--navh);display:flex;align-items:center;padding:0 var(--gut);background:rgba(15,16,18,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.logo{font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px;justify-self:start}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:30px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.nav .btn{justify-self:end;min-height:42px;padding:0 20px;font-size:15px}
+/* hero */
+.hero>.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;}
+.hero .lead{margin-top:24px}
+.act{margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.act small{font-size:15px;color:var(--mute)}
+.stage{position:relative;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;width:min(110%,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(52,196,124,.12),transparent)}
+/* the phone */
+.phone{position:relative;width:clamp(250px,calc((100svh - var(--navh) - 130px) * .466),300px);aspect-ratio:9/19.3;border-radius:52px;padding:4px;background:linear-gradient(145deg,#5a5f66,#26292d 30%,#3b3f45 60%,#1a1c1f);box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 20px 40px -20px rgba(0,0,0,.6)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#33363b}
+.phone::before{left:-3px;top:22%;height:9%;box-shadow:0 70px 0 #33363b}
+.phone::after{right:-3px;top:28%;height:14%}
+.bezel{height:100%;border-radius:48px;background:#000;padding:8px}
+.screen{position:relative;height:100%;border-radius:41px;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 70% at 80% 0%,#2b4d5a 0%,transparent 60%),radial-gradient(110% 80% at 0% 100%,#3a2f4f 0%,transparent 60%),linear-gradient(180deg,#152029,#0b0f14)}
+.status{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;font-size:13px;font-weight:600}
+.status svg{height:11px}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:31%;height:27px;border-radius:16px;background:#000}
+.lock{margin-top:16px;opacity:.9}
+.lock svg{width:12px;height:15px;display:block}
+.date{font-size:15px;font-weight:500;margin-top:8px;opacity:.85}
+.clock{font-size:clamp(64px,8vh,80px);font-weight:300;letter-spacing:-.03em;line-height:1;margin-top:2px}
+.notes{width:100%;padding:0 10px;margin-top:22px;display:grid;gap:7px}
+.note{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:rgba(255,255,255,.68);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#0d0e10;border-radius:20px;padding:11px 13px;font-size:13px;line-height:1.3}
+.note .app{display:flex;justify-content:space-between;color:rgba(0,0,0,.5);font-size:11.5px;margin-bottom:1px}
+.note b{display:block;font-weight:600;font-size:13.5px}
+.note p{color:#26292c}
+.ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.ico svg{width:18px;height:18px}
+.i-star{background:linear-gradient(#ffc93d,#f0a500)}
+.i-msg{background:linear-gradient(#45d483,#1f9a5c)}
+.i-web{background:linear-gradient(#3b3f45,#16181b)}
+.dock{width:100%;margin-top:auto;display:flex;justify-content:space-between;padding:6px 34px 0}
+.dock span{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
+.dock svg{width:17px;height:17px}
+.homebar{width:36%;height:5px;border-radius:3px;background:rgba(255,255,255,.85);margin:12px 0 8px}
+.anim .note{opacity:0;transform:translateY(-12px) scale(.97)}
+.anim .note.in{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+/* trades strip, under the second screen's statement */
+.trades{margin-top:clamp(40px,8vh,72px);padding-top:24px;border-top:1px solid var(--line);display:flex;align-items:center;gap:32px;font-size:17px;font-weight:500;color:var(--mute)}
+.trades .lab{flex:none;color:var(--ink)}
+.mq{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .track{display:flex;gap:40px;width:max-content;animation:mq 40s linear infinite}
+.mq span{white-space:nowrap}
+.mq .more{color:var(--green)}
+.mq:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 20px))}}
+/* statement */
+.state h2{font-size:clamp(38px,5.6vw,80px);letter-spacing:-.04em;line-height:1.02;max-width:14em}
+.state .lead{margin-top:28px;font-size:21px}
+/* fixes */
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:stretch;min-height:min(600px,calc(100svh - var(--navh) - 120px));background:var(--surf);border-radius:28px;box-shadow:inset 0 0 0 1px var(--line);padding:clamp(14px,1.6vw,20px)}
+.fix.flip .txt{order:2}
+.txt{padding:clamp(14px,3vw,40px);align-self:center}
+.was{font-size:16px;color:var(--mute);margin-bottom:18px;padding-left:14px;border-left:2px solid var(--line)}
+.txt>p:last-child{font-size:18px;color:#c9ccd0}
+.pic{background:var(--bg);border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.bub{max-width:84%;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.4}
+.bub small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.bub.out{align-self:flex-end;background:var(--ink);color:#121417;border-bottom-right-radius:6px}
+.bub.out small{color:#5c6166}
+.bub.in{align-self:flex-start;background:var(--surf2);border-bottom-left-radius:6px}
+.rev{border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;background:var(--surf)}
+.rev b{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:2px}
+.rev b span{font-weight:400;color:var(--mute);font-size:13px}
+.stars{color:var(--gold);letter-spacing:1px}
+.tag{align-self:center;font-size:14px;font-weight:600;color:var(--green);background:var(--gtint);border-radius:999px;padding:6px 14px}
+.sites{position:relative;height:290px}
+.old,.new{position:absolute;border-radius:14px;overflow:hidden}
+.old{left:0;top:0;width:62%;background:#d9d9d4;color:#77797c}
+.old .in{padding:18px;font-family:"Times New Roman",serif}
+.old h5{margin:0 0 6px;font-size:20px;color:#6b5f8a;text-decoration:underline}
+.old p{font-size:13px}
+.new{right:0;bottom:0;width:72%;background:#fff;color:#121417;box-shadow:0 24px 48px -20px rgba(0,0,0,.7)}
+.lbl{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#c4c4be;color:#4a4d50;font-family:"Figtree",sans-serif;margin-bottom:10px}
+.site .bar{display:flex;gap:5px;align-items:center;padding:9px 12px;border-bottom:1px solid #e4e4e0;font-size:13px;color:#6b7075}
+.site .bar i{width:8px;height:8px;border-radius:50%;background:#d9d9d4;flex:none}
+.site .bar span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site .bar .lbl{flex:none;margin:0 0 0 auto;background:#121417;color:#fff}
+.site .in{padding:20px}
+.site h4{margin:0 0 6px;font-size:23px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.site p{font-size:14px;color:#5c6166}
+.site .ctas{display:flex;gap:8px;margin-top:14px}
+.site .ctas span{background:#121417;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500}
+.site .ctas span+span{background:#e8f5ee;color:#14804a}
+/* ranking */
+.rank{background:var(--surf);border-block:1px solid var(--line)}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap}
+.rhead h2{max-width:13em}
+.toggle{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.toggle button{appearance:none;border:0;background:none;color:var(--mute);font:600 15px "Figtree",sans-serif;min-height:42px;padding:0 22px;border-radius:999px;cursor:pointer;position:relative;z-index:1;white-space:nowrap;transition:color .3s}
+.toggle button[aria-pressed=true]{color:#0f1012}
+.knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--ink);border-radius:999px;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.toggle.after .knob{transform:translateX(100%)}
+.query{display:flex;align-items:center;gap:10px;margin-top:36px;font-size:17px;padding:14px 20px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);max-width:420px}
+.query svg{width:18px;height:18px;color:var(--mute);flex:none}
+.list{position:relative;margin-top:16px;height:calc(var(--n) * var(--rh));--rh:84px}
+.row{position:absolute;left:0;right:0;top:0;height:calc(var(--rh) - 10px);display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:center;padding:0 20px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);transition:transform .9s cubic-bezier(.6,0,.2,1),box-shadow .4s}
+.row .pos{font-size:22px;font-weight:600;color:var(--mute)}
+.row b{display:block;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rate{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mute);white-space:nowrap}
+.rate strong{color:var(--ink);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--gtint);color:var(--green);white-space:nowrap}
+.chip.no{background:var(--surf2);color:#6c7076;text-decoration:line-through}
+.row.ours{box-shadow:inset 0 0 0 2px var(--green),0 16px 32px -18px rgba(0,0,0,.8)}
+.row.ours .pos{color:var(--green)}
+.small{font-size:14px;color:var(--mute);margin-top:14px}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dashed var(--line)}
+.step{position:relative;padding-top:44px}
+.step::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.step:last-child::before{background:var(--green);border-color:var(--green)}
+.when{font-size:15px;font-weight:600;color:var(--green);margin-bottom:8px}
+.step p{color:var(--mute)}
+/* faq */
+.faqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,96px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:19px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--mute);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:24px;max-width:38em}
+/* close: centred ask, the green light fades out well inside the section */
+.close{text-align:center;background:var(--surf);border-top:1px solid var(--line);padding-bottom:0;overflow:hidden}
+.close::before{content:"";position:absolute;left:50%;top:46%;width:min(900px,120vw);aspect-ratio:1.6;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(52,196,124,.14),transparent)}
+.close>.wrap:first-child{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.close h2{font-size:clamp(40px,6vw,76px);letter-spacing:-.035em}
+.close .lead{margin:20px auto 36px}
+.close small{display:block;margin-top:16px;font-size:15px;color:var(--mute)}
+.foot{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:26px 0;margin-top:40px}
+.foot a{text-decoration:none}
+@media(max-height:760px){.hero{padding-top:28px}.hero .lead{margin-top:18px}.act{margin-top:28px}.clock{font-size:54px}.lock{margin-top:10px}.note{padding:8px 11px;font-size:12.5px}.note b{font-size:13px}.notes{gap:6px}.dock span{width:36px;height:36px}.homebar{margin:9px 0 7px}}
+@media(max-width:980px){.links{display:none}.nav .wrap{grid-template-columns:1fr auto}.fix,.faqs{grid-template-columns:1fr}.fix.flip .txt{order:0}.steps{grid-template-columns:1fr;gap:40px}.steps::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}.step{padding:0 0 0 44px}}
+@media(max-width:760px){.hero>.wrap{grid-template-columns:1fr;gap:56px;padding-top:24px}.hero .copy{min-height:calc(100svh - var(--navh) - 80px);display:flex;flex-direction:column;justify-content:center}.phone{width:280px}}
+@media(max-width:600px){.list{--rh:90px}.row{grid-template-columns:24px minmax(0,1fr);gap:2px 10px;padding:0 14px;align-content:center}.row b{font-size:17px}.rate{font-size:14px}.chip{font-size:12px;padding:4px 9px}.query{margin-top:22px;padding:12px 18px}.sec.rank{padding-block:28px}.row .chips{grid-column:2;justify-content:flex-start}.toggle{width:100%}.nav .btn{padding:0 16px}.logo{font-size:19px}.sites{height:280px}.old{width:80%}.new{width:85%}.act .btn{width:100%}.trades{gap:20px}.phone{width:270px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-snap-type:none}.mq .track{animation:none;flex-wrap:wrap;width:auto;gap:10px 32px}.mq [aria-hidden]{display:none}.mq{-webkit-mask-image:none;mask-image:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#f2f2ef" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>VeloClose</a>
+  <nav class="links" aria-label="Sections"><a href="#fixes">What we do</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+  <a class="btn" href="mailto:everett@veloclose.com?subject=Free%20website">Get your free website</a>
+</div></header>
+
+<section class="sec hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Be the business they call first.</h1>
+      <p class="lead">More Google reviews, a better website and an instant reply to every new customer. We set it up, it runs on its own.</p>
+      <div class="act">
+        <a class="btn" href="mailto:everett@veloclose.com?subject=Free%20website">Get your free website</a>
+      </div>
+    </div>
+
+    <div class="stage" role="img" aria-label="Example: a plumber's phone lock screen showing a new review, an enquiry answered in 3 seconds and a quote request">
+      <div class="phone"><div class="bezel"><div class="screen" id="screen">
+        <div class="isl"></div>
+        <div class="status"><span>9:41</span><span><svg viewBox="0 0 54 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/><path d="M27 3.2a8 8 0 0 1 10 0l-1.3 1.4a6 6 0 0 0-7.4 0zM29.4 5.8a4.4 4.4 0 0 1 5.2 0L32 8.6z"/><rect x="40.5" y=".5" width="11" height="10" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="42" y="2" width="8" height="7" rx="1.8"/><rect x="52.3" y="3.6" width="1.4" height="3.8" rx=".7" opacity=".5"/></svg></span></div>
+        <div class="lock"><svg viewBox="0 0 12 15" fill="#fff"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="1.6"/><rect y="6" width="12" height="9" rx="2.2"/></svg></div>
+        <div class="date">Tuesday, December 8</div>
+        <div class="clock">9:41</div>
+        <div class="notes">
+          <div class="note"><span class="ico i-star"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></span><div><div class="app"><span>Google Business</span><span>now</span></div><b>New 5-star review</b><p>Dana R.: "Showed up fast and fixed it right."</p></div></div>
+          <div class="note"><span class="ico i-msg"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4.5A2.5 2.5 0 015.5 2h9A2.5 2.5 0 0117 4.5v7a2.5 2.5 0 01-2.5 2.5H8l-4 3.5V14h-.5A.5.5 0 013 13.5z"/></svg></span><div><div class="app"><span>Messages</span><span>9:38</span></div><b>Answered in 3 sec</b><p>"Water heater leaking. Tomorrow?"</p></div></div>
+          <div class="note"><span class="ico i-web"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.4 2.2 12.6 0 15M10 2.5c-2.2 2.4-2.2 12.6 0 15"/></svg></span><div><div class="app"><span>Website</span><span>9:27</span></div><b>Quote request</b><p>Mark T.: bathroom repipe</p></div></div>
+        </div>
+        <div class="dock"><span><svg viewBox="0 0 20 20" fill="#fff"><path d="M6.5 2h7v3.2L12 8v8.5a2 2 0 0 1-4 0V8L6.5 5.2z"/></svg></span><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h2l1.5-2h3L13 5h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="10.5" r="3"/></svg></span></div>
+        <div class="homebar"></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec state" id="fixes"><div class="wrap">
+  <h2>Good work isn't what wins the job. Being found and answering first is.</h2>
+  <p class="lead">Most owners are too busy doing the work to keep up with reviews, a website and replies. We handle all three.</p>
+  <div class="trades" aria-label="Who it's for"><span class="lab">Built for</span><div class="mq"><div class="track" id="track"></div></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="fix">
+    <div class="txt">
+      <p class="was">Happy customers never get asked for a review, so you sit at 11 while the next guy has 140.</p>
+      <h3>More Google reviews</h3>
+      <p>The moment a job is done, your customer gets a short text with a link to review you. Every job, automatically.</p>
+    </div>
+    <div class="pic" role="img" aria-label="A review request text and the five-star review that comes back">
+      <div class="bub out"><small>Text to customer, after the job</small>Thanks for choosing Northside Plumbing! Would you leave us a quick review? It really helps.</div>
+      <div class="bub in">Of course, happy to!</div>
+      <div class="rev"><b>Dana R.<span>Google review, just now</span></b><span class="stars">★★★★★</span> Showed up within an hour and fixed it right.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="fix flip">
+    <div class="txt">
+      <p class="was">No website, or one from 2012, so people can't tell if you're real.</p>
+      <h3>A website that looks the part</h3>
+      <p>We build a clean site from your services and your best reviews, with big call and quote buttons. We host it and keep it up to date.</p>
+    </div>
+    <div class="pic" role="img" aria-label="An old outdated website behind a clean new one">
+      <div class="sites">
+        <div class="old"><div class="in"><span class="lbl">Before</span><h5>Northside Plumbing Inc.</h5><p>Welcome to our web site! Page under construction. Call for more info.</p></div></div>
+        <div class="new site">
+          <div class="bar"><i></i><i></i><i></i><span>northsideplumbing.com</span><span class="lbl">After</span></div>
+          <div class="in"><h4>Fast, honest plumbing on the north side.</h4><p>Leaks, water heaters and drains. Same-day service.</p><div class="ctas"><span>Call now</span><span>Get a quote</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="fix">
+    <div class="txt">
+      <p class="was">A message comes in at 9 pm, you see it at 7 am, and they've already booked someone else.</p>
+      <h3>An instant reply, every time</h3>
+      <p>Every new enquiry from your website or Google gets a friendly reply in seconds, day or night, and you get a ping with the details.</p>
+    </div>
+    <div class="pic" role="img" aria-label="A late enquiry answered in three seconds">
+      <div class="bub in"><small>New enquiry, 9:52 pm</small>Water heater is leaking. Can someone come tomorrow?</div>
+      <span class="tag">Answered in 3 seconds</span>
+      <div class="bub out">Hi, thanks for reaching out to Northside! We can come tomorrow morning. What time works for you?</div>
+      <div class="bub in">8am would be perfect</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec rank"><div class="wrap">
+  <div class="rhead">
+    <h2>Same business. Same work. Now first on the list.</h2>
+    <div class="toggle" id="tg"><span class="knob"></span><button type="button" aria-pressed="false" data-v="0">Before</button><button type="button" aria-pressed="true" data-v="1">With VeloClose</button></div>
+  </div>
+  <div class="query"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>plumber near me</div>
+  <div class="list" id="list" aria-live="polite"></div>
+  <p class="small">Example search with made-up businesses. Reviews, a real website and fast replies are what customers compare.</p>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <h2>See it before you decide anything.</h2>
+  <div class="steps">
+    <div class="step"><p class="when">Today</p><h3>We build your website</h3><p>From your services and your best reviews. You get the link the same day.</p></div>
+    <div class="step"><p class="when">When you're ready</p><h3>You take a look</h3><p>Like it? We switch everything on. Don't? You owe nothing.</p></div>
+    <div class="step"><p class="when">Every day after</p><h3>It runs on its own</h3><p>Review texts after every job, instant replies, your Google profile kept fresh. You keep working.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap faqs">
+  <h2>Questions owners ask.</h2>
+  <div>
+    <details open><summary>Is the website really free?</summary><p>Yes. We build it and send you the link. If you want to keep it and switch on the rest, we'll talk. If not, you owe nothing.</p></details>
+    <details><summary>I already have a good website.</summary><p>Keep it. We add the review texts and the instant replies, and clean up your Google profile.</p></details>
+    <details><summary>What do I have to do?</summary><p>About ten minutes, once: give us helper access to your Google profile and send a list of past customers if you have one. Then keep doing jobs.</p></details>
+    <details><summary>Will I be number one on Google?</summary><p>Nobody can honestly promise that. We do the work Google rewards: a complete profile, more reviews, replies to reviews and a real website.</p></details>
+    <details><summary>Who owns everything?</summary><p>You do. Your Google profile and website address stay in your name. No contract.</p></details>
+  </div>
+</div></section>
+
+<section class="sec close">
+  <div class="wrap">
+    <h2>See your free website first.</h2>
+    <p class="lead">Send your business name and city. We'll build it and send you the link, usually the same day.</p>
+    <a class="btn" href="mailto:everett@veloclose.com?subject=Free%20website">Get your free website</a>
+    <small>or email everett@veloclose.com</small>
+  </div>
+  <footer class="wrap foot"><span>© 2026 VeloClose LLC</span><a href="mailto:everett@veloclose.com">everett@veloclose.com</a></footer>
+</section>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+// trades strip: list twice so the loop is seamless; the copy is hidden from screen readers
+const trades=['Plumbers','Electricians','HVAC','Roofers','Landscapers','Cleaners','Painters','Garage doors','Pest control','Fencing','Remodelers','Movers','Pool service','Tree service','Concrete','Flooring','Handymen','Pressure washing'];
+const one=trades.map(t=>`<span>${t}</span>`).join('')+'<span class="more">and more</span>';
+document.getElementById('track').innerHTML=`<div style="display:contents">${one}</div><div style="display:contents" aria-hidden="true">${one}</div>`;
+
+// hero: notifications land one by one on load, newest on top (the page's one orchestrated moment)
+const screen=document.getElementById('screen'),notes=[...screen.querySelectorAll('.note')];
+if(!still){screen.classList.add('anim');notes.forEach((n,k)=>setTimeout(()=>n.classList.add('in'),600+k*700))}
+
+// search list: only Northside changes between the two states (example data)
+const biz=[
+  {n:'Northside Plumbing',ours:true,b:{r:3.9,c:11,web:false,fast:false},a:{r:4.9,c:87,web:true,fast:true}},
+  {n:'Apex Plumbing & Drain',b:{r:4.6,c:142,web:true,fast:false}},
+  {n:'Lakeview Plumbing Co.',b:{r:4.4,c:63,web:true,fast:false}},
+  {n:'Ridge Rooter Service',b:{r:4.2,c:38,web:false,fast:false}}
+];
+const list=document.getElementById('list'),tg=document.getElementById('tg');
+list.style.setProperty('--n',biz.length);
+list.innerHTML=biz.map(()=>`<div class="row"><span class="pos"></span><div><b></b><div class="rate"><strong></strong><span class="stars"></span><span class="cnt"></span></div></div><div class="chips"></div></div>`).join('');
+const rows=[...list.children];
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+// rough customer logic: rating weighted by how many reviews back it, plus a real site and fast replies
+const score=s=>s.r*Math.log10(s.c+1)+(s.web?.6:0)+(s.fast?.6:0);
+function render(after){
+  const st=biz.map(x=>after&&x.a?x.a:x.b);
+  const order=st.map((s,i)=>i).sort((i,j)=>score(st[j])-score(st[i]));
+  const rh=parseFloat(getComputedStyle(list).getPropertyValue('--rh'));
+  order.forEach((i,k)=>{const r=rows[i],s=st[i];
+    r.classList.toggle('ours',!!biz[i].ours&&after);
+    r.style.transform=`translateY(${k*rh}px)`;
+    r.querySelector('.pos').textContent=k+1;
+    r.querySelector('b').textContent=biz[i].n;
+    r.querySelector('strong').textContent=s.r.toFixed(1);
+    r.querySelector('.stars').textContent=stars(s.r);
+    r.querySelector('.cnt').textContent=`(${s.c} reviews)`;
+    r.querySelector('.chips').innerHTML=`<span class="chip ${s.web?'':'no'}">Website</span><span class="chip ${s.fast?'':'no'}">Replies in seconds</span>`;
+  });
+  tg.classList.toggle('after',after);
+  tg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===after)));
+}
+let now=true;
+tg.querySelectorAll('button').forEach(b=>b.onclick=()=>{now=b.dataset.v==='1';render(now)});
+addEventListener('resize',()=>render(now));
+render(true);
+if(!still){
+  const seen=new IntersectionObserver(e=>{if(e[0].isIntersecting){seen.disconnect();render(false);setTimeout(()=>{now=true;render(true)},1700)}},{threshold:.6});
+  seen.observe(list);
+}
+console.assert(score(biz[0].a)>Math.max(...biz.slice(1).map(x=>score(x.b))),'Northside should rank first after');
+console.assert(score(biz[0].b)<Math.min(...biz.slice(1).map(x=>score(x.b))),'Northside should start last');
+}
+</script>
+</body>
+</html>
