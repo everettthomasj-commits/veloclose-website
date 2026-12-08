@@ -69,14 +69,10 @@ a.btn{text-decoration:none}
 <form id="f" novalidate>
   <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-  <section class="step on" data-req="Business,First name,Email">
+  <section class="step on" data-req="Business">
     <h1 class="q">You're in. Let's get you live.</h1>
-    <p class="hint">Four quick things, about three minutes. First, who's this for?</p>
-    <div class="field">
-      <input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization">
-      <input name="First name" aria-label="First name" placeholder="Your first name" autocomplete="given-name">
-      <input name="Email" type="email" aria-label="Email" placeholder="Email" autocomplete="email">
-    </div>
+    <p class="hint">Three quick things, about two minutes. Your site is already built, so this is just access. First, which business?</p>
+    <div class="field"><input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization"></div>
   </section>
 
   <section class="step" data-req="Google access">
@@ -114,20 +110,13 @@ a.btn{text-decoration:none}
     <div class="more"><textarea name="Customer list" data-need aria-label="Past customers" placeholder="Jane Smith, 612-555-0100&#10;Mike Lee, mike@email.com"></textarea></div>
   </section>
 
-  <section class="step">
-    <button class="back" type="button">← Back</button>
-    <h2 class="q">Anything I should match?</h2>
-    <p class="hint">Your brand colors, or anything else about the site. Have a logo or photos of your work? Email them to everett@veloclose.com.</p>
-    <div class="field"><textarea name="Notes" aria-label="Colors and notes" placeholder="Navy and orange. We also do 24/7 emergency calls."></textarea></div>
-  </section>
-
   <div class="act" id="act"><button class="btn" id="next" type="submit">Next</button><span class="key" id="key">or press Enter</span></div>
   <p class="err" id="err" role="alert"></p>
 
   <section class="step done" id="done" tabindex="-1">
     <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#34c47c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 class="q">Thanks. I'm on it.</h2>
-    <p class="hint">Your site goes live and reviews switch on within a few days. Watch for an email from everett@veloclose.com.</p>
+    <p class="hint">Your site goes live and reviews switch on within a few days. I'll email you from everett@veloclose.com when it's done.</p>
     <div class="act"><a class="btn" href="./">Back to the site</a></div>
   </section>
 </form>
@@ -161,7 +150,6 @@ function ok(){
   const s=steps[i],req=(s.dataset.req||'').split(',').filter(Boolean);
   for(const n of req){if(!val(n)){err.textContent=f.elements[n].type==='hidden'?'Pick one to keep going.':'Please fill this in.';return false}}
   for(const x of s.querySelectorAll('.more.on [data-need]'))if(!x.value.trim()){err.textContent='Please fill this in.';x.focus();return false}
-  if(s.contains(f.elements.Email)&&!/^\S+@\S+\.\S+$/.test(val('Email'))){err.textContent='That email doesn\'t look right.';return false}
   return true;
 }
 function go(){if(!ok())return;if(i<steps.length-1)show(i+1);else send()}
@@ -175,15 +163,11 @@ async function send(){
     access_key:W3F_KEY,
     subject:'PAID CLIENT onboarding - '+val('Business'),
     from_name:'VeloClose onboarding',
-    replyto:val('Email'),
     'From':'PAID CLIENT. This client paid and filled in the onboarding form. Ready to set up.',
     'Business name':val('Business'),
-    "Owner's first name":val('First name'),
-    'Email':val('Email'),
     'Google Manager invite':val('Google access'),
     'Domain':dom,
     'Past customers':val('Past customers')==="I'll paste them here"?val('Customer list'):val('Past customers'),
-    'Colors and notes':val('Notes')||'none',
     'Status':'paid, ready to set up (Everett)'
   };
   next.disabled=true;next.textContent='Sending...';
@@ -199,7 +183,7 @@ async function send(){
   }
 }
 f.elements.Business.focus();
-console.assert(steps.length===5,'5 questions');
+console.assert(steps.length===4,'4 questions');
 </script>
 </body>
 </html>
