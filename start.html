@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23f2f2ef%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get your free website | VeloClose</title>
+<meta name="description" content="Tell us about your business and we'll build your free website, usually the same day.">
+<meta name="claude:search" content="VeloClose free website request form, one question at a time">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* same tokens as index.html; one question per screen, calm like leftclick */
+:root{color-scheme:dark;--bg:#0f1012;--surf:#17191c;--surf2:#1f2226;--ink:#f2f2ef;--mute:#9ba0a6;--line:#2a2d32;--green:#34c47c;--gut:max(5vw,20px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
+a{color:inherit}
+.bar{position:fixed;top:0;left:0;height:3px;background:var(--green);width:0;transition:width .5s cubic-bezier(.2,.8,.2,1);z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);height:70px}
+.logo{font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo svg{width:24px;height:24px}
+.exit{font-size:15px;color:var(--mute);text-decoration:none}
+.exit:hover{color:var(--ink)}
+main{flex:1;display:flex;align-items:center;padding:24px var(--gut) 64px}
+form{width:min(640px,100%);margin:0 auto}
+.step{display:none}
+.step.on{display:block;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.q{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.12}
+.hint{color:var(--mute);font-size:17px;margin-top:10px;line-height:1.5}
+.field{margin-top:32px;display:grid;gap:12px}
+input,textarea{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:inherit;font-size:clamp(20px,2.4vw,24px);padding:10px 2px;border-radius:0;transition:border-color .2s}
+textarea{resize:none;min-height:96px;line-height:1.4}
+input::placeholder,textarea::placeholder{color:#5d6268}
+input:focus,textarea:focus{outline:0;border-bottom-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.chip{appearance:none;border:0;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:17px;font-weight:500;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.chip:hover{background:var(--surf2)}
+.chip[aria-pressed=true]{background:rgba(52,196,124,.13);box-shadow:inset 0 0 0 2px var(--green)}
+.more{display:none;margin-top:20px}
+.more.on{display:block}
+.act{display:flex;align-items:center;gap:18px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:#0f1012;font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.key{font-size:14px;color:var(--mute)}
+.back{appearance:none;background:none;border:0;color:var(--mute);font:inherit;font-size:15px;cursor:pointer;padding:0;margin-bottom:28px;display:inline-flex;align-items:center;gap:6px}
+.back:hover{color:var(--ink)}
+.err{color:#ff8a7a;font-size:15px;margin-top:14px;min-height:1.2em}
+.btn:focus-visible,.chip:focus-visible,.back:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.done .q{font-size:clamp(34px,5vw,52px)}
+.tick{width:64px;height:64px;margin-bottom:28px}
+.done:focus{outline:0}
+a.btn{text-decoration:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+@media(prefers-reduced-motion:reduce){.step.on{animation:none}.bar{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header>
+  <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#f2f2ef" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>VeloClose</a>
+  <a class="exit" href="./">Back to site</a>
+</header>
+
+<main>
+<form id="f" novalidate>
+  <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <section class="step on" data-req="Business">
+    <h1 class="q">What's your business called?</h1>
+    <p class="hint">We'll build your free website around it, usually the same day.</p>
+    <div class="field"><input name="Business" aria-label="Business name" placeholder="Northside Plumbing" autocomplete="organization"></div>
+  </section>
+
+  <section class="step" data-req="Trade">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">What kind of work do you do?</h2>
+    <input type="hidden" name="Trade">
+    <div class="chips" data-for="Trade">
+      <button class="chip" type="button">Plumbing</button><button class="chip" type="button">Electrical</button><button class="chip" type="button">HVAC</button><button class="chip" type="button">Roofing</button><button class="chip" type="button">Landscaping</button><button class="chip" type="button">Cleaning</button><button class="chip" type="button">Painting</button><button class="chip" type="button" data-more>Something else</button>
+    </div>
+    <div class="more"><input name="Trade other" aria-label="Your trade" placeholder="Your trade"></div>
+  </section>
+
+  <section class="step" data-req="City">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Which city are you based in?</h2>
+    <div class="field"><input name="City" aria-label="City" placeholder="Minneapolis, MN" autocomplete="address-level2"></div>
+  </section>
+
+  <section class="step" data-req="Website">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Do you have a website now?</h2>
+    <input type="hidden" name="Website">
+    <div class="chips" data-for="Website">
+      <button class="chip" type="button" data-val="none">No</button><button class="chip" type="button" data-val="broken" data-more>Yes, but it's old or broken</button><button class="chip" type="button" data-val="working" data-more>Yes, it works fine</button>
+    </div>
+    <div class="more"><input name="Website link" aria-label="Website address" placeholder="yourbusiness.com" inputmode="url" autocomplete="url"></div>
+  </section>
+
+  <section class="step">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Where can we find you on Google?</h2>
+    <p class="hint">Paste your Google Business link, or skip and we'll look you up.</p>
+    <div class="field"><input name="Google listing" aria-label="Google Business link" placeholder="maps.google.com/..." inputmode="url"></div>
+  </section>
+
+  <section class="step">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">What are your main services?</h2>
+    <p class="hint">A few words is plenty. Skip if you'd rather we pull them from Google.</p>
+    <div class="field"><textarea name="Services" aria-label="Main services" placeholder="Drain cleaning, water heaters, repiping"></textarea></div>
+  </section>
+
+  <section class="step" data-req="First name,Email">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Where should we send it?</h2>
+    <div class="field">
+      <input name="First name" aria-label="First name" placeholder="First name" autocomplete="given-name">
+      <input name="Email" type="email" aria-label="Email" placeholder="Email" autocomplete="email">
+      <input name="Phone" type="tel" aria-label="Phone (optional)" placeholder="Phone (optional)" autocomplete="tel">
+    </div>
+  </section>
+
+  <div class="act" id="act"><button class="btn" id="next" type="submit">Next</button><span class="key" id="key">or press Enter</span></div>
+  <p class="err" id="err" role="alert"></p>
+
+  <section class="step done" id="done" tabindex="-1">
+    <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#34c47c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 class="q">Got it. Your free website is on the way.</h2>
+    <p class="hint">We'll email you the link, usually the same day. Questions? everett@veloclose.com</p>
+    <div class="act"><a class="btn" href="./">Back to the site</a></div>
+  </section>
+</form>
+</main>
+
+<script>
+// Web3Forms emails each request to everett@veloclose.com. "From website" in the subject and first line is how Sophie
+// tells these apart from leads she found herself. The key is public by design: it can only send to that address.
+const W3F_KEY='36bdbce3-117e-4e7c-a0c1-588e2e236373';
+const f=document.getElementById('f'),steps=[...f.querySelectorAll('.step:not(.done)')],bar=document.getElementById('bar'),
+  next=document.getElementById('next'),err=document.getElementById('err'),act=document.getElementById('act'),key=document.getElementById('key');
+let i=0;
+const val=n=>(f.elements[n]?.value||'').trim();
+function show(k){
+  steps[i].classList.remove('on');i=k;steps[i].classList.add('on');err.textContent='';
+  bar.style.width=(i/steps.length*100)+'%';
+  next.textContent=i===steps.length-1?'Get my free website':(steps[i].dataset.req?'Next':'Next, or skip');
+  const first=steps[i].querySelector('input:not([type=hidden]):not(.hp),textarea,.chip');
+  if(first&&!(first.closest('.more')))first.focus({preventScroll:true});
+}
+// chips fill a hidden input; "Something else" / "Yes" open a text box
+f.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+  f.elements[g.dataset.for].value=c.dataset.val||c.textContent;
+  const more=g.nextElementSibling,open=c.hasAttribute('data-more');
+  if(more&&more.classList.contains('more'))more.classList.toggle('on',open);
+  if(open)more.querySelector('input').focus();else setTimeout(go,180);
+}));
+f.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(i-1)));
+function ok(){
+  const s=steps[i],req=(s.dataset.req||'').split(',').filter(Boolean);
+  for(const n of req){if(!val(n)){err.textContent=n==='Trade'||n==='Website'?'Pick one to keep going.':'Please fill this in.';return false}}
+  if(val('Trade')==='Something else'&&i===1&&!val('Trade other')){err.textContent='What kind of work do you do?';return false}
+  if(s.contains(f.elements.Email)&&!/^\S+@\S+\.\S+$/.test(val('Email'))){err.textContent='That email doesn\'t look right.';return false}
+  return true;
+}
+function go(){if(!ok())return;if(i<steps.length-1)show(i+1);else send()}
+f.addEventListener('submit',e=>{e.preventDefault();go()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();go()}});
+
+async function send(){
+  if(val('botcheck'))return;
+  const trade=val('Trade')==='Something else'?val('Trade other'):val('Trade');
+  const body={
+    access_key:W3F_KEY,
+    subject:'From website: needs a website mockup - '+val('Business'),
+    from_name:'VeloClose website',
+    replyto:val('Email'),
+    'From':'FROM WEBSITE. This business filled in the form on veloclose.com and needs a website mockup.',
+    'Business name':val('Business'),
+    "Owner's first name":val('First name'),
+    'Email':val('Email'),
+    'Phone':val('Phone')||'not given',
+    'City':val('City'),
+    'Trade':trade,
+    'Website status':val('Website')+(val('Website link')?' ('+val('Website link')+')':''),
+    'Google listing':val('Google listing')||'not given, look them up',
+    'Services':val('Services')||'not given, pull from Google',
+    'Still to look up':'Google rating, review count, top competitor and their review count, whether the owner replies to reviews',
+    'Status':'waiting on Everett (build site)'
+  };
+  next.disabled=true;next.textContent='Sending...';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(!j.success)throw new Error(j.message);
+    steps[i].classList.remove('on');act.style.display='none';err.textContent='';bar.style.width='100%';
+    const d=document.getElementById('done');d.classList.add('on');d.focus();
+  }catch(e){
+    next.disabled=false;next.textContent='Get my free website';
+    err.textContent="That didn't send. Please try again, or email everett@veloclose.com.";
+  }
+}
+f.elements.Business.focus();
+console.assert(steps.length===7,'7 questions');
+</script>
+</body>
+</html>
