@@ -71,7 +71,7 @@ a.btn{text-decoration:none}
 
   <section class="step on" data-req="Business">
     <h1 class="q">You're in. Let's get you live.</h1>
-    <p class="hint">A few quick things, about three minutes. Your site is already built, so this is just access and setup. First, which business?</p>
+    <p class="hint">A few quick things, about three minutes. Your site is already built, so this is just access and setup. Answers save as you go, so you can stop and finish later on this device. First, which business?</p>
     <div class="field"><input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization"></div>
   </section>
 
@@ -167,12 +167,17 @@ function show(k){
   next.textContent=i===steps.length-1?'Send':(steps[i].dataset.req?'Next':'Next, or skip');
   const first=steps[i].querySelector('input:not([type=hidden]):not(.hp),textarea,.chip');
   if(first&&!(first.closest('.more')))first.focus({preventScroll:true});
+  keep();
 }
+// answers save on this device as they go, so a half-filled form can be finished later; cleared once sent
+const KEY='vc-welcome';
+function keep(){try{const o={i};for(const el of f.elements)if(el.name&&el.name!=='botcheck')o[el.name]=el.value;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+f.addEventListener('input',keep);
 // chips fill a hidden input; "Something else" / "Yes" open a text box
 f.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(!c)return;
   g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
-  f.elements[g.dataset.for].value=c.dataset.val||c.textContent;
+  f.elements[g.dataset.for].value=c.dataset.val||c.textContent;keep();
   const more=g.nextElementSibling,open=c.hasAttribute('data-more');
   if(more&&more.classList.contains('more'))more.classList.toggle('on',open);
   if(open)more.querySelector('input,textarea').focus();else setTimeout(go,180);
@@ -214,12 +219,18 @@ async function send(){
     if(!j.success)throw new Error(j.message);
     steps[i].classList.remove('on');act.style.display='none';err.textContent='';bar.style.width='100%';
     const d=document.getElementById('done');d.classList.add('on');d.focus();
+    try{localStorage.removeItem(KEY)}catch(e){}
   }catch(e){
     next.disabled=false;next.textContent='Send';
     err.textContent="That didn't send. Please try again, or email everett@veloclose.com.";
   }
 }
-f.elements.Business.focus();
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){
+  for(const el of f.elements)if(el.name&&el.name!=='botcheck'&&o[el.name]!=null)el.value=o[el.name];
+  f.querySelectorAll('.chips').forEach(g=>{const v=f.elements[g.dataset.for].value;g.querySelectorAll('.chip').forEach(c=>{const on=!!v&&(c.dataset.val||c.textContent)===v;c.setAttribute('aria-pressed',on);if(on&&c.hasAttribute('data-more'))g.nextElementSibling.classList.add('on')})});
+  if(o.i>0&&o.i<steps.length)show(o.i);
+}}catch(e){}
+if(i===0)f.elements.Business.focus();
 console.assert(steps.length===7,'7 questions');
 </script>
 </body>
