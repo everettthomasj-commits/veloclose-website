@@ -71,7 +71,7 @@ a.btn{text-decoration:none}
 
   <section class="step on" data-req="Business">
     <h1 class="q">You're in. Let's get you live.</h1>
-    <p class="hint">A few quick things, about three minutes. Your site is already built, so this is just access and setup. Answers save as you go, so you can stop and finish later on this device. First, which business?</p>
+    <p class="hint">A few quick things, about three minutes. Answers save as you go, so you can stop and finish later on this device. First, which business?</p>
     <div class="field"><input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization"></div>
   </section>
 
@@ -87,11 +87,11 @@ a.btn{text-decoration:none}
 
   <section class="step" data-req="Domain">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">Do you own a web address?</h2>
-    <p class="hint">It stays yours. I only add one setting so your new site shows on it.</p>
+    <h2 class="q">New website, or keep yours?</h2>
+    <p class="hint">Either is fine, the price is the same. Your web address always stays yours.</p>
     <input type="hidden" name="Domain">
     <div class="chips" data-for="Domain">
-      <button class="chip" type="button" data-more>Yes, I have one</button><button class="chip" type="button">No, help me get one</button><button class="chip" type="button">Not sure</button>
+      <button class="chip" type="button" data-more>New site, on my web address</button><button class="chip" type="button">New site, help me get an address</button><button class="chip" type="button" data-more>Keep my website</button>
     </div>
     <div class="more field">
       <input name="Domain name" data-need aria-label="Your web address" placeholder="yourbusiness.com" inputmode="url">
@@ -148,7 +148,7 @@ a.btn{text-decoration:none}
   <section class="step done" id="done" tabindex="-1">
     <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#34c47c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 class="q">Thanks. I'm on it.</h2>
-    <p class="hint">Your site goes live and reviews switch on within a few days. I'll email you from everett@veloclose.com when it's done.</p>
+    <p class="hint">I'll start on your setup and email you from everett@veloclose.com as each piece goes live. Texting comes last: the phone carriers have to approve your business first. Then I'll send you a short code that forwards missed calls, so they get a text back.</p>
     <div class="act"><a class="btn" href="./">Back to the site</a></div>
   </section>
 </form>
@@ -196,7 +196,7 @@ f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTARE
 
 async function send(){
   if(val('botcheck'))return;
-  const dom=val('Domain')==='Yes, I have one'?val('Domain name')+(val('Domain company')?' (with '+val('Domain company')+')':''):val('Domain');
+  const dom=val('Domain')+(val('Domain').includes('help me')?'':': '+val('Domain name')+(val('Domain company')?' (with '+val('Domain company')+')':''));
   const body={
     access_key:W3F_KEY,
     subject:'PAID CLIENT onboarding - '+val('Business'),
@@ -204,7 +204,7 @@ async function send(){
     'From':'PAID CLIENT. This client paid and filled in the onboarding form. Ready to set up.',
     'Business name':val('Business'),
     'Google Manager invite':val('Google access'),
-    'Domain':dom,
+    'Website':dom,
     'Phone':val('Phone choice')+(val('Business phone')?': '+val('Business phone'):''),
     'Texting registration (A2P)':'Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address'),
     'Past customers':val('Past customers')==="I'll paste them here"?val('Customer list'):val('Past customers'),

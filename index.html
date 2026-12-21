@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VeloClose</title>
 <meta name="claude:search" content="A dark one-page website for VeloClose, a service that gets local service businesses more Google reviews, a better website and instant replies to new customers. Each section fills one screen: a headline beside a realistic phone lock screen filling with a new five-star review, an answered enquiry and a quote request; each fix drawn as a working example; a search list where an example plumber climbs to first; how it works; questions; and a closing call to get a free website.">
-<meta name="description" content="VeloClose gets local service businesses more Google reviews, a better website and an instant reply to every new customer. See your free website first.">
+<meta name="description" content="A new website, more Google reviews, and a text back to every missed call. Set up for local service businesses for $297 a month. No contract.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,8 @@ h3{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:
 .hero>.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;}
 .hero .lead{margin-top:24px}
 .act{margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.act small{font-size:15px;color:var(--mute)}
+.alt{font-size:16px;color:var(--mute);text-underline-offset:4px;padding:10px 0}
+.alt:hover{color:var(--ink)}
 .stage{position:relative;display:grid;place-items:center}
 .stage::before{content:"";position:absolute;width:min(110%,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(52,196,124,.12),transparent)}
 /* the phone */
@@ -108,6 +109,7 @@ h3{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:
 .rev b span{font-weight:400;color:var(--mute);font-size:13px}
 .stars{color:var(--gold);letter-spacing:1px}
 .tag{align-self:center;font-size:14px;font-weight:600;color:var(--green);background:var(--gtint);border-radius:999px;padding:6px 14px}
+.tag.missed{color:#ff8f85;background:rgba(255,143,133,.13)}
 .sites{position:relative;height:290px}
 .old,.new{position:absolute;border-radius:14px;overflow:hidden}
 .old{left:0;top:0;width:62%;background:#d9d9d4;color:#77797c}
@@ -157,6 +159,16 @@ h3{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:
 .step:last-child::before{background:var(--green);border-color:var(--green)}
 .when{font-size:15px;font-weight:600;color:var(--green);margin-bottom:8px}
 .step p{color:var(--mute)}
+/* price */
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.ask{display:flex;flex-direction:column;align-items:flex-start}
+.amt{font-size:22px;color:var(--mute);margin:28px 0 24px}
+.amt b{font-size:clamp(64px,8vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.terms{color:var(--mute);margin:18px 0 6px}
+.gets{list-style:none;margin:0;padding:0}
+.gets li{border-top:1px solid var(--line);padding:20px 0;color:var(--mute)}
+.gets li:last-child{border-bottom:1px solid var(--line)}
+.gets b{display:block;color:var(--ink);font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
 /* faq */
 .faqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,96px)}
 details{border-top:1px solid var(--line)}
@@ -176,7 +188,7 @@ details p{color:var(--mute);padding-bottom:24px;max-width:38em}
 .foot{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:26px 0;margin-top:40px}
 .foot a{text-decoration:none}
 @media(max-height:760px){.hero{padding-top:28px}.hero .lead{margin-top:18px}.act{margin-top:28px}.clock{font-size:54px}.lock{margin-top:10px}.note{padding:8px 11px;font-size:12.5px}.note b{font-size:13px}.notes{gap:6px}.dock span{width:36px;height:36px}.homebar{margin:9px 0 7px}}
-@media(max-width:980px){.links{display:none}.nav .wrap{grid-template-columns:1fr auto}.fix,.faqs{grid-template-columns:1fr}.fix.flip .txt{order:0}.steps{grid-template-columns:1fr;gap:40px}.steps::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}.step{padding:0 0 0 44px}}
+@media(max-width:980px){.links{display:none}.nav .wrap{grid-template-columns:1fr auto}.fix,.faqs,.offer{grid-template-columns:1fr}.fix.flip .txt{order:0}.steps{grid-template-columns:1fr;gap:40px}.steps::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}.step{padding:0 0 0 44px}}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:1fr;gap:56px;padding-top:24px}.hero .copy{min-height:calc(100svh - var(--navh) - 80px);display:flex;flex-direction:column;justify-content:center}.phone{width:280px}}
 @media(max-width:600px){.list{--rh:90px}.row{grid-template-columns:24px minmax(0,1fr);gap:2px 10px;padding:0 14px;align-content:center}.row b{font-size:17px}.rate{font-size:14px}.chip{font-size:12px;padding:4px 9px}.query{margin-top:22px;padding:12px 18px}.sec.rank{padding-block:28px}.row .chips{grid-column:2;justify-content:flex-start}.toggle{width:100%}.nav .btn{padding:0 16px}.logo{font-size:19px}.sites{height:280px}.old{width:80%}.new{width:85%}.act .btn{width:100%}.trades{gap:20px}.phone{width:270px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-snap-type:none}.mq .track{animation:none;flex-wrap:wrap;width:auto;gap:10px 32px}.mq [aria-hidden]{display:none}.mq{-webkit-mask-image:none;mask-image:none}}
@@ -186,21 +198,22 @@ details p{color:var(--mute);padding-bottom:24px;max-width:38em}
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#f2f2ef" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>VeloClose</a>
-  <nav class="links" aria-label="Sections"><a href="#fixes">What we do</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
-  <a class="btn" href="start.html">Get your free website</a>
+  <nav class="links" aria-label="Sections"><a href="#fixes">What we do</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#faq">Questions</a></nav>
+  <a class="btn" href="#price">Get started</a>
 </div></header>
 
 <section class="sec hero" id="top">
   <div class="wrap">
     <div class="copy">
-      <h1>Be the business they call first.</h1>
-      <p class="lead">More Google reviews, a better website and an instant reply to every new customer. We set it up, it runs on its own.</p>
+      <h1>More calls from Google, and none of them slip.</h1>
+      <p class="lead">A better website, more Google reviews, and a text back when you miss a call. We set it up, it runs on its own.</p>
       <div class="act">
-        <a class="btn" href="start.html">Get your free website</a>
+        <a class="btn" href="#price">Get started for $297 a month</a>
+        <a class="alt" href="start.html">See your website first, free</a>
       </div>
     </div>
 
-    <div class="stage" role="img" aria-label="Example: a plumber's phone lock screen showing a new review, an enquiry answered in 3 seconds and a quote request">
+    <div class="stage" role="img" aria-label="Example: a plumber's phone lock screen showing a new review, a missed call answered by text and a quote request">
       <div class="phone"><div class="bezel"><div class="screen" id="screen">
         <div class="isl"></div>
         <div class="status"><span>9:41</span><span><svg viewBox="0 0 54 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/><path d="M27 3.2a8 8 0 0 1 10 0l-1.3 1.4a6 6 0 0 0-7.4 0zM29.4 5.8a4.4 4.4 0 0 1 5.2 0L32 8.6z"/><rect x="40.5" y=".5" width="11" height="10" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="42" y="2" width="8" height="7" rx="1.8"/><rect x="52.3" y="3.6" width="1.4" height="3.8" rx=".7" opacity=".5"/></svg></span></div>
@@ -209,7 +222,7 @@ details p{color:var(--mute);padding-bottom:24px;max-width:38em}
         <div class="clock">9:41</div>
         <div class="notes">
           <div class="note"><span class="ico i-star"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></span><div><div class="app"><span>Google Business</span><span>now</span></div><b>New 5-star review</b><p>Dana R.: "Showed up fast and fixed it right."</p></div></div>
-          <div class="note"><span class="ico i-msg"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4.5A2.5 2.5 0 015.5 2h9A2.5 2.5 0 0117 4.5v7a2.5 2.5 0 01-2.5 2.5H8l-4 3.5V14h-.5A.5.5 0 013 13.5z"/></svg></span><div><div class="app"><span>Messages</span><span>9:38</span></div><b>Answered in 3 sec</b><p>"Water heater leaking. Tomorrow?"</p></div></div>
+          <div class="note"><span class="ico i-msg"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4.5A2.5 2.5 0 015.5 2h9A2.5 2.5 0 0117 4.5v7a2.5 2.5 0 01-2.5 2.5H8l-4 3.5V14h-.5A.5.5 0 013 13.5z"/></svg></span><div><div class="app"><span>Messages</span><span>9:38</span></div><b>Missed call, texted back</b><p>"Water heater leaking. Tomorrow?"</p></div></div>
           <div class="note"><span class="ico i-web"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.4 2.2 12.6 0 15M10 2.5c-2.2 2.4-2.2 12.6 0 15"/></svg></span><div><div class="app"><span>Website</span><span>9:27</span></div><b>Quote request</b><p>Mark T.: bathroom repipe</p></div></div>
         </div>
         <div class="dock"><span><svg viewBox="0 0 20 20" fill="#fff"><path d="M6.5 2h7v3.2L12 8v8.5a2 2 0 0 1-4 0V8L6.5 5.2z"/></svg></span><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h2l1.5-2h3L13 5h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="10.5" r="3"/></svg></span></div>
@@ -262,15 +275,15 @@ details p{color:var(--mute);padding-bottom:24px;max-width:38em}
 <section class="sec"><div class="wrap">
   <div class="fix">
     <div class="txt">
-      <p class="was">A message comes in at 9 pm, you see it at 7 am, and they've already booked someone else.</p>
-      <h3>An instant reply, every time</h3>
-      <p>Every new enquiry from your website or Google gets a friendly reply in seconds, day or night, and you get a ping with the details.</p>
+      <p class="was">You're on a job and the phone rings. By the time you call back, they've booked someone else.</p>
+      <h3>Missed calls, texted back</h3>
+      <p>Miss a call and they get a friendly text in seconds. Messages from your website get the same instant reply, day or night, and you get a ping with the details.</p>
     </div>
-    <div class="pic" role="img" aria-label="A late enquiry answered in three seconds">
-      <div class="bub in"><small>New enquiry, 9:52 pm</small>Water heater is leaking. Can someone come tomorrow?</div>
-      <span class="tag">Answered in 3 seconds</span>
-      <div class="bub out">Hi, thanks for reaching out to Northside! We can come tomorrow morning. What time works for you?</div>
-      <div class="bub in">8am would be perfect</div>
+    <div class="pic" role="img" aria-label="A missed call answered by text in seconds">
+      <span class="tag missed">Missed call, 2:14 pm</span>
+      <div class="bub out"><small>Sent for you, seconds later</small>Hi, it's Northside Plumbing. Sorry I missed you, I'm on a job. What do you need help with?</div>
+      <div class="bub in">Water heater is leaking. Can someone come tomorrow?</div>
+      <span class="tag">You get a ping with the details</span>
     </div>
   </div>
 </div></section>
@@ -286,30 +299,50 @@ details p{color:var(--mute);padding-bottom:24px;max-width:38em}
 </div></section>
 
 <section class="sec" id="how"><div class="wrap">
-  <h2>See it before you decide anything.</h2>
+  <h2>Ten minutes from you. We do the rest.</h2>
   <div class="steps">
-    <div class="step"><p class="when">Today</p><h3>We build your website</h3><p>From your services and your best reviews. You get the link the same day.</p></div>
-    <div class="step"><p class="when">When you're ready</p><h3>You take a look</h3><p>Like it? We switch everything on. Don't? You owe nothing.</p></div>
-    <div class="step"><p class="when">Every day after</p><h3>It runs on its own</h3><p>Review texts after every job, instant replies, your Google profile kept fresh. You keep working.</p></div>
+    <div class="step"><p class="when">Today</p><h3>You sign up</h3><p>Check out online, then answer a few quick questions. No sales call.</p></div>
+    <div class="step"><p class="when">Over the next days</p><h3>We set it all up</h3><p>Your website, your Google profile and your review requests. Texting switches on once the phone carriers approve your business.</p></div>
+    <div class="step"><p class="when">Every day after</p><h3>It runs on its own</h3><p>Review requests after every job, missed calls texted back, your Google profile kept fresh. You keep working.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="price"><div class="wrap">
+  <div class="offer">
+    <div class="ask">
+      <h2>One price. Everything in it.</h2>
+      <p class="amt"><b>$297</b> a month</p>
+      <a class="btn" href="https://buy.stripe.com/dRm14pajI1Xu6Ru5pO7Vm00">Get started</a>
+      <p class="terms">No contract, cancel anytime. No setup fee, and texts are included.</p>
+      <a class="alt" href="start.html">See your website first, free</a>
+    </div>
+    <ul class="gets">
+      <li><b>A new website</b>Built from your services and best reviews, hosted and kept up to date. Already have a good one? Keep it.</li>
+      <li><b>Missed calls texted back</b>Miss a call and they get a text from you in seconds.</li>
+      <li><b>Instant replies</b>Website messages answered day or night, with a ping to you.</li>
+      <li><b>More Google reviews</b>Every finished job gets a review request. Good reviews get a thank-you reply, and you hear about a bad one right away.</li>
+    </ul>
   </div>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap faqs">
   <h2>Questions owners ask.</h2>
   <div>
-    <details open><summary>Is the website really free?</summary><p>Yes. We build it and send you the link. If you want to keep it and switch on the rest, we'll talk. If not, you owe nothing.</p></details>
-    <details><summary>I already have a good website.</summary><p>Keep it. We add the review texts and the instant replies, and clean up your Google profile.</p></details>
-    <details><summary>What do I have to do?</summary><p>About ten minutes, once: give us helper access to your Google profile and send a list of past customers if you have one. Then keep doing jobs.</p></details>
+    <details open><summary>What happens after I sign up?</summary><p>You answer a few questions, about three minutes. Then we build everything and email you when it's live. No sales call.</p></details>
+    <details><summary>Can I see the website before I pay?</summary><p>Yes. <a href="start.html">Send us your business name</a> and we'll build it and email you the link, usually the same day. If it's not for you, you owe nothing.</p></details>
+    <details><summary>I already have a good website.</summary><p>Keep it. We add the review requests, the instant replies and the missed-call texts, and clean up your Google profile.</p></details>
+    <details><summary>What do I have to do?</summary><p>About ten minutes, once: give us helper access to your Google profile, forward your missed calls to us with a short code we send you, and share a list of past customers if you have one. After that, tap once when a job is done.</p></details>
     <details><summary>Will I be number one on Google?</summary><p>Nobody can honestly promise that. We do the work Google rewards: a complete profile, more reviews, replies to reviews and a real website.</p></details>
-    <details><summary>Who owns everything?</summary><p>You do. Your Google profile and website address stay in your name. No contract.</p></details>
+    <details><summary>What if I cancel?</summary><p>Cancel anytime, there is no contract. Your Google profile, your reviews and your web address are yours and stay in your name. The website and the texts run for as long as you're with us.</p></details>
   </div>
 </div></section>
 
 <section class="sec close">
   <div class="wrap">
-    <h2>See your free website first.</h2>
-    <p class="lead">Send your business name and city. We'll build it and send you the link, usually the same day.</p>
-    <a class="btn" href="start.html">Get your free website</a>
+    <h2>Stop losing the calls you already earned.</h2>
+    <p class="lead">Set up for you, for $297 a month. No contract.</p>
+    <a class="btn" href="https://buy.stripe.com/dRm14pajI1Xu6Ru5pO7Vm00">Get started</a>
+    <a class="alt" href="start.html">See your website first, free</a>
     <small>or email everett@veloclose.com</small>
   </div>
   <footer class="wrap foot"><span>© 2026 VeloClose LLC</span><a href="mailto:everett@veloclose.com">everett@veloclose.com</a></footer>
