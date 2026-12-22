@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2313233f%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1422">
+<meta name="theme-color" content="#0c1525">
 <title>VeloClose</title>
-<meta name="description" content="You do the work. We run everything behind it: calls, quotes, follow-up, reviews and past customers, for trade businesses. Get a one-page back office checkup.">
+<meta name="description" content="We run your back office: every call answered, every quote followed up, every finished job asked for a review. You just do the work. Start with a free one-page checkup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>
 /* Layout copied from leftclick.ai (2026-12-22), in VeloClose's dark navy with brass on key figures. No owner/team section. */
-:root{color-scheme:dark;--bg:#0b1422;--band:#0f1b2e;--deep:#070d18;--card:#14223a;--ink:#eef1f6;--muted:#97a3b6;--rule:#22314b;--brass:#d6a44c;--w:1260px}
+:root{color-scheme:dark;--bg:#0c1525;--band:#0e182a;--deep:#0c1525;--card:#14223a;--ink:#eef1f6;--muted:#97a3b6;--rule:#22314b;--brass:#d6a44c;--w:1260px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -24,6 +24,8 @@ a{color:inherit}
 .c{text-align:center}
 .muted{color:var(--muted)}
 .src{font-size:13px;color:#6f7d93}
+.textlink{display:inline-block;margin:28px 0 20px;color:var(--brass);font-weight:500;text-decoration:none}
+.textlink:hover{text-decoration:underline}
 
 /* the leftclick pill: label + arrow in a circle */
 .pill{display:inline-flex;align-items:center;gap:18px;background:#fff;color:#0b1422;text-decoration:none;font-weight:500;font-size:18px;padding:6px 6px 6px 22px;border-radius:999px;transition:background .2s}
@@ -63,8 +65,9 @@ h1{font-size:76px;line-height:1.03;max-width:13em;margin:0 auto}
 @keyframes mq{to{transform:translateX(calc(-50% - 26px))}}
 
 section{padding:120px 0}
-section.band{background:var(--band)}
+section.band{background:var(--band);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 section.deep{background:var(--deep)}
+section.deep+section{border-top:1px solid var(--rule)}
 h2{font-size:54px;line-height:1.06}
 .sub{font-size:20px;color:var(--muted);max-width:36em;margin-top:18px}
 .c .sub{margin-left:auto;margin-right:auto}
@@ -146,12 +149,12 @@ h2{font-size:54px;line-height:1.06}
 .faq p{padding:0 0 24px;color:var(--muted);max-width:42em}
 
 /* closing band */
-.close{background:radial-gradient(70% 90% at 50% 0%,#18294a,var(--deep) 70%)}
+.close{background:radial-gradient(70% 90% at 50% 0%,#15243f,var(--bg) 70%)}
 .close h2{font-size:60px}
 .close .sub{margin-bottom:16px}
 .close .note{font-size:15px;color:#6f7d93;margin-bottom:34px}
 
-footer{background:#000;padding:90px 0 40px}
+footer{background:var(--bg);border-top:1px solid var(--rule);padding:90px 0 40px}
 .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
 .fcols .lead{font-size:20px;color:#dfe4ec;max-width:16em;margin:6px 0 26px}
 .fcols h4{font-size:12px;letter-spacing:.14em;font-weight:500;color:var(--muted);margin-bottom:20px}
@@ -218,15 +221,15 @@ footer{background:#000;padding:90px 0 40px}
 
 <header class="hero c">
   <div class="wrap">
-    <h1>You do the work. We run everything behind&nbsp;it.</h1>
-    <p class="lede">Calls, quotes, follow-up, reviews and past customers, run every day for busy trade businesses. It starts with a one-page checkup.</p>
+    <h1>We run your back office. You just do the&nbsp;work.</h1>
+    <p class="lede">Every call answered, day or night. Every quote followed up. Every finished job asked for a review. It all goes out under your business name, and it starts with a free one-page checkup.</p>
     <div class="stats">
-      <div><b>7&times;</b><span>better odds when a lead hears back within the hour</span></div>
-      <div><b>23%</b><span>of companies never answer a new lead</span></div>
-      <div><b>1 page</b><span>checkup, usually within a day</span></div>
-      <div><b>10 min</b><span>of your time to set up</span></div>
+      <div><b>7&times;</b><span>more likely to become a real lead if you answer within an hour</span></div>
+      <div><b>23%</b><span>of companies never answer a new lead at all</span></div>
+      <div><b>Free</b><span>one-page checkup, usually the next day</span></div>
+      <div><b>15 min</b><span>of your time to get started</span></div>
     </div>
-    <a class="pill" href="start.html">Get your back office checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
+    <a class="pill" href="start.html">Get your free checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
     <p class="src">First two figures: Harvard Business Review, "The Short Life of Online Sales Leads", 2011 (1.25 million leads, 42 US companies).</p>
   </div>
 </header>
@@ -254,8 +257,8 @@ footer{background:#000;padding:90px 0 40px}
         <div class="k">a year, at about $7,500 a system</div>
       </div>
       <div class="fl fl-b reveal" style="--rd:600ms">
-        <div class="k"><b>Hours a week a customer can reach you</b></div>
-        <div class="cb"><div class="nm you">You</div><div class="tr" style="--w:20%;--d:500ms"><div class="b you"></div><span class="v">45 h</span></div><div class="nm">Busiest nearby</div><div class="tr" style="--w:74%;--d:650ms"><div class="b"></div><span class="v">168 h</span></div></div>
+        <div class="k"><b>Hours a week someone answers</b></div>
+        <div class="cb"><div class="nm you">You</div><div class="tr" style="--w:20%;--d:500ms"><div class="b you"></div><span class="v">45 h</span></div><div class="nm">Top competitor</div><div class="tr" style="--w:74%;--d:650ms"><div class="b"></div><span class="v">168 h</span></div></div>
       </div></div>
     </figure>
   </div>
@@ -264,7 +267,7 @@ footer{background:#000;padding:90px 0 40px}
 <section class="band c" id="checkup">
   <div class="wrap">
     <h2>Your checkup, on one page.</h2>
-    <p class="sub">We follow one job through your business the way a customer does, next to the top three in your town. Nothing is sent to your customers.</p>
+    <p class="sub">We look at your business the way a customer does, then compare it with the top three in your town. It's free, and nothing is sent to your customers.</p>
     <div class="cards">
       <figure class="reveal">
         <div class="media ex">
@@ -276,14 +279,14 @@ footer{background:#000;padding:90px 0 40px}
       <figure class="reveal" style="--rd:120ms">
         <div class="media ex">
           <ol class="jr">
-            <li><i class="dot gap" style="--d:300ms"></i><b>First contact</b><span class="s gap">Gap</span></li>
-            <li><i class="dot" style="--d:450ms"></i><b>Reply</b><span class="s">In place</span></li>
-            <li><i class="dot ask" style="--d:600ms"></i><b>Quote follow-up</b><span class="s">Your call</span></li>
-            <li><i class="dot gap" style="--d:750ms"></i><b>After the job</b><span class="s gap">Gap</span></li>
+            <li><i class="dot gap" style="--d:300ms"></i><b>First contact</b><span class="s gap">Missing</span></li>
+            <li><i class="dot" style="--d:450ms"></i><b>Reply</b><span class="s">Working</span></li>
+            <li><i class="dot ask" style="--d:600ms"></i><b>Quote follow-up</b><span class="s">We'll ask you</span></li>
+            <li><i class="dot gap" style="--d:750ms"></i><b>After the job</b><span class="s gap">Missing</span></li>
           </ol>
         </div>
-        <h3>One job, first call to finished</h3>
-        <p>What's in place, and where jobs slip.</p>
+        <h3>Where jobs slip away</h3>
+        <p>From first call to finished job: what works and what's missing.</p>
       </figure>
       <figure class="reveal" style="--rd:240ms">
         <div class="media ex"><ol class="chg"><li><b>Answer every lead, any hour</b></li><li><b>Follow every quote to a yes or no</b></li><li><b>Ask every finished job for a review</b></li></ol></div>
@@ -291,17 +294,18 @@ footer{background:#000;padding:90px 0 40px}
         <p>Three fixes we'd set up and run for you.</p>
       </figure>
     </div>
+    <a class="textlink" href="p/samples/checkup-sample.pdf" target="_blank" rel="noopener">See a full sample checkup (PDF)</a>
   </div>
 </section>
 
 <section class="deep c">
   <div class="wrap">
-    <h2>We don't just point it out. We run it.</h2>
+    <h2>Then we fix it for you, every day.</h2>
     <div class="four">
       <div class="reveal"><h3>Every lead answered</h3><p>Missed calls texted back in seconds. Website requests answered right away.</p></div>
       <div class="reveal" style="--rd:100ms"><h3>Every quote followed</h3><p>Day 2 and day 7 check-ins, until it's a yes or a no.</p></div>
-      <div class="reveal" style="--rd:200ms"><h3>Every job reviewed</h3><p>A review request after each job, and past customers checked in on every few months.</p></div>
-      <div class="reveal" style="--rd:300ms"><h3>Nothing replaced</h3><p>Your website, phone and crew stay. Every message is signed with your business name.</p></div>
+      <div class="reveal" style="--rd:200ms"><h3>Every happy customer asked</h3><p>A review request after each finished job. Past customers get a check-in every season.</p></div>
+      <div class="reveal" style="--rd:300ms"><h3>Nothing to switch</h3><p>Your website, phone number and crew stay the same. Every message is signed with your business name.</p></div>
     </div>
   </div>
 </section>
@@ -309,9 +313,10 @@ footer{background:#000;padding:90px 0 40px}
 <section>
   <div class="wrap split">
     <div>
-      <h2>One page a month, in dollars.</h2>
-      <p class="sub">No dashboard to log into. Once a month you see what came back: calls caught, quotes won, past customers who booked again.</p>
-      <a class="pill" href="start.html">Get your back office checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
+      <h2>Every month, one page: what came back.</h2>
+      <p class="sub">No app to learn, no dashboard to log into. Once a month you get the jobs that came back, in dollars: missed calls caught, quotes won, past customers who booked again.</p>
+      <a class="textlink" href="p/samples/monthly-sample.pdf" target="_blank" rel="noopener">See a full sample report (PDF)</a><br>
+      <a class="pill" href="start.html">Get your free checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
     </div>
     <figure class="report reveal" aria-label="Example monthly report">
       <div class="hd"><b>Northside Heating &amp; Air</b><span>November</span></div>
@@ -333,8 +338,8 @@ footer{background:#000;padding:90px 0 40px}
     <h2>From checkup to running.</h2>
     <ol class="steps">
       <li class="reveal"><h3>Checkup</h3><p>One page on where jobs slip through at your business. Usually within a day. No call.</p></li>
-      <li class="reveal" style="--rd:100ms"><h3>Setup</h3><p>Ten minutes from you: a short form and adding us to your Google profile. We do the rest.</p></li>
-      <li class="reveal" style="--rd:200ms"><h3>Running</h3><p>Calls, quotes, reviews and past customers handled every day. You mark each finished job done on your phone.</p></li>
+      <li class="reveal" style="--rd:100ms"><h3>Setup</h3><p>About 15 minutes from you: a short form and adding us to your Google profile. We do the rest.</p></li>
+      <li class="reveal" style="--rd:200ms"><h3>We run it</h3><p>Calls, quotes, reviews and past customers handled every day. You just mark each finished job done on your phone.</p></li>
       <li class="reveal" style="--rd:300ms"><h3>Monthly report</h3><p>One page in dollars. Month to month, cancel anytime.</p></li>
     </ol>
   </div>
@@ -344,9 +349,9 @@ footer{background:#000;padding:90px 0 40px}
   <div class="wrap">
     <h2>Questions owners ask.</h2>
     <div class="faq">
-      <details><summary>What does it cost?</summary><p>It depends on what your business needs. Your checkup comes with a plain monthly price for your business. No call, no contract.</p></details>
+      <details><summary>What does it cost?</summary><p>One flat monthly price, no contract. Ask after your checkup and we'll tell you straight, by email. No sales call.</p></details>
       <details><summary>Do I have to replace anything?</summary><p>No. Your website, your phone and your crew stay as they are. We add the system that runs behind them.</p></details>
-      <details><summary>What do I have to do?</summary><p>About ten minutes once: a short form and adding us to your Google profile. After that, mark each finished job done on your phone. That's it.</p></details>
+      <details><summary>What do I have to do?</summary><p>About 15 minutes once: a short form and adding us to your Google profile. After that, mark each finished job done on your phone. That's it.</p></details>
       <details><summary>Will the texts sound like a robot?</summary><p>Every message is written in plain words and signed with your business name. Want one changed? Tell us and we change it.</p></details>
       <details><summary>Who is this for?</summary><p>Trade businesses that are already busy: HVAC, plumbing, electrical, roofing and more. If your phone rings more than you can answer, it's for you.</p></details>
       <details><summary>Is there a contract?</summary><p>No. Month to month, cancel anytime. Your Google profile, your reviews and your web address are yours and stay in your name.</p></details>
@@ -359,7 +364,7 @@ footer{background:#000;padding:90px 0 40px}
     <h2>See where your jobs slip through.</h2>
     <p class="sub">A one-page checkup of your business, from first call to finished job.</p>
     <p class="note">No call. No cost. Usually within a day.</p>
-    <a class="pill" href="start.html">Get your back office checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
+    <a class="pill" href="start.html">Get your free checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
   </div>
 </section>
 
@@ -370,7 +375,7 @@ footer{background:#000;padding:90px 0 40px}
     <div class="fcols">
       <div>
         <div class="muted">Work with us</div>
-        <p class="lead">Start with a free, one-page back office checkup.</p>
+        <p class="lead">Start with a free one-page checkup.</p>
         <a class="pill sm" href="start.html">Get your checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
       </div>
       <div>
