@@ -26,7 +26,6 @@ a{color:var(--ink)}
 .btn.line{background:transparent;color:#fff;border-color:#3a4a66}
 .btn.line:hover{border-color:#fff;background:transparent}
 .src{font-size:13px;color:var(--muted)}
-.paper{display:block;width:100%;height:auto;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16)}
 
 nav{position:sticky;top:0;background:rgba(13,22,38,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);z-index:10}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
@@ -42,8 +41,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 h1{font-size:60px;line-height:1.04;letter-spacing:-.01em}
 .lede{font-size:21px;color:var(--muted);margin:22px 0 34px;max-width:26em}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero figure{position:relative;max-width:520px;margin-left:auto}
-.hero .src{text-align:right;margin-top:14px}
+.scene{position:relative;max-width:500px;margin-left:auto;padding:0 0 0 40px}
+.scene .photo{display:block;width:100%;height:clamp(460px,66vh,600px);object-fit:cover;object-position:42% center;filter:saturate(.75) brightness(.8)}
+.scene .src{text-align:right;margin-top:14px}
+.fl{position:absolute;background:rgba(19,32,56,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.5);padding:20px 22px}
+.fl-a{left:0;top:9%;width:300px}
+.fl-a .big{font-size:56px;margin:6px 0 4px}
+.fl-b{right:-28px;bottom:12%;width:340px}
+.fl-b .cb{margin-top:14px;grid-template-columns:108px 1fr;font-size:14px}
 
 section{padding:96px 0;border-bottom:1px solid var(--rule)}
 h2{font-size:42px;line-height:1.1;max-width:18em}
@@ -69,7 +74,7 @@ h2{font-size:42px;line-height:1.1;max-width:18em}
 .cb .tr{position:relative;height:24px;background:#1a2943}
 .cb .b{position:absolute;inset:0 auto 0 0;width:var(--w);background:#5d6f8f;transform-origin:left}
 .cb .b.you{background:var(--brass)}
-.cb .v{position:absolute;left:var(--w);top:0;line-height:24px;padding-left:8px;font-weight:600;font-size:14px;color:#fff}
+.cb .v{position:absolute;left:var(--w);top:0;white-space:nowrap;line-height:24px;padding-left:8px;font-weight:600;font-size:14px;color:#fff}
 .jr{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;padding-top:30px}
 .jr::before{content:'';position:absolute;top:9px;left:0;right:0;height:2px;background:var(--rule);transform-origin:left}
 .jr li{position:relative;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
@@ -99,8 +104,9 @@ h2{font-size:42px;line-height:1.1;max-width:18em}
   .js .in .jr .dot{transform:none}
   .js .ch li{opacity:0;transform:translateX(-12px);transition:opacity .6s ease var(--d),transform .6s cubic-bezier(.2,.8,.2,1) var(--d)}
   .js .in .ch li{opacity:1;transform:none}
-  .js .hero figure{animation:rise 1s cubic-bezier(.2,.8,.2,1) both .15s}
-  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .js .scene .photo{animation:fade 1.2s ease both}
+  @keyframes fade{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+  .js .reveal{transition-delay:var(--rd,0ms)}
 }
 
 /* office */
@@ -175,7 +181,12 @@ footer a{color:var(--muted)}
   .cb{grid-template-columns:96px 1fr;font-size:14px}
   .jr{grid-template-columns:1fr 1fr;row-gap:44px}
   .jr::before{display:none}
-  .hero figure{margin:0 auto}
+  .scene{margin:0 auto;padding:0}
+  .scene .photo{height:440px}
+  .fl-a{left:12px;top:12px;width:auto;right:40%;padding:14px 16px}
+  .fl-a .big{font-size:38px}
+  .fl-b{right:12px;left:12px;bottom:50px;width:auto;padding:14px 16px}
+  .fl .k{font-size:13px}
   h1{font-size:42px}
   h2{font-size:32px}
   section{padding:68px 0}
@@ -217,9 +228,18 @@ footer a{color:var(--muted)}
         <a class="btn line" href="#checkup">See what's in it</a>
       </div>
     </div>
-    <figure>
-      <img class="paper" src="p/img/checkup-example.jpg" width="816" height="1056" alt="A one-page back office checkup for a made-up roofing company: $144,000 a year at stake, reviews and hours compared with the top three roofers nearby, one job from first contact to finished, and three changes.">
-      <figcaption class="src">A real checkup, for a made-up roofing company.</figcaption>
+    <figure class="scene">
+      <img class="photo" src="p/img/roof-work.webp" width="1400" height="932" alt="A roofer nailing down a roof">
+      <div class="card fl fl-a reveal" style="--rd:350ms" aria-label="$144,000 a year: what one more roof replacement a month is worth">
+        <div class="k"><b>What one more job a month is worth</b></div>
+        <div class="big"><span class="count" data-to="144000">$144,000</span></div>
+        <div class="k">a year, at about $12,000 a roof</div>
+      </div>
+      <div class="card fl fl-b reveal" style="--rd:650ms">
+        <div class="k"><b>Hours a week a customer can reach you</b></div>
+        <div class="cb"><div class="nm you">You</div><div class="tr" style="--w:20%;--d:500ms"><div class="b you"></div><span class="v">45 h</span></div><div class="nm">Busiest nearby</div><div class="tr" style="--w:74%;--d:650ms"><div class="b"></div><span class="v">168 h</span></div></div>
+      </div>
+      <figcaption class="src">Example figures for a made-up roofing company.</figcaption>
     </figure>
   </div>
 </header>
