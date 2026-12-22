@@ -2,423 +2,316 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23f2f2ef%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2313233f%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VeloClose</title>
-<meta name="claude:search" content="A dark one-page website for VeloClose, a back office service for trade businesses: missed calls texted back, instant replies, quote follow-up, reviews and past customers. A phone lock screen fills with a texted-back call, a won quote and a review; three photos of a work day show what the office misses; one job is shown two ways step by step; an example monthly report in dollars; what we handle; questions; and a call to get a back office checkup. No prices.">
 <meta name="description" content="You do the work. We run everything behind it: calls, quotes, follow-up, reviews and past customers, for trade businesses. Get a one-page back office checkup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE a back-office consultant for trade owners: calm, plain-spoken, shows instead of tells (2026-12-22)
-   IDEA the office behind the job: the same job shown two ways, usually vs with a back office behind you
-   PICTURE a realistic phone lock screen filling with those notifications, whole and in view on the first screen
-   COLOUR graphite ground #0f1012, raised surfaces #17191c, warm white ink, success green #34c47c, star gold #f5b301
-   TYPE Figtree 600 for headlines, Figtree 400 for text, Figtree 300 for the lock-screen clock
-   LAYOUT every section is one screen tall so only one is in view; laptop hero: words left, phone right, trades strip under the second screen */
-:root{color-scheme:dark;--bg:#0f1012;--surf:#17191c;--surf2:#1f2226;--ink:#f2f2ef;--mute:#9ba0a6;--line:#2a2d32;--green:#34c47c;--gtint:rgba(52,196,124,.13);--gold:#f5b301;--navh:70px;--gut:max(5vw,20px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:var(--navh)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Figtree",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;width:100%}
-/* one section = one screen */
-.sec{min-height:calc(100svh - var(--navh));display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7vh,80px) max(var(--gut),env(safe-area-inset-right,0px)) clamp(40px,7vh,80px) max(var(--gut),env(safe-area-inset-left,0px));scroll-snap-align:start;position:relative}
-h1{font-size:clamp(42px,5.2vw,72px);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance}
-h3{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0 0 10px}
-.lead{font-size:19px;color:var(--mute);max-width:32em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:#0f1012;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .2s ease,background .2s}
-.btn:hover{background:#fff;transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;height:var(--navh);display:flex;align-items:center;padding:0 var(--gut);background:rgba(15,16,18,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.logo{font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px;justify-self:start}
-.logo svg{width:24px;height:24px}
-.links{display:flex;gap:30px;font-size:15px}
-.links a{text-decoration:none;color:var(--mute);transition:color .2s}
-.links a:hover{color:var(--ink)}
-.nav .btn{justify-self:end;min-height:42px;padding:0 20px;font-size:15px}
-/* hero */
-.hero>.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;}
-.hero .lead{margin-top:24px}
-.act{margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.alt{font-size:16px;color:var(--mute);text-underline-offset:4px;padding:10px 0}
-.alt:hover{color:var(--ink)}
-.stage{position:relative;display:grid;place-items:center}
-.stage::before{content:"";position:absolute;width:min(110%,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(52,196,124,.12),transparent)}
-/* the phone */
-.phone{position:relative;width:clamp(250px,calc((100svh - var(--navh) - 130px) * .466),300px);aspect-ratio:9/19.3;border-radius:52px;padding:4px;background:linear-gradient(145deg,#5a5f66,#26292d 30%,#3b3f45 60%,#1a1c1f);box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 20px 40px -20px rgba(0,0,0,.6)}
-.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#33363b}
-.phone::before{left:-3px;top:22%;height:9%;box-shadow:0 70px 0 #33363b}
-.phone::after{right:-3px;top:28%;height:14%}
-.bezel{height:100%;border-radius:48px;background:#000;padding:8px}
-.screen{position:relative;height:100%;border-radius:41px;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 70% at 80% 0%,#2b4d5a 0%,transparent 60%),radial-gradient(110% 80% at 0% 100%,#3a2f4f 0%,transparent 60%),linear-gradient(180deg,#152029,#0b0f14)}
-.status{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;font-size:13px;font-weight:600}
-.status svg{height:11px}
-.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:31%;height:27px;border-radius:16px;background:#000}
-.lock{margin-top:16px;opacity:.9}
-.lock svg{width:12px;height:15px;display:block}
-.date{font-size:15px;font-weight:500;margin-top:8px;opacity:.85}
-.clock{font-size:clamp(64px,8vh,80px);font-weight:300;letter-spacing:-.03em;line-height:1;margin-top:2px}
-.notes{width:100%;padding:0 10px;margin-top:22px;display:grid;gap:7px}
-.note{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:rgba(255,255,255,.68);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#0d0e10;border-radius:20px;padding:11px 13px;font-size:13px;line-height:1.3}
-.note .app{display:flex;justify-content:space-between;color:rgba(0,0,0,.5);font-size:11.5px;margin-bottom:1px}
-.note b{display:block;font-weight:600;font-size:13.5px}
-.note p{color:#26292c}
-.ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
-.ico svg{width:18px;height:18px}
-.i-star{background:linear-gradient(#ffc93d,#f0a500)}
-.i-msg{background:linear-gradient(#45d483,#1f9a5c)}
-.i-web{background:linear-gradient(#3b3f45,#16181b)}
-.dock{width:100%;margin-top:auto;display:flex;justify-content:space-between;padding:6px 34px 0}
-.dock span{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
-.dock svg{width:17px;height:17px}
-.homebar{width:36%;height:5px;border-radius:3px;background:rgba(255,255,255,.85);margin:12px 0 8px}
-.anim .note{opacity:0;transform:translateY(-12px) scale(.97)}
-.anim .note.in{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
-/* trades strip, under the second screen's statement */
-.trades{margin-top:clamp(40px,8vh,72px);padding-top:24px;border-top:1px solid var(--line);display:flex;align-items:center;gap:32px;font-size:17px;font-weight:500;color:var(--mute)}
-.trades .lab{flex:none;color:var(--ink)}
-.mq{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq .track{display:flex;gap:40px;width:max-content;animation:mq 40s linear infinite}
-.mq span{white-space:nowrap}
-.mq .more{color:var(--green)}
-.mq:hover .track{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(calc(-50% - 20px))}}
-/* statement */
-.state h2{font-size:clamp(38px,5.6vw,80px);letter-spacing:-.04em;line-height:1.02;max-width:14em}
-.state .lead{margin-top:28px;font-size:21px}
-/* fixes */
-.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:stretch;min-height:min(600px,calc(100svh - var(--navh) - 120px));background:var(--surf);border-radius:28px;box-shadow:inset 0 0 0 1px var(--line);padding:clamp(14px,1.6vw,20px)}
-.fix.flip .txt{order:2}
-.txt{padding:clamp(14px,3vw,40px);align-self:center}
-.was{font-size:16px;color:var(--mute);margin-bottom:18px;padding-left:14px;border-left:2px solid var(--line)}
-.txt>p:last-child{font-size:18px;color:#c9ccd0}
-.pic{background:var(--bg);border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:12px}
-.bub{max-width:84%;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.4}
-.bub small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
-.bub.out{align-self:flex-end;background:var(--ink);color:#121417;border-bottom-right-radius:6px}
-.bub.out small{color:#5c6166}
-.bub.in{align-self:flex-start;background:var(--surf2);border-bottom-left-radius:6px}
-.rev{border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;background:var(--surf)}
-.rev b{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:2px}
-.rev b span{font-weight:400;color:var(--mute);font-size:13px}
-.stars{color:var(--gold);letter-spacing:1px}
-.tag{align-self:center;font-size:14px;font-weight:600;color:var(--green);background:var(--gtint);border-radius:999px;padding:6px 14px}
-.tag.missed{color:#ff8f85;background:rgba(255,143,133,.13)}
-/* the checkup: show the actual page */
-.checkup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:center}
-.look{list-style:none;counter-reset:l;margin:32px 0 36px;padding:0}
-.look li{counter-increment:l;display:grid;grid-template-columns:36px 1fr;column-gap:8px;padding:14px 0;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
-.look li::before{content:counter(l);grid-row:span 2;font-weight:600;color:var(--gold)}
-.look b{color:var(--ink);font-size:18px;font-weight:600}
-.sheet{margin:0;justify-self:center;max-width:460px}
-.sheet img{width:100%;display:block;border-radius:10px;box-shadow:0 50px 90px -30px rgba(0,0,0,.9);transform:rotate(1.5deg)}
-.sheet figcaption{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
-.cite{margin-top:24px;font-size:15px;color:var(--mute);max-width:46em;padding-left:14px;border-left:2px solid var(--gold)}
-.cite span{display:block;font-size:13px;margin-top:2px;opacity:.8}
-/* photos: a day on the job, and what the office is missing meanwhile */
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,6vh,56px)}
-.photos figure{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--surf)}
-.photos img{width:100%;height:100%;object-fit:cover;display:block}
-.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(10,11,12,.88));font-size:16px;line-height:1.35}
-.photos figcaption b{display:block;font-size:14px;font-weight:600;color:var(--gold);margin-bottom:2px}
-/* one job, two ways */
-.job h2{max-width:16em}
-.job .lead{margin-top:14px}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:32px}
-.pane{background:var(--surf);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;min-height:300px}
-.pane .lab{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
-.pane.with{background:linear-gradient(180deg,rgba(52,196,124,.07),transparent 60%),var(--surf);box-shadow:inset 0 0 0 1px rgba(52,196,124,.35)}
-.pane.with .lab{color:var(--green)}
-.ev{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--mute)}
-.ev::before{content:"";width:8px;height:8px;border-radius:50%;background:#4a4e54;flex:none;transform:translateY(-1px)}
-.ev.bad{color:#ff8f85}.ev.bad::before{background:#ff8f85}
-.ev.good{color:var(--green);font-weight:600}.ev.good::before{background:var(--green)}
-.day{font-size:13px;color:var(--mute);margin:4px 0 -6px}
-.with .bub.out{background:var(--ink)}
-/* the monthly page */
-.month{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.paper{background:#fbfaf7;color:#1f1d1a;border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform:rotate(-1deg)}
-.paper .who{display:flex;justify-content:space-between;font-size:13px;color:#7a766f;border-bottom:2px solid #1f1d1a;padding-bottom:10px}
-.paper .who b{color:#1f1d1a;font-size:15px}
-.paper .big{font-size:clamp(40px,4.6vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:22px;color:#1c7a4a}
-.paper .big+p{font-size:17px;margin-top:6px}
-.paper table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
-.paper td{padding:10px 0;border-top:1px solid #e7e3dc}
-.paper td.r{text-align:right;font-weight:600;white-space:nowrap}
-.paper .ex{font-size:12px;color:#8a867f;margin-top:14px}
-/* what we handle */
-.handle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(36px,6vw,96px);align-items:start}
-.handle .btn{margin-top:32px}
-.gets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-.gets li{border-top:1px solid var(--line);padding:18px 0;color:var(--mute);font-size:16px}
-.gets b{display:block;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
-/* how */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:56px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dashed var(--line)}
-.step{position:relative;padding-top:44px}
-.step::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
-.step:last-child::before{background:var(--green);border-color:var(--green)}
-.when{font-size:15px;font-weight:600;color:var(--green);margin-bottom:8px}
-.step p{color:var(--mute)}
-/* faq */
-.faqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,96px)}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:19px;font-weight:600}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--mute);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);padding-bottom:24px;max-width:38em}
-/* close: centred ask, the green light fades out well inside the section */
-.close{text-align:center;background:var(--surf);border-top:1px solid var(--line);padding-bottom:0;overflow:hidden}
-.close::before{content:"";position:absolute;left:50%;top:46%;width:min(900px,120vw);aspect-ratio:1.6;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(52,196,124,.14),transparent)}
-.close>.wrap:first-child{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.close h2{font-size:clamp(40px,6vw,76px);letter-spacing:-.035em}
-.close .lead{margin:20px auto 36px}
-.close small{display:block;margin-top:16px;font-size:15px;color:var(--mute)}
-.foot{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:26px 0;margin-top:40px}
-.foot a{text-decoration:none}
-@media(max-height:760px){.hero{padding-top:28px}.hero .lead{margin-top:18px}.act{margin-top:28px}.clock{font-size:54px}.lock{margin-top:10px}.note{padding:8px 11px;font-size:12.5px}.note b{font-size:13px}.notes{gap:6px}.dock span{width:36px;height:36px}.homebar{margin:9px 0 7px}}
-@media(max-width:980px){.links{display:none}.nav .wrap{grid-template-columns:1fr auto}.faqs,.month,.handle,.checkup{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:40px}.steps::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}.step{padding:0 0 0 44px}.photos{grid-template-columns:1fr 1fr}.photos figure:last-child{display:none}}
-@media(max-width:760px){.hero>.wrap{grid-template-columns:1fr;gap:56px;padding-top:24px}.hero .copy{min-height:calc(100svh - var(--navh) - 80px);display:flex;flex-direction:column;justify-content:center}.phone{width:280px}.vs{grid-template-columns:1fr}.pane{min-height:0}}
-@media(max-width:600px){.nav .btn{padding:0 16px}.logo{font-size:19px}.act .btn{width:100%}.trades{gap:20px}.phone{width:270px}.photos{grid-template-columns:1fr}.photos figure:nth-child(2){display:none}.gets{grid-template-columns:1fr}.paper{transform:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-snap-type:none}.mq .track{animation:none;flex-wrap:wrap;width:auto;gap:10px 32px}.mq [aria-hidden]{display:none}.mq{-webkit-mask-image:none;mask-image:none}}
+:root{--navy:#13233f;--brass:#b5832a;--ink:#1d2433;--muted:#5b6472;--rule:#d9d4cb;--soft:#f3f4f7;--bar:#9aa5b8;--w:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'Source Sans 3',Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.55;background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:var(--navy)}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;font-size:17px;border:2px solid var(--navy)}
+.btn:hover{background:#0b1730}
+.btn.line{background:transparent;color:var(--navy)}
+.btn.line:hover{background:var(--soft)}
+.src{font-size:13px;color:var(--muted)}
+
+nav{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);z-index:10}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;color:var(--navy);text-decoration:none;letter-spacing:.01em}
+.links{display:flex;gap:28px;align-items:center;font-size:16px}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--navy)}
+.links .btn{color:#fff;padding:10px 16px;font-size:15px}
+
+.hero{padding:84px 0 72px;border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+h1{font-size:56px;line-height:1.06;letter-spacing:-.01em}
+.hero p.lede{font-size:21px;color:var(--muted);margin:22px 0 32px;max-width:34em}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.exhibit{border-top:2px solid var(--navy);padding-top:14px}
+.exhibit .t{font-weight:600;font-size:15px}
+.exhibit .t span{font-weight:400;color:var(--muted)}
+.exhibit .f{font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.3;color:var(--navy);margin:10px 0 18px}
+.bars{display:grid;grid-template-columns:130px 1fr;row-gap:8px;column-gap:12px;align-items:center;font-size:15px}
+.bars .nm{color:var(--muted)}
+.bars .nm.you{color:var(--ink);font-weight:600}
+.bars .tr{position:relative;height:20px;background:var(--soft)}
+.bars .b{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+.bars .b.you{background:var(--brass)}
+.bars .v{position:absolute;top:0;padding-left:8px;font-weight:600;font-size:14px;line-height:20px}
+.exhibit .src{margin-top:12px}
+
+section{padding:88px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:40px;line-height:1.12;max-width:20em}
+.intro{font-size:20px;color:var(--muted);max-width:36em;margin-top:16px}
+
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.8)}
+.photos figcaption{margin-top:12px;font-size:16px;color:var(--muted)}
+.photos figcaption b{display:block;color:var(--navy);font-family:'Source Serif 4',Georgia,serif;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+.stats .n{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:48px;color:var(--navy);line-height:1}
+.stats p{margin:10px 0 8px;font-size:17px}
+
+.method{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:44px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;padding:18px 0;border-top:1px solid var(--rule)}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:26px;color:var(--navy);line-height:1.1}
+.steps b{display:block;font-size:19px}
+.steps span{color:var(--muted);font-size:17px}
+.sample img{width:100%;display:block;border:1px solid var(--rule);box-shadow:0 18px 40px rgba(19,35,63,.12)}
+.sample .src{margin-top:10px}
+.method .btn{margin-top:28px}
+
+table.ways{width:100%;border-collapse:collapse;margin-top:44px;font-size:17px}
+.ways th{text-align:left;font-weight:600;font-size:15px;color:var(--muted);padding:0 20px 12px 0;border-bottom:2px solid var(--navy)}
+.ways th:last-child{color:var(--navy)}
+.ways td{padding:20px 20px 20px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ways td:first-child{font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:var(--navy);font-size:19px;width:24%}
+.ways td:nth-child(2){color:var(--muted);width:34%}
+.ways td:last-child b{color:var(--brass)}
+
+.month{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.paper{border:1px solid var(--rule);padding:30px 32px;box-shadow:0 18px 40px rgba(19,35,63,.08)}
+.paper .hd{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);border-bottom:1.5px solid var(--navy);padding-bottom:8px}
+.paper .hd b{color:var(--navy)}
+.paper .tot{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:46px;color:var(--brass);margin-top:18px;line-height:1}
+.paper .sub{color:var(--muted);margin:6px 0 16px}
+.paper table{width:100%;border-collapse:collapse;font-size:16px}
+.paper td{padding:10px 0;border-top:1px solid var(--rule)}
+.paper td:last-child{text-align:right;font-weight:600}
+.paper .src{margin-top:14px}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.three .k{font-size:14px;font-weight:600;color:var(--brass)}
+.three h3{font-size:22px;margin:6px 0 8px}
+.three p{color:var(--muted);font-size:17px}
+.handle{display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px;margin-top:40px}
+.handle div{padding:16px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:170px 1fr;gap:16px}
+.handle b{font-weight:600}
+.handle span{color:var(--muted)}
+
+.faq{margin-top:36px;max-width:800px}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 32px 20px 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:var(--navy);font-size:20px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:18px;font-size:24px;color:var(--muted)}
+.faq details[open] summary::after{content:'\2013'}
+.faq p{padding:0 0 22px;color:var(--muted);max-width:40em}
+
+section.close{background:var(--navy);color:#fff;border:0}
+.close h2{color:#fff}
+.close p{color:#c7cedb;font-size:20px;margin:16px 0 30px;max-width:34em}
+.close .btn{background:#fff;color:var(--navy);border-color:#fff}
+.close .btn:hover{background:#e9ecf2}
+.close .alt{margin-top:18px;font-size:16px;color:#c7cedb}
+.close .alt a{color:#fff}
+footer{padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .links a:not(.btn){display:none}
+  .hero{padding:52px 0}
+  .hero .wrap,.method,.month{grid-template-columns:1fr;gap:44px}
+  h1{font-size:40px}
+  h2{font-size:31px}
+  section{padding:64px 0}
+  .photos,.stats,.three{grid-template-columns:1fr;gap:28px}
+  .handle{grid-template-columns:1fr}
+  .handle div{grid-template-columns:1fr;gap:2px}
+  table.ways thead{display:none}
+  table.ways,table.ways tbody,table.ways tr,table.ways td{display:block;width:100% !important}
+  .ways tr{border-bottom:1px solid var(--rule);padding:18px 0}
+  .ways td{border:0;padding:4px 0}
+  .ways td:nth-child(2)::before{content:'Usually: ';font-weight:600;color:var(--ink)}
+  .ways td:last-child::before{content:'With a back office: ';font-weight:600;color:var(--navy)}
+  .bars{grid-template-columns:100px 1fr}
+  .wrap{padding:0 20px}
+}
 </style>
 </head>
 <body>
 
-<header class="nav" id="nav"><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#f2f2ef" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>VeloClose</a>
-  <nav class="links" aria-label="Sections"><a href="#checkup">The checkup</a><a href="#path">How a job runs</a><a href="#handle">What we handle</a><a href="#faq">Questions</a></nav>
-  <a class="btn" href="start.html">Get your checkup</a>
-</div></header>
-
-<section class="sec hero" id="top">
+<nav aria-label="Main">
   <div class="wrap">
-    <div class="copy">
+    <a class="brand" href="#top">VeloClose</a>
+    <div class="links">
+      <a href="#checkup">The checkup</a>
+      <a href="#ways">How a job runs</a>
+      <a href="#handle">What we handle</a>
+      <a href="#faq">Questions</a>
+      <a class="btn" href="start.html">Get your checkup</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <div>
       <h1>You do the work. We run everything behind it.</h1>
-      <p class="lead">We find where jobs slip through your business, then we run the fix: calls, quotes, follow-up, reviews and past customers. It sits on top of what you already have.</p>
-      <div class="act">
+      <p class="lede">We find where jobs slip through your business, then we run the fix: calls, quotes, follow-up, reviews and past customers. It sits on top of what you already have.</p>
+      <div class="ctas">
         <a class="btn" href="start.html">Get your back office checkup</a>
-        <a class="alt" href="#path">See how one job runs</a>
+        <a class="btn line" href="#ways">See how one job runs</a>
       </div>
     </div>
+    <figure class="exhibit" aria-label="Example exhibit from a checkup">
+      <div class="t">Exhibit 2. <span>Hours a week a customer can reach someone</span></div>
+      <div class="f">Your phone is answered 45 hours a week. The busiest roofer nearby can be reached all 168.</div>
+      <div class="bars">
+        <div class="nm you">You</div><div class="tr"><div class="b you" style="width:22%"></div><span class="v" style="left:22%">45 h</span></div>
+        <div class="nm">Competitor A</div><div class="tr"><div class="b" style="width:82%"></div><span class="v" style="left:82%">168 h</span></div>
+        <div class="nm">Competitor B</div><div class="tr"><div class="b" style="width:82%"></div><span class="v" style="left:82%">168 h</span></div>
+        <div class="nm">Competitor C</div><div class="tr"><div class="b" style="width:27%"></div><span class="v" style="left:27%">55 h</span></div>
+      </div>
+      <figcaption class="src">From an example checkup for a made-up roofing company.</figcaption>
+    </figure>
+  </div>
+</header>
 
-    <div class="stage" role="img" aria-label="Example: a roofer's phone lock screen showing a missed call texted back, a quote won on follow-up and a new five-star review">
-      <div class="phone"><div class="bezel"><div class="screen" id="screen">
-        <div class="isl"></div>
-        <div class="status"><span>9:41</span><span><svg viewBox="0 0 54 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/><path d="M27 3.2a8 8 0 0 1 10 0l-1.3 1.4a6 6 0 0 0-7.4 0zM29.4 5.8a4.4 4.4 0 0 1 5.2 0L32 8.6z"/><rect x="40.5" y=".5" width="11" height="10" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="42" y="2" width="8" height="7" rx="1.8"/><rect x="52.3" y="3.6" width="1.4" height="3.8" rx=".7" opacity=".5"/></svg></span></div>
-        <div class="lock"><svg viewBox="0 0 12 15" fill="#fff"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="1.6"/><rect y="6" width="12" height="9" rx="2.2"/></svg></div>
-        <div class="date">Tuesday, December 8</div>
-        <div class="clock">9:41</div>
-        <div class="notes">
-          <div class="note"><span class="ico i-msg"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4.5A2.5 2.5 0 015.5 2h9A2.5 2.5 0 0117 4.5v7a2.5 2.5 0 01-2.5 2.5H8l-4 3.5V14h-.5A.5.5 0 013 13.5z"/></svg></span><div><div class="app"><span>Messages</span><span>now</span></div><b>Missed call, texted back</b><p>"Leak after the storm. Can someone come tomorrow?"</p></div></div>
-          <div class="note"><span class="ico i-web"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5l4 4 8-9"/></svg></span><div><div class="app"><span>Quote follow-up</span><span>9:12</span></div><b>Quote won, day 5</b><p>Sarah K.: "Yes, let's get it on the schedule."</p></div></div>
-          <div class="note"><span class="ico i-star"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></span><div><div class="app"><span>Google Business</span><span>8:40</span></div><b>New 5-star review</b><p>Dana R.: "Crew was great and cleaned up everything."</p></div></div>
-        </div>
-        <div class="dock"><span><svg viewBox="0 0 20 20" fill="#fff"><path d="M6.5 2h7v3.2L12 8v8.5a2 2 0 0 1-4 0V8L6.5 5.2z"/></svg></span><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h2l1.5-2h3L13 5h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="10.5" r="3"/></svg></span></div>
-        <div class="homebar"></div>
-      </div></div></div>
+<section>
+  <div class="wrap">
+    <h2>Most jobs aren't lost on the job site. They're lost in the office.</h2>
+    <p class="intro">A call nobody picked up. A quote nobody chased. A happy customer nobody asked back. None of it shows up anywhere, so it keeps happening.</p>
+    <div class="photos">
+      <figure><img src="p/img/roof-work.webp" alt="A roofer working on a roof" loading="lazy"><figcaption><b>2:14 pm</b>You're on a roof. The phone rings in your truck.</figcaption></figure>
+      <figure><img src="p/img/electric-work.webp" alt="An electrician working on a panel" loading="lazy"><figcaption><b>4:30 pm</b>Monday's quote is still waiting on a follow-up.</figcaption></figure>
+      <figure><img src="p/img/house.webp" alt="A family home" loading="lazy"><figcaption><b>7:42 pm</b>A homeowner finds you on Google. You're closed.</figcaption></figure>
+    </div>
+    <div class="stats">
+      <div><div class="n">7&times;</div><p>Leads contacted within an hour were nearly seven times as likely to become real prospects as leads contacted even an hour later.</p><div class="src">Harvard Business Review, "The Short Life of Online Sales Leads", 2011.</div></div>
+      <div><div class="n">37%</div><p>of companies in the same study answered a new lead within an hour. 23% never answered at all.</p><div class="src">Same study: 1.25 million leads, 42 US companies.</div></div>
+      <div><div class="n">5&ndash;9%</div><p>more revenue for each extra star on Yelp, for independent restaurants. Reputation pays most for independents.</p><div class="src">M. Luca, Harvard Business School, 2011.</div></div>
     </div>
   </div>
 </section>
 
-<section class="sec state"><div class="wrap">
-  <h2>Most jobs aren't lost on the job site. They're lost in the office.</h2>
-  <p class="lead">A call nobody picked up. A quote nobody chased. A happy customer nobody asked back. None of it shows up anywhere, so it keeps happening.</p>
-  <div class="photos">
-    <figure><img src="p/img/roof-work.webp" alt="A roofer nailing down decking on a roof" loading="lazy"><figcaption><b>2:14 pm</b>You're on a roof. The phone rings in your truck.</figcaption></figure>
-    <figure><img src="p/img/electric-work.webp" alt="An electrician working on a panel" loading="lazy"><figcaption><b>4:30 pm</b>Monday's quote is still waiting on a follow-up.</figcaption></figure>
-    <figure><img src="p/img/house.webp" alt="A family home with a front lawn" loading="lazy"><figcaption><b>7:42 pm</b>A homeowner finds you on Google. You're closed.</figcaption></figure>
-  </div>
-  <div class="trades" aria-label="Who it's for"><span class="lab">Built for</span><div class="mq"><div class="track" id="track"></div></div></div>
-</div></section>
-
-<section class="sec" id="checkup"><div class="wrap checkup">
-  <div>
+<section id="checkup">
+  <div class="wrap">
     <h2>Before we touch anything, we look.</h2>
-    <p class="lead" style="margin-top:20px">Every business starts with a one-page checkup. We follow one job through your business the way a customer does, and put a dollar figure on where it slips.</p>
-    <ol class="look">
-      <li><b>Can they reach you?</b>Calls, texts, after hours, a phone that taps to call.</li>
-      <li><b>How fast do they hear back?</b>Quote requests, website messages, first reply.</li>
-      <li><b>Does every quote get chased?</b>Until it's a yes or a no, not until you get busy.</li>
-      <li><b>Do they come back?</b>Reviews, past customers, the next job in two years.</li>
-    </ol>
-    <a class="btn" href="start.html">Get your back office checkup</a>
+    <p class="intro">Every business starts with a one-page checkup. We follow one job through your business the way a customer does, compare you with the top three in your area, and put a dollar figure on what's at stake.</p>
+    <div class="method">
+      <div>
+        <ol class="steps">
+          <li><div><b>Can they reach you?</b><span>Calls, texts, after hours, a phone number that taps to call.</span></div></li>
+          <li><div><b>How fast do they hear back?</b><span>Quote requests, website messages, the first reply.</span></div></li>
+          <li><div><b>Does every quote get chased?</b><span>Until it's a yes or a no, not until you get busy.</span></div></li>
+          <li><div><b>Do they come back?</b><span>Reviews, past customers, the next job in two years.</span></div></li>
+        </ol>
+        <a class="btn" href="start.html">Get your back office checkup</a>
+      </div>
+      <figure class="sample">
+        <img src="p/img/checkup-example.jpg" alt="Example back office checkup for a made-up roofing company: what one more job a month is worth, new reviews and hours reachable compared with the top three roofers nearby, one job from first contact to finished, and three changes we'd make.">
+        <figcaption class="src">Example checkup for a made-up business.</figcaption>
+      </figure>
+    </div>
   </div>
-  <figure class="sheet"><img src="p/img/checkup-example.jpg" alt="Example back office checkup for a made-up roofing company: what one more job a month is worth, a missed after-hours call shown next to a texted-back one, and three things to change" loading="lazy"><figcaption>Example checkup for a made-up business.</figcaption></figure>
-</div></section>
+</section>
 
-<section class="sec job" id="path"><div class="wrap">
-  <h2>They call while you're on a roof.</h2>
-  <p class="lead">One job, from first call to finished. Left is how it usually goes. Right is with a back office behind you. The messages are examples.</p>
-  <div class="vs">
-    <div class="pane" role="img" aria-label="Usually: a missed call that goes to the next company">
-      <p class="lab">Usually</p>
-      <span class="tag missed">Missed call, 2:14 pm</span>
-      <p class="ev">Voicemail. They don't leave one.</p>
-      <p class="ev bad">They call the next company on the list.</p>
-    </div>
-    <div class="pane with" role="img" aria-label="With a back office: the missed call gets a text back and turns into a job">
-      <p class="lab">With a back office behind you</p>
-      <span class="tag missed">Missed call, 2:14 pm</span>
-      <div class="bub out"><small>Sent for you, seconds later</small>Hi, it's Northside Roofing. Sorry I missed you, I'm up on a job. What do you need?</div>
-      <div class="bub in">Leak over the garage. Can someone look this week?</div>
-      <span class="tag">You get a ping with the details</span>
-    </div>
-  </div>
-  <p class="cite">Businesses that answered a new lead within the hour were about seven times more likely to reach a real conversation than ones that waited longer. <span>Harvard Business Review, "The Short Life of Online Sales Leads", 2011.</span></p>
-</div></section>
-
-<section class="sec job"><div class="wrap">
-  <h2>They ask for a price at 9 pm.</h2>
-  <div class="vs">
-    <div class="pane" role="img" aria-label="Usually: the form waits until morning">
-      <p class="lab">Usually</p>
-      <p class="ev">Quote form sent, 9:04 pm.</p>
-      <p class="ev">It sits in your inbox until morning.</p>
-      <p class="ev bad">By then they've booked someone who answered.</p>
-    </div>
-    <div class="pane with" role="img" aria-label="With a back office: an answer in seconds and a visit booked">
-      <p class="lab">With a back office behind you</p>
-      <p class="ev">Quote form sent, 9:04 pm.</p>
-      <div class="bub out"><small>Sent for you, seconds later</small>Thanks Mark, got your request for the roof. Could we take a look Thursday or Friday?</div>
-      <div class="bub in">Friday morning works.</div>
-      <p class="ev good">Booked before you're up.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec job"><div class="wrap">
-  <h2>The quote goes quiet.</h2>
-  <div class="vs">
-    <div class="pane" role="img" aria-label="Usually: nobody follows up on the quote">
-      <p class="lab">Usually</p>
-      <p class="ev">Quote sent Monday.</p>
-      <p class="ev">No answer. You get busy. Nobody follows up.</p>
-      <p class="ev bad">Gone, and you never find out why.</p>
-    </div>
-    <div class="pane with" role="img" aria-label="With a back office: polite follow-ups win the job">
-      <p class="lab">With a back office behind you</p>
-      <p class="day">Day 2</p>
-      <div class="bub out">Hi Sarah, any questions on the quote? Happy to walk you through it.</div>
-      <p class="day">Day 5</p>
-      <div class="bub out">Still want to get this done before winter? We have a spot next week.</div>
-      <div class="bub in">Yes, let's get it on the schedule.</div>
-      <p class="ev good">Won back.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec job"><div class="wrap">
-  <h2>The job is done.</h2>
-  <div class="vs">
-    <div class="pane" role="img" aria-label="Usually: a happy customer is never asked back">
-      <p class="lab">Usually</p>
-      <p class="ev">Happy customer. Nobody asks for a review.</p>
-      <p class="ev">Two years later they need you again.</p>
-      <p class="ev bad">They can't find your number, so they search and pick someone new.</p>
-    </div>
-    <div class="pane with" role="img" aria-label="With a back office: a review request after the job and a check-in later">
-      <p class="lab">With a back office behind you</p>
-      <div class="bub out"><small>After you tap "job done"</small>Thanks for having us out, Dana! Would you leave a quick review? It really helps.</div>
-      <div class="rev"><b>Dana R.<span>Google review</span></b><span class="stars">★★★★★</span> Crew was great and cleaned up everything.</div>
-      <p class="day">Next spring</p>
-      <div class="bub out">Hi Dana, want us to take a quick look at the roof after the winter?</div>
-      <p class="ev good">They come back to you.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec" id="month"><div class="wrap month">
-  <div>
-    <h2>One page a month, in dollars.</h2>
-    <p class="lead" style="margin-top:20px">No dashboard to log into. Once a month you see what came back to you: calls caught, quotes won, past customers who booked again.</p>
-  </div>
-  <div class="paper" role="img" aria-label="Example monthly report showing $38,400 in jobs that came back">
-    <div class="who"><b>Northside Roofing</b><span>November</span></div>
-    <p class="big">$38,400</p>
-    <p>in jobs came back to you in November.</p>
-    <table>
-      <tr><td>Quotes won on follow-up</td><td class="r">3 jobs, $28,200</td></tr>
-      <tr><td>Missed calls texted back</td><td class="r">2 jobs, $6,900</td></tr>
-      <tr><td>Past customers who booked again</td><td class="r">2 jobs, $3,300</td></tr>
-      <tr><td>New Google reviews</td><td class="r">+11</td></tr>
+<section id="ways">
+  <div class="wrap">
+    <h2>One job, two ways.</h2>
+    <p class="intro">The same job from first call to finished: how it usually goes, and how it goes with a back office behind you.</p>
+    <table class="ways">
+      <thead><tr><th scope="col">When</th><th scope="col">Usually</th><th scope="col">With a back office behind you</th></tr></thead>
+      <tbody>
+        <tr><td>They call while you're on a&nbsp;roof</td><td>Voicemail. They don't leave one, and call the next company on the list.</td><td>They get a text back within seconds, signed with your business name. You get the details. <b>You call back a lead, not a stranger.</b></td></tr>
+        <tr><td>They ask for a price at 9&nbsp;pm</td><td>It sits in your inbox until morning. By then they've booked someone who answered.</td><td>An instant reply with a link to pick an estimate time. <b>Booked before you're up.</b></td></tr>
+        <tr><td>The quote goes quiet</td><td>No answer. You get busy. Nobody follows up, and you never find out why.</td><td>A check-in on day 2 and day 7, until it's a yes or a no. <b>Won back, or closed for a reason you know.</b></td></tr>
+        <tr><td>The job is done</td><td>Nobody asks for a review. Two years later they can't find your number.</td><td>A review request the next day, then a check-in every few months. <b>They come back to you.</b></td></tr>
+      </tbody>
     </table>
-    <p class="ex">Example report for a made-up business. Dollar amounts come only from jobs the owner marks won.</p>
   </div>
-</div></section>
+</section>
 
-<section class="sec" id="how"><div class="wrap">
-  <h2>Ten minutes from you. We do the rest.</h2>
-  <div class="steps">
-    <div class="step"><p class="when">First</p><h3>We send you a checkup</h3><p>One page on where jobs slip through at your business, from first call to finished. No call needed.</p></div>
-    <div class="step"><p class="when">Then</p><h3>We set it up on top of what you have</h3><p>Your website, your phone and your crew stay. We add the system behind them. Texting switches on once the phone carriers approve your business.</p></div>
-    <div class="step"><p class="when">Every day after</p><h3>It runs on its own</h3><p>Calls, quotes, reviews and past customers handled. You tap "job done" after each job, and get one page a month in dollars.</p></div>
+<section>
+  <div class="wrap month">
+    <div>
+      <h2>One page a month, in dollars.</h2>
+      <p class="intro">No dashboard to log into. Once a month you see what came back to you: calls caught, quotes won, past customers who booked again.</p>
+    </div>
+    <figure class="paper" aria-label="Example monthly report">
+      <div class="hd"><b>Northside Roofing</b><span>November</span></div>
+      <div class="tot">$38,400</div>
+      <div class="sub">in jobs came back to you in November.</div>
+      <table>
+        <tr><td>Quotes won on follow-up</td><td>3 jobs</td></tr>
+        <tr><td>Missed calls caught</td><td>2 jobs</td></tr>
+        <tr><td>Past customers who booked again</td><td>2 jobs</td></tr>
+        <tr><td>New Google reviews</td><td>+11</td></tr>
+      </table>
+      <figcaption class="src">Example report for a made-up business. Dollar amounts come only from jobs the owner marks won.</figcaption>
+    </figure>
   </div>
-</div></section>
+</section>
 
-<section class="sec" id="handle"><div class="wrap handle">
-  <div>
+<section id="how">
+  <div class="wrap">
+    <h2>Ten minutes from you. We do the rest.</h2>
+    <div class="three">
+      <div><div class="k">First</div><h3>We send you a checkup</h3><p>One page on where jobs slip through at your business, from first call to finished. No call needed.</p></div>
+      <div><div class="k">Then</div><h3>We set it up on top of what you have</h3><p>Your website, your phone and your crew stay. We add the system behind them. Texting switches on once the phone carriers approve your business.</p></div>
+      <div><div class="k">Every day after</div><h3>It runs on its own</h3><p>Calls, quotes, reviews and past customers handled. You tap "job done" after each job, and get one page a month in dollars.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="handle">
+  <div class="wrap">
     <h2>What we handle.</h2>
-    <a class="btn" href="start.html">Get your back office checkup</a>
+    <div class="handle">
+      <div><b>Missed calls</b><span>Texted back in seconds, from a local number on Google and your site.</span></div>
+      <div><b>New requests</b><span>Every website request answered right away, with an alert to you.</span></div>
+      <div><b>Quote follow-up</b><span>Every quote followed up until it's a yes or a no.</span></div>
+      <div><b>Booking</b><span>Confirmations and reminders, so fewer no-shows.</span></div>
+      <div><b>Reviews</b><span>A request after every job. You hear about a bad one right away.</span></div>
+      <div><b>Past customers</b><span>A check-in every few months, so they come back to you.</span></div>
+      <div><b>Google profile</b><span>Kept complete and current.</span></div>
+      <div><b>A website</b><span>If yours needs one. Most busy shops keep theirs.</span></div>
+    </div>
   </div>
-  <ul class="gets">
-    <li><b>Missed calls</b>Texted back in seconds, from a local number on Google and your site.</li>
-    <li><b>New requests</b>Every website message answered right away, with a ping to you.</li>
-    <li><b>Quote follow-up</b>Every quote followed up until it's a yes or a no.</li>
-    <li><b>Booking</b>Confirmations and reminders, so fewer no-shows.</li>
-    <li><b>Reviews</b>A request after every job. You hear about a bad one right away.</li>
-    <li><b>Past customers</b>A check-in every few months, so they come back to you.</li>
-    <li><b>Google profile</b>Kept complete and current.</li>
-    <li><b>A website</b>If yours needs one. Most busy shops keep theirs.</li>
-  </ul>
-</div></section>
+</section>
 
-<section class="sec" id="faq"><div class="wrap faqs">
-  <h2>Questions owners ask.</h2>
-  <div>
-    <details open><summary>What does it cost?</summary><p>It depends on what your business needs. Your checkup comes with a plain monthly price for your business. No call, no contract.</p></details>
-    <details><summary>Do I have to replace anything?</summary><p>No. Your website, your phone and your crew stay as they are. We add the system that runs behind them.</p></details>
-    <details><summary>What do I have to do?</summary><p>About ten minutes once: a short form and adding us to your Google profile. After that, tap "job done" on your phone after each job. That's it.</p></details>
-    <details><summary>Will the texts sound like a robot?</summary><p>Every message is written in plain words and signed with your business name. Want one changed? Tell us and we change it.</p></details>
-    <details><summary>Who is this for?</summary><p>Trade businesses that are already busy: roofers, HVAC, electricians, plumbers and more. If your phone rings more than you can answer, it's for you.</p></details>
-    <details><summary>Is there a contract?</summary><p>No. Month to month, cancel anytime. Your Google profile, your reviews and your web address are yours and stay in your name.</p></details>
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions owners ask.</h2>
+    <div class="faq">
+      <details><summary>What does it cost?</summary><p>It depends on what your business needs. Your checkup comes with a plain monthly price for your business. No call, no contract.</p></details>
+      <details><summary>Do I have to replace anything?</summary><p>No. Your website, your phone and your crew stay as they are. We add the system that runs behind them.</p></details>
+      <details><summary>What do I have to do?</summary><p>About ten minutes once: a short form and adding us to your Google profile. After that, tap "job done" on your phone after each job. That's it.</p></details>
+      <details><summary>Will the texts sound like a robot?</summary><p>Every message is written in plain words and signed with your business name. Want one changed? Tell us and we change it.</p></details>
+      <details><summary>Who is this for?</summary><p>Trade businesses that are already busy: roofers, HVAC, electricians, plumbers and more. If your phone rings more than you can answer, it's for you.</p></details>
+      <details><summary>Is there a contract?</summary><p>No. Month to month, cancel anytime. Your Google profile, your reviews and your web address are yours and stay in your name.</p></details>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="sec close">
+<section class="close">
   <div class="wrap">
     <h2>Find out where your jobs slip through.</h2>
-    <p class="lead">A one-page checkup of your business, from first call to finished job. No call, no cost.</p>
+    <p>A one-page checkup of your business, from first call to finished job. No call, no cost.</p>
     <a class="btn" href="start.html">Get your back office checkup</a>
-    <small>or email everett@veloclose.com</small>
+    <div class="alt">or email <a href="mailto:everett@veloclose.com">everett@veloclose.com</a></div>
   </div>
-  <footer class="wrap foot"><span>© 2026 VeloClose LLC</span><a href="mailto:everett@veloclose.com">everett@veloclose.com</a></footer>
 </section>
 
-<script>
-{
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+</main>
 
-// trades strip: list twice so the loop is seamless; the copy is hidden from screen readers
-const trades=['Roofers','HVAC','Electricians','Plumbers','Remodelers','Landscapers','Garage doors','Pest control','Fencing','Painters','Pool service','Tree service','Concrete','Flooring','Cleaners','Movers'];
-const one=trades.map(t=>`<span>${t}</span>`).join('')+'<span class="more">and more</span>';
-document.getElementById('track').innerHTML=`<div style="display:contents">${one}</div><div style="display:contents" aria-hidden="true">${one}</div>`;
+<footer><div class="wrap"><span>&copy; 2026 VeloClose LLC</span><a href="mailto:everett@veloclose.com">everett@veloclose.com</a></div></footer>
 
-// hero: notifications land one by one on load, newest on top (the page's one orchestrated moment)
-const screen=document.getElementById('screen'),notes=[...screen.querySelectorAll('.note')];
-if(!still){screen.classList.add('anim');notes.forEach((n,k)=>setTimeout(()=>n.classList.add('in'),600+k*700))}
-console.assert(notes.length===3,'three notifications');
-}
-</script>
 </body>
 </html>
