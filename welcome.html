@@ -226,6 +226,8 @@ f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTARE
 
 async function send(){
   if(val('botcheck'))return;
+  // ?demo shows the thank-you screen without sending (used by demo/flow.html)
+  if(new URLSearchParams(location.search).has('demo')){steps[i].classList.remove('on');act.style.display='none';bar.style.width='100%';document.getElementById('done').classList.add('on');return}
   const dom=val('Domain')+(val('Domain').includes('help me')?'':': '+val('Domain name')+(val('Domain company')?' (with '+val('Domain company')+')':''));
   const body={
     access_key:W3F_KEY,
