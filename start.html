@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23f2f2ef%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Get your free website | VeloClose</title>
-<meta name="description" content="Tell us about your business and we'll build your free website, usually the same day.">
-<meta name="claude:search" content="VeloClose free website request form, one question at a time">
+<title>Get your back office checkup | VeloClose</title>
+<meta name="description" content="Tell us about your business and we'll send you a one-page back office checkup, usually within a day. No call.">
+<meta name="claude:search" content="VeloClose back office checkup request form, one question at a time">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -70,7 +70,7 @@ a.btn{text-decoration:none}
 
   <section class="step on" data-req="Business">
     <h1 class="q">What's your business called?</h1>
-    <p class="hint">We'll build your free website around it, usually the same day.</p>
+    <p class="hint">We'll walk through it the way a customer does and send you a one-page checkup, usually within a day. No call.</p>
     <div class="field"><input name="Business" aria-label="Business name" placeholder="Northside Plumbing" autocomplete="organization"></div>
   </section>
 
@@ -109,9 +109,12 @@ a.btn{text-decoration:none}
 
   <section class="step">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">What are your main services?</h2>
-    <p class="hint">A few words is plenty. Skip if you'd rather we pull them from Google.</p>
-    <div class="field"><textarea name="Services" aria-label="Main services" placeholder="Drain cleaning, water heaters, repiping"></textarea></div>
+    <h2 class="q">How big is a typical job?</h2>
+    <p class="hint">Roughly. It's how we put a dollar figure on what slips through. Skip if you'd rather not say.</p>
+    <input type="hidden" name="Job size">
+    <div class="chips" data-for="Job size">
+      <button class="chip" type="button">Under $1,000</button><button class="chip" type="button">$1,000 to $5,000</button><button class="chip" type="button">$5,000 to $20,000</button><button class="chip" type="button">Over $20,000</button>
+    </div>
   </section>
 
   <section class="step" data-req="First name,Email">
@@ -129,8 +132,8 @@ a.btn{text-decoration:none}
 
   <section class="step done" id="done" tabindex="-1">
     <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#34c47c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h2 class="q">Got it. Your free website is on the way.</h2>
-    <p class="hint">We'll email you the link, usually the same day. Questions? everett@veloclose.com</p>
+    <h2 class="q">Got it. Your checkup is on the way.</h2>
+    <p class="hint">We'll email it to you, usually within a day. Questions? everett@veloclose.com</p>
     <div class="act"><a class="btn" href="./">Back to the site</a></div>
   </section>
 </form>
@@ -147,7 +150,7 @@ const val=n=>(f.elements[n]?.value||'').trim();
 function show(k){
   steps[i].classList.remove('on');i=k;steps[i].classList.add('on');err.textContent='';
   bar.style.width=(i/steps.length*100)+'%';
-  next.textContent=i===steps.length-1?'Get my free website':(steps[i].dataset.req?'Next':'Next, or skip');
+  next.textContent=i===steps.length-1?'Get my checkup':(steps[i].dataset.req?'Next':'Next, or skip');
   const first=steps[i].querySelector('input:not([type=hidden]):not(.hp),textarea,.chip');
   if(first&&!(first.closest('.more')))first.focus({preventScroll:true});
 }
@@ -177,10 +180,10 @@ async function send(){
   const trade=val('Trade')==='Something else'?val('Trade other'):val('Trade');
   const body={
     access_key:W3F_KEY,
-    subject:'From website: needs a website mockup - '+val('Business'),
+    subject:'From website: wants a back office checkup - '+val('Business'),
     from_name:'VeloClose website',
     replyto:val('Email'),
-    'From':'FROM WEBSITE. This business filled in the form on veloclose.com and needs a website mockup.',
+    'From':'FROM WEBSITE. This business filled in the form on veloclose.com and wants a back office checkup (3-bots/report).',
     'Business name':val('Business'),
     "Owner's first name":val('First name'),
     'Email':val('Email'),
@@ -189,9 +192,9 @@ async function send(){
     'Trade':trade,
     'Website status':val('Website')+(val('Website link')?' ('+val('Website link')+')':''),
     'Google listing':val('Google listing')||'not given, look them up',
-    'Services':val('Services')||'not given, pull from Google',
-    'Still to look up':'Google rating, review count, top competitor and their review count, whether the owner replies to reviews',
-    'Status':'waiting on Everett (build site)'
+    'Typical job size':val('Job size')||'not given, use a cost guide',
+    'Still to look up':'Everything the checkup needs: hours, text or chat, tap to call, quote form, reviews, ads, top competitor',
+    'Status':'waiting on Everett (make checkup)'
   };
   next.disabled=true;next.textContent='Sending...';
   try{
@@ -201,7 +204,7 @@ async function send(){
     steps[i].classList.remove('on');act.style.display='none';err.textContent='';bar.style.width='100%';
     const d=document.getElementById('done');d.classList.add('on');d.focus();
   }catch(e){
-    next.disabled=false;next.textContent='Get my free website';
+    next.disabled=false;next.textContent='Get my checkup';
     err.textContent="That didn't send. Please try again, or email everett@veloclose.com.";
   }
 }
