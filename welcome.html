@@ -2,54 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23f2f2ef%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2313233f%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Welcome | VeloClose</title>
-<meta name="description" content="Four quick things so VeloClose can switch everything on.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Everything VeloClose needs to set up your back office, in about 15 minutes.">
 <meta name="claude:search" content="VeloClose paid-client onboarding form, one question at a time">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
-/* same tokens as index.html; one question per screen, calm like leftclick */
-:root{color-scheme:dark;--bg:#0f1012;--surf:#17191c;--surf2:#1f2226;--ink:#f2f2ef;--mute:#9ba0a6;--line:#2a2d32;--green:#34c47c;--gut:max(5vw,20px)}
+/* same tokens as index.html (leftclick-style dark, 2026-12-22); one question per screen */
+:root{color-scheme:dark;--bg:#0b1422;--surf:#132038;--surf2:#1a2a47;--ink:#edf0f5;--navy:#fff;--brass:#d1a04a;--mute:#9aa6ba;--line:#2c3c58;--gut:max(5vw,20px)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
 a{color:inherit}
-.bar{position:fixed;top:0;left:0;height:3px;background:var(--green);width:0;transition:width .5s cubic-bezier(.2,.8,.2,1);z-index:2}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);height:70px}
-.logo{font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
-.logo svg{width:24px;height:24px}
+.bar{position:fixed;top:0;left:0;height:3px;background:var(--brass);width:0;transition:width .5s cubic-bezier(.2,.8,.2,1);z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);height:72px}
+.logo{font-weight:600;font-size:20px;letter-spacing:-.02em;color:var(--navy);text-decoration:none}
+.logo svg{display:none}
 .exit{font-size:15px;color:var(--mute);text-decoration:none}
-.exit:hover{color:var(--ink)}
+.exit:hover{color:var(--navy)}
 main{flex:1;display:flex;align-items:center;padding:24px var(--gut) 64px}
 form{width:min(640px,100%);margin:0 auto}
 .step{display:none}
 .step.on{display:block;animation:in .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.q{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.12}
-.hint{color:var(--mute);font-size:17px;margin-top:10px;line-height:1.5}
+.q{font-size:clamp(30px,4.2vw,44px);font-weight:500;letter-spacing:-.035em;color:var(--navy);line-height:1.15}
+.hint{color:var(--mute);font-size:18px;margin-top:12px;line-height:1.55}
 .field{margin-top:32px;display:grid;gap:12px}
 input,textarea{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:inherit;font-size:clamp(20px,2.4vw,24px);padding:10px 2px;border-radius:0;transition:border-color .2s}
 textarea{resize:none;min-height:96px;line-height:1.4}
-input::placeholder,textarea::placeholder{color:#5d6268}
-input:focus,textarea:focus{outline:0;border-bottom-color:var(--green)}
+input::placeholder,textarea::placeholder{color:#5f6d85}
+input:focus,textarea:focus{outline:0;border-bottom-color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.chip{appearance:none;border:0;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:17px;font-weight:500;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .2s,box-shadow .2s}
-.chip:hover{background:var(--surf2)}
-.chip[aria-pressed=true]{background:rgba(52,196,124,.13);box-shadow:inset 0 0 0 2px var(--green)}
+.chip{appearance:none;border:0;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:17px;font-weight:600;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.chip:hover{background:var(--surf)}
+.chip[aria-pressed=true]{background:var(--surf2);box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy)}
 .more{display:none;margin-top:20px}
 .more.on{display:block}
 .act{display:flex;align-items:center;gap:18px;margin-top:36px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:#0f1012;font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:transform .2s,background .2s}
-.btn:hover{background:#fff;transform:translateY(-1px)}
-.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:2px solid #fff;border-radius:999px;background:#fff;color:#0d1626;font:inherit;font-weight:600;font-size:17px;cursor:pointer;transition:background .2s}
+.btn:hover{background:#dfe4ec;border-color:#dfe4ec}
+.btn:disabled{opacity:.6;cursor:wait}
 .key{font-size:14px;color:var(--mute)}
 .back{appearance:none;background:none;border:0;color:var(--mute);font:inherit;font-size:15px;cursor:pointer;padding:0;margin-bottom:28px;display:inline-flex;align-items:center;gap:6px}
-.back:hover{color:var(--ink)}
-.err{color:#ff8a7a;font-size:15px;margin-top:14px;min-height:1.2em}
-.btn:focus-visible,.chip:focus-visible,.back:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.back:hover{color:var(--navy)}
+.err{color:#ff9b8a;font-size:15px;margin-top:14px;min-height:1.2em}
+.btn:focus-visible,.chip:focus-visible,.back:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .done .q{font-size:clamp(34px,5vw,52px)}
 .tick{width:64px;height:64px;margin-bottom:28px}
 .done:focus{outline:0}
@@ -70,19 +70,48 @@ a.btn{text-decoration:none}
   <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
   <section class="step on" data-req="Business">
-    <h1 class="q">You're in. Let's get you live.</h1>
-    <p class="hint">A few quick things, about three minutes. Answers save as you go, so you can stop and finish later on this device. First, which business?</p>
+    <h1 class="q">You're in. Let's get you set up.</h1>
+    <p class="hint">About 15 minutes. Answers save as you go, so you can stop and finish later on this device. Everything else (services, hours, photos, reviews) we pull from your Google listing and website. First, which business?</p>
     <div class="field"><input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization"></div>
   </section>
 
   <section class="step" data-req="Google access">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Add me to your Google profile</h2>
-    <p class="hint">On your Google Business Profile: <b>More</b> → <b>Business Profile settings</b> → <b>People and access</b> → <b>Add</b>. Enter <b>everett@veloclose.com</b>, choose <b>Manager</b>, tap Invite. Manager can't delete or take over your profile. Can't see Add? Try the Google Maps app.</p>
+    <p class="hint">On your Google Business Profile: <b>More</b> → <b>Business Profile settings</b> → <b>People and access</b> → <b>Add</b>. Enter <b>everett@veloclose.com</b>, choose <b>Manager</b>, tap Invite. A manager can't delete or take over your profile. Can't see Add? Try the Google Maps app.</p>
     <input type="hidden" name="Google access">
     <div class="chips" data-for="Google access">
       <button class="chip" type="button">Done, invite sent</button><button class="chip" type="button">I'll do it later today</button><button class="chip" type="button">I can't find it</button>
     </div>
+  </section>
+
+  <section class="step" data-req="Ring cell">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Which phone should calls ring?</h2>
+    <p class="hint">We add a local number to your Google listing and website. Calls to it ring this phone like normal. If nobody picks up, the caller gets a text back in seconds. Your current number keeps working.</p>
+    <div class="field"><input name="Ring cell" type="tel" aria-label="Phone that calls ring" placeholder="(612) 555-0100" autocomplete="tel"></div>
+  </section>
+
+  <section class="step" data-req="Alert name,Alert cell,Alert email">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Who gets the new-lead alerts?</h2>
+    <p class="hint">Every new request and missed call sends this person the customer's name, number and what they need. You, or whoever runs the office.</p>
+    <div class="field">
+      <input name="Alert name" aria-label="Their name" placeholder="Name" autocomplete="name">
+      <input name="Alert cell" type="tel" aria-label="Their cell" placeholder="Cell" autocomplete="tel">
+      <input name="Alert email" type="email" aria-label="Their email" placeholder="Email" autocomplete="email">
+    </div>
+  </section>
+
+  <section class="step" data-req="Booking">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">When can customers book an estimate?</h2>
+    <p class="hint">New leads get a link to pick a time. They only see the hours you choose here.</p>
+    <input type="hidden" name="Booking">
+    <div class="chips" data-for="Booking">
+      <button class="chip" type="button">Mon to Fri, 8 to 5</button><button class="chip" type="button">Mon to Sat, 8 to 5</button><button class="chip" type="button" data-more>Different hours</button><button class="chip" type="button">No booking link, we call them back</button>
+    </div>
+    <div class="more"><input name="Booking hours" data-need aria-label="Your hours" placeholder="e.g. Mon to Fri 7 to 6, Sat 8 to 12"></div>
   </section>
 
   <section class="step" data-req="Domain">
@@ -99,32 +128,32 @@ a.btn{text-decoration:none}
     </div>
   </section>
 
-  <section class="step" data-req="Phone choice">
+  <section class="step" data-req="Business type">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">Which number should customers text?</h2>
-    <p class="hint">Review requests and replies go out by text. Keeping your number is usually best: calls stay with your phone company, texts run through us.</p>
-    <input type="hidden" name="Phone choice">
-    <div class="chips" data-for="Phone choice">
-      <button class="chip" type="button" data-more>Keep my current number</button><button class="chip" type="button">Give me a new local number</button>
+    <h2 class="q">What kind of business is it on paper?</h2>
+    <p class="hint">Phone carriers need this before any business can text customers. It's on your tax papers.</p>
+    <input type="hidden" name="Business type">
+    <div class="chips" data-for="Business type">
+      <button class="chip" type="button">LLC</button><button class="chip" type="button">Corporation (Inc.)</button><button class="chip" type="button">Partnership</button><button class="chip" type="button">Sole proprietor</button>
     </div>
-    <div class="more"><input name="Business phone" data-need type="tel" aria-label="Your business number" placeholder="(612) 555-0100" autocomplete="tel"></div>
   </section>
 
-  <section class="step" data-req="Legal name,Address">
+  <section class="step" data-req="Legal name,Address,Your title">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Texting registration</h2>
-    <p class="hint">Phone carriers require this before any business can text customers. It's the same info on your tax papers, and it stays private.</p>
+    <p class="hint">Same details as your tax papers. They go only to the phone carriers and stay private.</p>
     <div class="field">
-      <input name="Legal name" aria-label="Legal business name" placeholder="Legal name (e.g. Smith Electric LLC)" autocomplete="organization">
-      <input name="EIN" aria-label="EIN" placeholder="EIN (skip if none)" inputmode="numeric">
-      <input name="Address" aria-label="Business address" placeholder="Address, city, state, ZIP" autocomplete="street-address">
+      <input name="Legal name" aria-label="Legal business name" placeholder="Legal name (e.g. Smith Heating & Air LLC)" autocomplete="organization">
+      <input name="EIN" aria-label="EIN" placeholder="EIN, 9 digits (leave blank if you don't have one)" inputmode="numeric">
+      <input name="Address" aria-label="Business address" placeholder="Address on file, city, state, ZIP" autocomplete="street-address">
+      <input name="Your title" aria-label="Your title" placeholder="Your title (Owner, President, GM)" autocomplete="organization-title">
     </div>
   </section>
 
   <section class="step" data-req="Past customers">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">Past customers to ask for reviews?</h2>
-    <p class="hint">Name and phone or email, from your invoicing app or a spreadsheet. No list is fine: new jobs start feeding it right away.</p>
+    <h2 class="q">Past customers?</h2>
+    <p class="hint">Name and phone or email, from your job software or a spreadsheet. We'll send them a seasonal check-in. No list is fine.</p>
     <input type="hidden" name="Past customers">
     <div class="chips" data-for="Past customers">
       <button class="chip" type="button" data-more>I'll paste them here</button><button class="chip" type="button">I'll email a file</button><button class="chip" type="button">No list</button>
@@ -147,9 +176,9 @@ a.btn{text-decoration:none}
   <p class="err" id="err" role="alert"></p>
 
   <section class="step done" id="done" tabindex="-1">
-    <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#34c47c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#d1a04a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 class="q">Thanks. I'm on it.</h2>
-    <p class="hint">I'll start on your setup and email you from everett@veloclose.com as each piece goes live. Texting comes last: the phone carriers have to approve your business first. Then I'll send you a short code that forwards missed calls, so they get a text back.</p>
+    <p class="hint">I'll set everything up and email you from everett@veloclose.com as each part goes live. Texting turns on once the phone carriers approve your business, usually 1 to 3 weeks. Until then, replies go out by email and you still get an alert for every missed call.</p>
     <div class="act"><a class="btn" href="./">Back to the site</a></div>
   </section>
 </form>
@@ -206,11 +235,12 @@ async function send(){
     'Business name':val('Business'),
     'Google Manager invite':val('Google access'),
     'Website':dom,
-    'Phone':val('Phone choice')+(val('Business phone')?': '+val('Business phone'):''),
-    'Texting registration (A2P)':'Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address'),
+    'Calls ring (forward the new local number to)':val('Ring cell'),
+    'Lead alerts go to':val('Alert name')+' | '+val('Alert cell')+' | '+val('Alert email'),
+    'Estimate booking hours':val('Booking')+(val('Booking hours')?': '+val('Booking hours'):''),
+    'Texting registration (A2P)':'Type: '+val('Business type')+' | Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address')+' | Signer title: '+val('Your title'),
     'Past customers':val('Past customers')==="I'll paste them here"?val('Customer list'):val('Past customers'),
     'Tools they already use (turn off overlaps)':val('Tools')+(val('Other tools')?': '+val('Other tools'):''),
-    'Owner cell for lead alerts':'phone they gave at Stripe checkout',
     'Status':'paid, ready to set up (Everett). Submit A2P today'
   };
   next.disabled=true;next.textContent='Sending...';
@@ -232,7 +262,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){
   if(o.i>0&&o.i<steps.length)show(o.i);
 }}catch(e){}
 if(i===0)f.elements.Business.focus();
-console.assert(steps.length===7,'7 questions');
+console.assert(steps.length===10,'10 questions');
 </script>
 </body>
 </html>
