@@ -71,15 +71,15 @@ a.btn{text-decoration:none}
   <section class="step on" data-req="Business">
     <h1 class="q">What's your business called?</h1>
     <p class="hint">We'll walk through it the way a customer does and send you a one-page checkup, usually within a day. No call.</p>
-    <div class="field"><input name="Business" aria-label="Business name" placeholder="Northside Plumbing" autocomplete="organization"></div>
+    <div class="field"><input name="Business" aria-label="Business name" placeholder="Northside Heating &amp; Air" autocomplete="organization"></div>
   </section>
 
   <section class="step" data-req="Trade">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">What kind of work do you do?</h2>
+    <h2 class="q">What kind of HVAC work is most of it?</h2>
     <input type="hidden" name="Trade">
     <div class="chips" data-for="Trade">
-      <button class="chip" type="button">Plumbing</button><button class="chip" type="button">Electrical</button><button class="chip" type="button">HVAC</button><button class="chip" type="button">Roofing</button><button class="chip" type="button">Landscaping</button><button class="chip" type="button">Cleaning</button><button class="chip" type="button">Painting</button><button class="chip" type="button" data-more>Something else</button>
+      <button class="chip" type="button">Mostly homes</button><button class="chip" type="button">Homes and businesses</button><button class="chip" type="button">Mostly businesses</button><button class="chip" type="button" data-more>Not HVAC</button>
     </div>
     <div class="more"><input name="Trade other" aria-label="Your trade" placeholder="Your trade"></div>
   </section>
@@ -167,7 +167,7 @@ f.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(i-1))
 function ok(){
   const s=steps[i],req=(s.dataset.req||'').split(',').filter(Boolean);
   for(const n of req){if(!val(n)){err.textContent=n==='Trade'||n==='Website'?'Pick one to keep going.':'Please fill this in.';return false}}
-  if(val('Trade')==='Something else'&&i===1&&!val('Trade other')){err.textContent='What kind of work do you do?';return false}
+  if(val('Trade')==='Not HVAC'&&i===1&&!val('Trade other')){err.textContent='What kind of work do you do?';return false}
   if(s.contains(f.elements.Email)&&!/^\S+@\S+\.\S+$/.test(val('Email'))){err.textContent='That email doesn\'t look right.';return false}
   return true;
 }
@@ -177,7 +177,7 @@ f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTARE
 
 async function send(){
   if(val('botcheck'))return;
-  const trade=val('Trade')==='Something else'?val('Trade other'):val('Trade');
+  const trade=val('Trade')==='Not HVAC'?'Not HVAC: '+val('Trade other'):val('Trade');
   const body={
     access_key:W3F_KEY,
     subject:'From website: wants a back office checkup - '+val('Business'),
