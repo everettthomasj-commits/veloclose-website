@@ -132,14 +132,15 @@ a.btn{text-decoration:none}
     <div class="more"><textarea name="Customer list" data-need aria-label="Past customers" placeholder="Jane Smith, 612-555-0100&#10;Mike Lee, mike@email.com"></textarea></div>
   </section>
 
-  <section class="step" data-req="Photos">
+  <section class="step" data-req="Tools">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">Any recent job photos?</h2>
-    <p class="hint">Five to ten photos of real jobs make your Google profile and site stand out. Text or email them to everett@veloclose.com.</p>
-    <input type="hidden" name="Photos">
-    <div class="chips" data-for="Photos">
-      <button class="chip" type="button">I'll send some</button><button class="chip" type="button">Use what's on Google</button>
+    <h2 class="q">Anything already texting your customers?</h2>
+    <p class="hint">Like a review or job app. We turn off whatever overlaps, so no customer ever gets two messages.</p>
+    <input type="hidden" name="Tools">
+    <div class="chips" data-for="Tools">
+      <button class="chip" type="button">Podium or Birdeye</button><button class="chip" type="button">ServiceTitan, Housecall Pro or Jobber</button><button class="chip" type="button" data-more>Something else</button><button class="chip" type="button">Nothing like that</button>
     </div>
+    <div class="more"><input name="Other tools" data-need aria-label="Which tool" placeholder="Which one?"></div>
   </section>
 
   <div class="act" id="act"><button class="btn" id="next" type="submit">Next</button><span class="key" id="key">or press Enter</span></div>
@@ -208,7 +209,7 @@ async function send(){
     'Phone':val('Phone choice')+(val('Business phone')?': '+val('Business phone'):''),
     'Texting registration (A2P)':'Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address'),
     'Past customers':val('Past customers')==="I'll paste them here"?val('Customer list'):val('Past customers'),
-    'Photos':val('Photos'),
+    'Tools they already use (turn off overlaps)':val('Tools')+(val('Other tools')?': '+val('Other tools'):''),
     'Owner cell for lead alerts':'phone they gave at Stripe checkout',
     'Status':'paid, ready to set up (Everett). Submit A2P today'
   };

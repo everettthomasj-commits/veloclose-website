@@ -72,17 +72,15 @@ h2{font-size:54px;line-height:1.06}
 /* split: statement + picture */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .split .sub{margin-bottom:34px}
-.scene{position:relative;padding-left:40px}
-.scene .photo{display:block;width:100%;height:clamp(440px,62vh,560px);object-fit:cover;object-position:42% center;border-radius:20px;filter:saturate(.75) brightness(.82)}
-.fl{position:absolute;background:rgba(20,34,58,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:20px 22px}
-.fl-a{left:0;top:9%;width:300px}
-.fl-b{right:-24px;bottom:10%;width:340px}
+.scene .photo{display:block;width:100%;height:300px;object-fit:cover;object-position:center 55%;border-radius:20px;filter:saturate(.8) brightness(.9)}
+.duo{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin-top:16px}
+.fl{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
 .fl .k{font-size:14px;color:var(--muted)}
 .fl .k b{color:#fff;font-weight:500}
 .big{font-weight:500;font-size:56px;letter-spacing:-.04em;line-height:1;color:var(--brass);font-variant-numeric:tabular-nums;margin:8px 0 4px}
 
 /* bars */
-.cb{display:grid;grid-template-columns:108px 1fr;row-gap:10px;column-gap:12px;align-items:center;font-size:14px;margin-top:14px}
+.cb{display:grid;grid-template-columns:136px 1fr;row-gap:10px;column-gap:12px;align-items:center;font-size:14px;margin-top:14px}
 .cb .nm{color:var(--muted)}
 .cb .nm.you{color:#fff;font-weight:500}
 .cb .tr{position:relative;height:22px;background:#0f1b2e;border-radius:4px}
@@ -94,7 +92,10 @@ h2{font-size:54px;line-height:1.06}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px;text-align:left}
 .media{position:relative;border-radius:18px;overflow:hidden;height:300px;background:var(--card)}
 .media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) brightness(.85)}
-.media .chip{position:absolute;left:16px;bottom:16px;background:#fff;color:#0b1422;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
+.chg{list-style:none;counter-reset:g;display:grid;gap:22px}
+.chg li{counter-increment:g;display:flex;gap:14px;align-items:baseline;font-size:16px}
+.chg li::before{content:counter(g);color:var(--brass);font-weight:600;font-size:22px;min-width:16px}
+.chg b{font-weight:500;color:#fff}
 .cards h3{font-size:22px;letter-spacing:-.02em;margin-top:18px}
 .cards p{color:var(--muted);font-size:16px;margin-top:4px}
 .media.ex{padding:26px 24px;display:flex;flex-direction:column;justify-content:center}
@@ -184,11 +185,9 @@ footer{background:#000;padding:90px 0 40px}
   .stats div{flex:0 0 44%}
   section{padding:76px 0}
   .split{grid-template-columns:1fr;gap:44px}
-  .scene{padding:0}
-  .scene .photo{height:440px}
-  .fl-a{left:12px;top:12px;right:40%;width:auto;padding:14px 16px}
-  .fl-a .big{font-size:38px}
-  .fl-b{left:12px;right:12px;bottom:12px;width:auto;padding:14px 16px}
+  .scene .photo{height:220px}
+  .duo{grid-template-columns:1fr}
+  .fl-a .big{font-size:44px}
   .fl .k{font-size:13px}
   .cards,.four,.steps{grid-template-columns:1fr;gap:28px}
   .media{height:260px}
@@ -222,10 +221,10 @@ footer{background:#000;padding:90px 0 40px}
     <h1>You do the work. We run everything behind&nbsp;it.</h1>
     <p class="lede">Calls, quotes, follow-up, reviews and past customers, run every day for busy trade businesses. It starts with a one-page checkup.</p>
     <div class="stats">
-      <div><b>7&times;</b><span>more likely to become a real prospect when a lead hears back within the hour</span></div>
-      <div><b>23%</b><span>of companies never answered a new lead at all</span></div>
-      <div><b>1 page</b><span>checkup of your business, usually within a day</span></div>
-      <div><b>10 min</b><span>of your time to set it up</span></div>
+      <div><b>7&times;</b><span>better odds when a lead hears back within the hour</span></div>
+      <div><b>23%</b><span>of companies never answer a new lead</span></div>
+      <div><b>1 page</b><span>checkup, usually within a day</span></div>
+      <div><b>10 min</b><span>of your time to set up</span></div>
     </div>
     <a class="pill" href="start.html">Get your back office checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
     <p class="src">First two figures: Harvard Business Review, "The Short Life of Online Sales Leads", 2011 (1.25 million leads, 42 US companies).</p>
@@ -235,8 +234,8 @@ footer{background:#000;padding:90px 0 40px}
 <div class="strip" aria-label="Trades we work with">
   <div class="lab">BUILT FOR THE TRADES</div>
   <div class="mq"><div class="track">
-    <span>Roofing</span><span>HVAC</span><span>Plumbing</span><span>Electrical</span><span>Solar</span><span>Remodeling</span><span>Landscaping</span><span>Painting</span><span>Garage doors</span><span>Pest control</span><span>Concrete</span><span>Fencing</span><span>Pools</span><span>Gutters</span>
-    <span aria-hidden="true">Roofing</span><span aria-hidden="true">HVAC</span><span aria-hidden="true">Plumbing</span><span aria-hidden="true">Electrical</span><span aria-hidden="true">Solar</span><span aria-hidden="true">Remodeling</span><span aria-hidden="true">Landscaping</span><span aria-hidden="true">Painting</span><span aria-hidden="true">Garage doors</span><span aria-hidden="true">Pest control</span><span aria-hidden="true">Concrete</span><span aria-hidden="true">Fencing</span><span aria-hidden="true">Pools</span><span aria-hidden="true">Gutters</span>
+    <span>HVAC</span><span>Plumbing</span><span>Roofing</span><span>Electrical</span><span>Solar</span><span>Remodeling</span><span>Landscaping</span><span>Painting</span><span>Garage doors</span><span>Pest control</span><span>Concrete</span><span>Fencing</span><span>Pools</span><span>Gutters</span>
+    <span aria-hidden="true">HVAC</span><span aria-hidden="true">Plumbing</span><span aria-hidden="true">Roofing</span><span aria-hidden="true">Electrical</span><span aria-hidden="true">Solar</span><span aria-hidden="true">Remodeling</span><span aria-hidden="true">Landscaping</span><span aria-hidden="true">Painting</span><span aria-hidden="true">Garage doors</span><span aria-hidden="true">Pest control</span><span aria-hidden="true">Concrete</span><span aria-hidden="true">Fencing</span><span aria-hidden="true">Pools</span><span aria-hidden="true">Gutters</span>
   </div></div>
 </div>
 
@@ -244,20 +243,20 @@ footer{background:#000;padding:90px 0 40px}
   <div class="wrap split">
     <div>
       <h2>One more job a month is worth more than you think.</h2>
-      <p class="sub">For a roofer at $12,000 a job, it's $144,000 a year. Most of those jobs aren't lost on the roof. They're lost in the office: a missed call, a quote nobody chased, a customer nobody asked back.</p>
+      <p class="sub">For an HVAC company at $7,500 a system, it's $90,000 a year. Most of those jobs aren't lost on the job. They're lost in the office: a missed call, a quote nobody chased, a customer nobody asked back.</p>
       <a class="pill" href="start.html">See what yours is worth<span class="ar"><svg><use href="#arr"/></svg></span></a>
     </div>
     <figure class="scene">
-      <img class="photo" src="p/img/roof-work.webp" width="1400" height="932" alt="A roofer nailing down a roof">
-      <div class="fl fl-a reveal" style="--rd:300ms" aria-label="$144,000 a year: what one more roof replacement a month is worth">
+      <img class="photo" src="p/img/house-main.webp" width="1400" height="934" alt="A family home">
+      <div class="duo"><div class="fl fl-a reveal" style="--rd:300ms" aria-label="$90,000 a year: what one more system replacement a month is worth">
         <div class="k"><b>What one more job a month is worth</b></div>
-        <div class="big"><span class="count" data-to="144000">$144,000</span></div>
-        <div class="k">a year, at about $12,000 a roof</div>
+        <div class="big"><span class="count" data-to="90000">$90,000</span></div>
+        <div class="k">a year, at about $7,500 a system</div>
       </div>
       <div class="fl fl-b reveal" style="--rd:600ms">
         <div class="k"><b>Hours a week a customer can reach you</b></div>
         <div class="cb"><div class="nm you">You</div><div class="tr" style="--w:20%;--d:500ms"><div class="b you"></div><span class="v">45 h</span></div><div class="nm">Busiest nearby</div><div class="tr" style="--w:74%;--d:650ms"><div class="b"></div><span class="v">168 h</span></div></div>
-      </div>
+      </div></div>
     </figure>
   </div>
 </section>
@@ -269,10 +268,10 @@ footer{background:#000;padding:90px 0 40px}
     <div class="cards">
       <figure class="reveal">
         <div class="media ex">
-          <div class="cb"><div class="nm you">You</div><div class="tr" style="--w:16%;--d:0ms"><div class="b you"></div><span class="v">6</span></div><div class="nm">Competitor A</div><div class="tr" style="--w:84%;--d:120ms"><div class="b"></div><span class="v">31</span></div><div class="nm">Competitor B</div><div class="tr" style="--w:49%;--d:240ms"><div class="b"></div><span class="v">18</span></div><div class="nm">Competitor C</div><div class="tr" style="--w:30%;--d:360ms"><div class="b"></div><span class="v">11</span></div></div>
+          <div class="cb"><div class="nm you">You</div><div class="tr" style="--w:16%;--d:0ms"><div class="b you"></div><span class="v">6</span></div><div class="nm">Brightline Air</div><div class="tr" style="--w:84%;--d:120ms"><div class="b"></div><span class="v">31</span></div><div class="nm">Halverson Heating</div><div class="tr" style="--w:49%;--d:240ms"><div class="b"></div><span class="v">18</span></div><div class="nm">Tall Pine Comfort</div><div class="tr" style="--w:30%;--d:360ms"><div class="b"></div><span class="v">11</span></div></div>
         </div>
         <h3>Reviews, next to the top three</h3>
-        <p>New Google reviews in the last 90 days.</p>
+        <p>New Google reviews in the last 90 days. Example names.</p>
       </figure>
       <figure class="reveal" style="--rd:120ms">
         <div class="media ex">
@@ -287,7 +286,7 @@ footer{background:#000;padding:90px 0 40px}
         <p>What's in place, and where jobs slip.</p>
       </figure>
       <figure class="reveal" style="--rd:240ms">
-        <div class="media"><img src="p/img/house.webp" alt="A family home" loading="lazy"><span class="chip">3 changes</span></div>
+        <div class="media ex"><ol class="chg"><li><b>Answer every lead, any hour</b></li><li><b>Follow every quote to a yes or no</b></li><li><b>Ask every finished job for a review</b></li></ol></div>
         <h3>What we'd change</h3>
         <p>Three fixes we'd set up and run for you.</p>
       </figure>
@@ -312,15 +311,10 @@ footer{background:#000;padding:90px 0 40px}
     <div>
       <h2>One page a month, in dollars.</h2>
       <p class="sub">No dashboard to log into. Once a month you see what came back: calls caught, quotes won, past customers who booked again.</p>
-      <div class="mstats">
-        <div><b>1</b><span>page a month</span></div>
-        <div><b>0</b><span>logins</span></div>
-        <div><b>1 tap</b><span>"job done" after each job</span></div>
-      </div>
       <a class="pill" href="start.html">Get your back office checkup<span class="ar"><svg><use href="#arr"/></svg></span></a>
     </div>
     <figure class="report reveal" aria-label="Example monthly report">
-      <div class="hd"><b>Northside Roofing</b><span>November</span></div>
+      <div class="hd"><b>Northside Heating &amp; Air</b><span>November</span></div>
       <div class="tot">$38,400</div>
       <div class="lab">in jobs came back to you in November.</div>
       <table>
@@ -340,7 +334,7 @@ footer{background:#000;padding:90px 0 40px}
     <ol class="steps">
       <li class="reveal"><h3>Checkup</h3><p>One page on where jobs slip through at your business. Usually within a day. No call.</p></li>
       <li class="reveal" style="--rd:100ms"><h3>Setup</h3><p>Ten minutes from you: a short form and adding us to your Google profile. We do the rest.</p></li>
-      <li class="reveal" style="--rd:200ms"><h3>Running</h3><p>Calls, quotes, reviews and past customers handled every day. You tap "job done" after each job.</p></li>
+      <li class="reveal" style="--rd:200ms"><h3>Running</h3><p>Calls, quotes, reviews and past customers handled every day. You mark each finished job done on your phone.</p></li>
       <li class="reveal" style="--rd:300ms"><h3>Monthly report</h3><p>One page in dollars. Month to month, cancel anytime.</p></li>
     </ol>
   </div>
@@ -352,9 +346,9 @@ footer{background:#000;padding:90px 0 40px}
     <div class="faq">
       <details><summary>What does it cost?</summary><p>It depends on what your business needs. Your checkup comes with a plain monthly price for your business. No call, no contract.</p></details>
       <details><summary>Do I have to replace anything?</summary><p>No. Your website, your phone and your crew stay as they are. We add the system that runs behind them.</p></details>
-      <details><summary>What do I have to do?</summary><p>About ten minutes once: a short form and adding us to your Google profile. After that, tap "job done" on your phone after each job. That's it.</p></details>
+      <details><summary>What do I have to do?</summary><p>About ten minutes once: a short form and adding us to your Google profile. After that, mark each finished job done on your phone. That's it.</p></details>
       <details><summary>Will the texts sound like a robot?</summary><p>Every message is written in plain words and signed with your business name. Want one changed? Tell us and we change it.</p></details>
-      <details><summary>Who is this for?</summary><p>Trade businesses that are already busy: roofers, HVAC, electricians, plumbers and more. If your phone rings more than you can answer, it's for you.</p></details>
+      <details><summary>Who is this for?</summary><p>Trade businesses that are already busy: HVAC, plumbing, electrical, roofing and more. If your phone rings more than you can answer, it's for you.</p></details>
       <details><summary>Is there a contract?</summary><p>No. Month to month, cancel anytime. Your Google profile, your reviews and your web address are yours and stay in your name.</p></details>
     </div>
   </div>
