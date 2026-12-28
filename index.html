@@ -17,7 +17,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:'DM Sans',Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.55;background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-weight:500;color:#fff;letter-spacing:-.035em}
+h1,h2,h3{font-weight:500;color:#fff;letter-spacing:-.02em}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 40px}
@@ -47,8 +47,9 @@ nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;hei
 nav .pill{justify-self:end}
 
 /* hero */
-.hero{padding:32px 0 70px}
-h1{font-size:70px;line-height:1.03;max-width:13em;margin:0 auto}
+.hero{padding:32px 0;min-height:calc(100svh - 155px);display:flex;align-items:center}
+.hero>.wrap{width:100%}
+h1{font-size:76px;line-height:1.04;max-width:13em;margin:0 auto}
 .hero .lede{font-size:21px;color:var(--muted);max-width:40em;margin:22px auto 0}
 .stats{display:flex;justify-content:center;gap:56px;margin:44px 0 40px;flex-wrap:wrap}
 .stats div{text-align:center;max-width:180px}
@@ -75,11 +76,13 @@ h2{font-size:54px;line-height:1.06}
 /* split: statement + picture */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .split .sub{margin-bottom:34px}
-.hero-photo{display:block;width:100%;height:clamp(220px,calc(100svh - 460px),560px);object-fit:cover;object-position:center 68%;border-radius:22px;margin-top:36px;filter:saturate(.85) brightness(.92)}
+#what{padding:60px 0}
+#what h2{font-size:48px}
+#what .sub{font-size:18px}
 /* recreated phone: a homeowner's Messages thread, Apple look (blue for their own messages, gray for the business) */
 .phone-wrap{display:grid;justify-items:center;gap:16px}
 .phone-wrap .src{max-width:320px;text-align:center}
-.phone{position:relative;width:320px;height:640px;background:#fff;border-radius:48px;border:11px solid #05070b;box-shadow:0 0 0 2px #2a3446,0 40px 90px rgba(0,0,0,.55);overflow:hidden;font-family:-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:#000;display:flex;flex-direction:column}
+.phone{position:relative;width:320px;height:640px;background:#fff;border-radius:48px;border:11px solid #05070b;box-shadow:0 0 0 2px #2a3446,0 40px 90px rgba(0,0,0,.55);overflow:hidden;zoom:.9;font-family:-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:#000;display:flex;flex-direction:column}
 .island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:28px;background:#05070b;border-radius:20px}
 .status{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0 30px;font-size:15px;font-weight:600;height:44px}
 .sig{display:flex;gap:2px;align-items:flex-end}
@@ -212,8 +215,6 @@ footer{background:var(--bg);border-top:1px solid var(--rule);padding:90px 0 40px
   .split{grid-template-columns:1fr;gap:44px}
   .scene .photo{height:240px}
   .mpage{margin:0 auto}
-  .hero-photo{height:clamp(220px,calc(100svh - 514px),420px);margin-top:36px}
-  .phone{transform:scale(.92);transform-origin:top center}
   .duo{grid-template-columns:1fr}
   .fl-a .big{font-size:44px}
   .fl .k{font-size:13px}
@@ -249,7 +250,6 @@ footer{background:var(--bg);border-top:1px solid var(--rule);padding:90px 0 40px
     <h1>Every missed call texted back. You just do the&nbsp;work.</h1>
     <p class="lede">For HVAC companies. A text from your business in under 30 seconds, any hour.</p>
     <a class="pill" href="start.html">See it for your shop<span class="ar"><svg><use href="#arr"/></svg></span></a>
-    <img class="hero-photo" src="p/img/hvac-hands.jpg" width="1400" height="933" alt="HVAC technician connecting a gauge hose to an outdoor unit">
   </div>
 </header>
 
@@ -275,10 +275,10 @@ footer{background:var(--bg);border-top:1px solid var(--rule);padding:90px 0 40px
         <div class="who"><div class="av">NH</div><div class="nm">Northside Heating &amp; Air</div></div>
         <div class="thread">
           <div class="when"><b>iMessage</b><br>Today 7:42 PM</div>
-          <div class="bub in reveal" style="--rd:400ms">Northside Heating &amp; Air: Sorry we missed your call. What service do you need? <u>northsideair.com/book</u> Reply STOP to unsubscribe.</div>
-          <div class="bub out reveal" style="--rd:1600ms">Furnace won't kick on. Booking now</div>
-          <div class="when reveal" style="--rd:2600ms">Today 7:45 PM</div>
-          <div class="bub in reveal" style="--rd:2800ms">Northside Heating &amp; Air: Your estimate appointment is confirmed for tomorrow at 8:00 AM. Change it: <u>northsideair.com/c/8f2k</u></div>
+          <div class="bub in">Northside Heating &amp; Air: Sorry we missed your call. What service do you need? <u>northsideair.com/book</u> Reply STOP to unsubscribe.</div>
+          <div class="bub out">Furnace won't kick on. Booking now</div>
+          <div class="when">Today 7:45 PM</div>
+          <div class="bub in">Northside Heating &amp; Air: Your estimate appointment is confirmed for tomorrow at 8:00 AM. Change it: <u>northsideair.com/c/8f2k</u></div>
         </div>
         <div class="bar"><span>iMessage</span></div>
       </div>
