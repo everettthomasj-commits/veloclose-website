@@ -78,7 +78,7 @@ a.btn{text-decoration:none}
   <section class="step" data-req="Google access">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Add me to your Google profile</h2>
-    <p class="hint">On your Google Business Profile: <b>More</b> → <b>Business Profile settings</b> → <b>People and access</b> → <b>Add</b>. Enter <b>everett@veloclose.com</b>, choose <b>Manager</b>, tap Invite. A manager can't delete or take over your profile. Can't see Add? Try the Google Maps app.</p>
+    <p class="hint">On your Google Business Profile: <b>More</b> → <b>Business Profile settings</b> → <b>People and access</b> → <b>Add</b>. Enter <b>everett@veloclose.com</b>, choose <b>Manager</b>, tap Invite. A manager can't delete or take over your profile. We use it to put your new number on your listing and send customers your review link. Can't see Add? Try the Google Maps app.</p>
     <input type="hidden" name="Google access">
     <div class="chips" data-for="Google access">
       <button class="chip" type="button">Done, invite sent</button><button class="chip" type="button">I'll do it later today</button><button class="chip" type="button">I can't find it</button>
@@ -114,18 +114,19 @@ a.btn{text-decoration:none}
     <div class="more"><input name="Booking hours" data-need aria-label="Your hours" placeholder="e.g. Mon to Fri 7 to 6, Sat 8 to 12"></div>
   </section>
 
-  <section class="step" data-req="Domain">
+  <section class="step" data-req="Domain name,Site help">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">New website, or keep yours?</h2>
-    <p class="hint">Either is fine, the price is the same. Your web address always stays yours. Keeping yours? The phone carriers require a texting sign-up box and privacy and terms pages on it, so we'll send a small code and two links to add.</p>
-    <input type="hidden" name="Domain">
-    <div class="chips" data-for="Domain">
-      <button class="chip" type="button" data-more>New site, on my web address</button><button class="chip" type="button">New site, help me get an address</button><button class="chip" type="button" data-more>Keep my website</button>
+    <h2 class="q">Your website</h2>
+    <p class="hint">Your site stays as it is. The phone carriers require a small chat box and privacy and terms pages before a business can text, so we send one short code to add. We also connect your web address so our emails to your customers land in the inbox, not spam.</p>
+    <div class="field">
+      <input name="Domain name" aria-label="Your web address" placeholder="yourbusiness.com" inputmode="url">
+      <input name="Domain company" aria-label="Where your web address is registered" placeholder="Where the address is registered (GoDaddy, Squarespace...), if you know">
     </div>
-    <div class="more field">
-      <input name="Domain name" data-need aria-label="Your web address" placeholder="yourbusiness.com" inputmode="url">
-      <input name="Domain company" aria-label="Who it's with" placeholder="Who it's with (GoDaddy, Squarespace...), if you know">
+    <input type="hidden" name="Site help">
+    <div class="chips" data-for="Site help">
+      <button class="chip" type="button">I can add the code myself</button><button class="chip" type="button" data-more>My web person does it</button><button class="chip" type="button">Not sure, help me</button>
     </div>
+    <div class="more"><input name="Web person" data-need type="email" aria-label="Your web person's email" placeholder="Their email, we'll send it to them"></div>
   </section>
 
   <section class="step" data-req="Business type">
@@ -147,18 +148,8 @@ a.btn{text-decoration:none}
       <input name="EIN" aria-label="EIN" placeholder="EIN, 9 digits (leave blank if you don't have one)" inputmode="numeric">
       <input name="Address" aria-label="Business address" placeholder="Address on your IRS letter, city, state, ZIP" autocomplete="street-address">
       <input name="Your title" aria-label="Your title" placeholder="Your title (Owner, President, GM)" autocomplete="organization-title">
+      <input name="Business email" type="email" aria-label="Business email" placeholder="Email on your web address, like you@yourbusiness.com (if you have one)" autocomplete="email">
     </div>
-  </section>
-
-  <section class="step" data-req="Past customers">
-    <button class="back" type="button">← Back</button>
-    <h2 class="q">Past customers?</h2>
-    <p class="hint">Name and phone or email, from your job software or a spreadsheet. We'll send them a seasonal check-in. No list is fine.</p>
-    <input type="hidden" name="Past customers">
-    <div class="chips" data-for="Past customers">
-      <button class="chip" type="button" data-more>I'll paste them here</button><button class="chip" type="button">I'll email a file</button><button class="chip" type="button">No list</button>
-    </div>
-    <div class="more"><textarea name="Customer list" data-need aria-label="Past customers" placeholder="Jane Smith, 612-555-0100&#10;Mike Lee, mike@email.com"></textarea></div>
   </section>
 
   <section class="step" data-req="Tools">
@@ -228,7 +219,7 @@ async function send(){
   if(val('botcheck'))return;
   // ?demo shows the thank-you screen without sending (used by demo/flow.html)
   if(new URLSearchParams(location.search).has('demo')){steps[i].classList.remove('on');act.style.display='none';bar.style.width='100%';document.getElementById('done').classList.add('on');return}
-  const dom=val('Domain')+(val('Domain').includes('help me')?'':': '+val('Domain name')+(val('Domain company')?' (with '+val('Domain company')+')':''));
+  const dom=val('Domain name')+(val('Domain company')?' (registered with '+val('Domain company')+')':'')+' | Code added by: '+val('Site help')+(val('Web person')?' ('+val('Web person')+')':'');
   const body={
     access_key:W3F_KEY,
     subject:'PAID CLIENT onboarding - '+val('Business'),
@@ -240,8 +231,7 @@ async function send(){
     'Calls ring (forward the new local number to)':val('Ring cell'),
     'Lead alerts go to':val('Alert name')+' | '+val('Alert cell')+' | '+val('Alert email'),
     'Estimate booking hours':val('Booking')+(val('Booking hours')?': '+val('Booking hours'):''),
-    'Texting registration (A2P)':'Type: '+val('Business type')+' | Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address')+' | Signer title: '+val('Your title'),
-    'Past customers':val('Past customers')==="I'll paste them here"?val('Customer list'):val('Past customers'),
+    'Texting registration (A2P)':'Type: '+val('Business type')+' | Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address')+' | Signer title: '+val('Your title')+' | Business email: '+(val('Business email')||'none given'),
     'Tools they already use (turn off overlaps)':val('Tools')+(val('Other tools')?': '+val('Other tools'):''),
     'Status':'paid, ready to set up (Everett). Submit A2P today'
   };
@@ -264,7 +254,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){
   if(o.i>0&&o.i<steps.length)show(o.i);
 }}catch(e){}
 if(i===0)f.elements.Business.focus();
-console.assert(steps.length===10,'10 questions');
+console.assert(steps.length===9,'9 questions');
 </script>
 </body>
 </html>
