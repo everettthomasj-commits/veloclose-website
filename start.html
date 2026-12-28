@@ -8,17 +8,17 @@
 <meta name="description" content="Tell us your business name and we'll send you one page showing what a missed call looks like at your shop. No call.">
 <meta name="claude:search" content="VeloClose one-pager request form, one question at a time">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
-/* same tokens as index.html (navy + gold, 2026-12-28); one question per screen */
-:root{color-scheme:dark;--bg:#0f1b30;--surf:#172743;--surf2:#24304a;--ink:#fff;--navy:#fff;--brass:#f4b942;--mute:#a9b4c7;--line:#2a3d60;--gut:max(5vw,20px)}
+/* same tokens as index.html (leftclick-style dark, 2026-12-22); one question per screen */
+:root{color-scheme:dark;--bg:#0c1525;--surf:#132038;--surf2:#1a2a47;--ink:#edf0f5;--navy:#fff;--brass:#d1a04a;--mute:#9aa6ba;--line:#2c3c58;--gut:max(5vw,20px)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:"Archivo",Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
 a{color:inherit}
 .bar{position:fixed;top:0;left:0;height:3px;background:var(--brass);width:0;transition:width .5s cubic-bezier(.2,.8,.2,1);z-index:2}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);height:72px}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--navy);text-decoration:none}
+.logo{font-weight:600;font-size:20px;letter-spacing:-.02em;color:var(--navy);text-decoration:none}
 .logo svg{display:none}
 .exit{font-size:15px;color:var(--mute);text-decoration:none}
 .exit:hover{color:var(--navy)}
@@ -27,7 +27,7 @@ form{width:min(640px,100%);margin:0 auto}
 .step{display:none}
 .step.on{display:block;animation:in .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.q{font-size:clamp(30px,4.2vw,44px);font-weight:800;letter-spacing:-.025em;color:var(--navy);line-height:1.15}
+.q{font-size:clamp(30px,4.2vw,44px);font-weight:500;letter-spacing:-.035em;color:var(--navy);line-height:1.15}
 .hint{color:var(--mute);font-size:18px;margin-top:12px;line-height:1.55}
 .field{margin-top:32px;display:grid;gap:12px}
 input,textarea{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:inherit;font-size:clamp(20px,2.4vw,24px);padding:10px 2px;border-radius:0;transition:border-color .2s}
@@ -37,12 +37,12 @@ input:focus,textarea:focus{outline:0;border-bottom-color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .chip{appearance:none;border:0;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:17px;font-weight:600;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .2s,box-shadow .2s}
 .chip:hover{background:var(--surf)}
-.chip[aria-pressed=true]{background:var(--surf2);box-shadow:inset 0 0 0 2px var(--brass);color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--surf2);box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy)}
 .more{display:none;margin-top:20px}
 .more.on{display:block}
 .act{display:flex;align-items:center;gap:18px;margin-top:36px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:2px solid var(--brass);border-radius:12px;background:var(--brass);color:#0f1b30;font:inherit;font-weight:800;font-size:17px;cursor:pointer;transition:background .2s}
-.btn:hover{background:#ffc95c;border-color:#ffc95c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:2px solid #fff;border-radius:999px;background:#fff;color:#0d1626;font:inherit;font-weight:600;font-size:17px;cursor:pointer;transition:background .2s}
+.btn:hover{background:#dfe4ec;border-color:#dfe4ec}
 .btn:disabled{opacity:.6;cursor:wait}
 .key{font-size:14px;color:var(--mute)}
 .back{appearance:none;background:none;border:0;color:var(--mute);font:inherit;font-size:15px;cursor:pointer;padding:0;margin-bottom:28px;display:inline-flex;align-items:center;gap:6px}
