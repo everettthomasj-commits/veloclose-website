@@ -43,6 +43,12 @@ b{color:#fff;font-weight:600}
 .btn:disabled{opacity:.6}
 .job.ok .btn{background:var(--surf2);color:var(--mute);cursor:default}
 .note{font-size:15px;color:var(--mute);margin-top:12px}
+.tl{list-style:none;padding:0;margin-top:28px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 22px;color:var(--mute);font-size:16px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.tl li.done::before{background:var(--brass);box-shadow:none}
+.tl li.now{color:#fff}.tl li.now::before{box-shadow:inset 0 0 0 2px #fff}
+.tl b{display:block}
 .end{display:none;margin-top:44px;padding:28px;border-radius:14px;background:var(--surf)}
 .end.on{display:block}
 .end h2{font-size:28px;font-weight:500;color:#fff;letter-spacing:-.025em}
@@ -61,6 +67,13 @@ b{color:#fff;font-weight:600}
 <main id="page">
   <h1 id="hi">3 quick jobs and you're set.</h1>
   <p class="lead">Each one is a few clicks. Tap <b>Done</b> when you finish one, and we take it from there. Someone else runs your website? Send them this page.</p>
+  <ol class="tl" id="tl">
+    <li class="done"><b>Setup form</b>Done.</li>
+    <li class="done"><b>We built your account</b>Done.</li>
+    <li class="now" id="tl-you"><b>You: the 3 jobs below</b>After this, you're done on your end.</li>
+    <li id="tl-check"><b>Us, within 1 business day of your last Done</b>We check each job and test your new number. Your phone may ring once from us.</li>
+    <li><b>Phone companies, usually a few business days</b>They approve your texting. Then you get one "You're live" email.</li>
+  </ol>
 
   <section class="job" data-job="Google">
     <h2><span class="n">1</span>Add us to your Google profile</h2>
@@ -130,8 +143,8 @@ b{color:#fff;font-weight:600}
   </section>
 
   <div class="end" id="end" tabindex="-1">
-    <h2>That's everything from you.</h2>
-    <p class="lead">We finish the rest and email you when you're live. Texting turns on once the phone companies approve your business, usually a few business days.</p>
+    <h2>You're done on your end.</h2>
+    <p class="lead">Within 1 business day we check everything and test your number. Then the phone companies approve your texting, usually a few business days, and you get one "You're live" email. Nothing else needed from you.</p>
   </div>
 
   <section class="after">
@@ -253,7 +266,7 @@ const KEY='vc-setup-'+biz,jobs=[...document.querySelectorAll('.job')];
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function paint(){
   let n=0;jobs.forEach(j=>{const ok=!!done[j.dataset.job];j.classList.toggle('ok',ok);const b=j.querySelector('.btn');b.textContent=ok?'Done ✓':'Done';b.disabled=ok;if(ok)n++});
-  $('count').textContent=n+' of 3 done';$('end').classList.toggle('on',n===3);return n;
+  $('count').textContent=n+' of 3 done';$('tl-you').className=n===3?'done':'now';$('tl-check').className=n===3?'now':'';$('end').classList.toggle('on',n===3);return n;
 }
 jobs.forEach(j=>j.querySelector('.btn').addEventListener('click',async e=>{
   const b=e.target,job=j.dataset.job;b.disabled=true;b.textContent='Saving...';

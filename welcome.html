@@ -30,6 +30,12 @@ form{width:min(640px,100%);margin:0 auto}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .q{font-size:clamp(30px,4.2vw,44px);font-weight:500;letter-spacing:-.035em;color:var(--navy);line-height:1.15}
 .hint{color:var(--mute);font-size:18px;margin-top:12px;line-height:1.55}
+.tl{list-style:none;padding:0;margin-top:24px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 22px;color:var(--mute);font-size:17px;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.tl li.done::before{background:var(--brass);box-shadow:none}
+.tl li.now{color:#fff}.tl li.now::before{box-shadow:inset 0 0 0 2px #fff}
+.tl b{display:block;color:inherit;font-weight:600}
 ol.hint{padding-left:1.3em}ol.hint li{margin:4px 0;padding-left:4px}
 .field{margin-top:32px;display:grid;gap:12px}
 input,textarea{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:inherit;font-size:clamp(20px,2.4vw,24px);padding:10px 2px;border-radius:0;transition:border-color .2s}
@@ -104,6 +110,7 @@ a.btn{text-decoration:none}
     <button class="back" type="button">← Back</button>
     <h2 class="q">Who gets the new-lead alerts?</h2>
     <p class="hint">You, or whoever runs the office. They get a text and email with every new lead.</p>
+    <p class="hint" id="filled" hidden>We filled in what we have. Fix anything that's wrong.</p>
     <div class="field">
       <input name="Alert name" aria-label="Their name" placeholder="Name" autocomplete="name">
       <input name="Alert cell" type="tel" aria-label="Their cell" placeholder="Cell" autocomplete="tel">
@@ -117,7 +124,7 @@ a.btn{text-decoration:none}
     <p class="hint">New leads get a link to pick a time. They only see these hours.</p>
     <input type="hidden" name="Booking">
     <div class="chips" data-for="Booking">
-      <button class="chip" type="button">Mon to Fri, 8 to 5</button><button class="chip" type="button">Mon to Sat, 8 to 5</button><button class="chip" type="button" data-more>Different hours</button><button class="chip" type="button">No booking link, we call them back</button>
+      <button class="chip" type="button">Same as my Google hours</button><button class="chip" type="button">Mon to Fri, 8 to 5</button><button class="chip" type="button">Mon to Sat, 8 to 5</button><button class="chip" type="button" data-more>Different hours</button><button class="chip" type="button">No booking link, we call them back</button>
     </div>
     <div class="more"><input name="Booking hours" data-need aria-label="Your hours" placeholder="e.g. Mon to Fri 7 to 6, Sat 8 to 12"></div>
   </section>
@@ -133,16 +140,6 @@ a.btn{text-decoration:none}
     <div class="more"><input name="Web person" data-need type="email" aria-label="Your web person's email" placeholder="Their email, we'll send it to them"></div>
   </section>
 
-  <section class="step" data-req="Business type">
-    <button class="back" type="button">← Back</button>
-    <h2 class="q">What kind of business is it on paper?</h2>
-    <p class="hint">The phone companies ask for this. It's on your tax papers.</p>
-    <input type="hidden" name="Business type">
-    <div class="chips" data-for="Business type">
-      <button class="chip" type="button">LLC</button><button class="chip" type="button">Corporation (Inc.)</button><button class="chip" type="button">Partnership</button><button class="chip" type="button">Sole proprietor</button>
-    </div>
-  </section>
-
   <section class="step" data-req="Legal name,Address,Your title">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Texting registration</h2>
@@ -153,6 +150,16 @@ a.btn{text-decoration:none}
       <input name="Address" aria-label="Business address" placeholder="Address on your IRS letter, city, state, ZIP" autocomplete="street-address">
       <input name="Your title" aria-label="Your title" placeholder="Your title (Owner, President, GM)" autocomplete="organization-title">
       <input name="Business email" type="email" aria-label="Business email" placeholder="Email on your web address, like you@yourbusiness.com (if you have one)" autocomplete="email">
+    </div>
+  </section>
+
+  <section class="step" data-req="Business type">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">What kind of business is it on paper?</h2>
+    <p class="hint">The phone companies ask for this. It's on your tax papers.</p>
+    <input type="hidden" name="Business type">
+    <div class="chips" data-for="Business type">
+      <button class="chip" type="button">LLC</button><button class="chip" type="button">Corporation (Inc.)</button><button class="chip" type="button">Partnership</button><button class="chip" type="button">Sole proprietor</button>
     </div>
   </section>
 
@@ -174,10 +181,12 @@ a.btn{text-decoration:none}
     <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#d1a04a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 class="q">Thanks. I'm on it.</h2>
     <p class="hint">Here's what happens next:</p>
-    <ol class="hint">
-      <li>We build your account, usually the same day.</li>
-      <li>You get one email from everett@veloclose.com with your setup page: 3 quick jobs, click by click.</li>
-      <li>Texting turns on once the phone companies approve your business, usually a few business days. Until then, replies go out by email and you still get an alert for every missed call.</li>
+    <ol class="tl">
+      <li class="done"><b>Setup form</b>Done.</li>
+      <li class="now"><b>Us, within 1 business day</b>We build your account and email you your setup page from everett@veloclose.com.</li>
+      <li><b>You: 3 quick jobs on that page</b>Click by click. After that, you're done on your end.</li>
+      <li><b>Us, within 1 business day of your last job</b>We check everything and test your new number.</li>
+      <li><b>Phone companies, usually a few business days</b>They approve your texting, and you get one "You're live" email. Until then, replies go out by email and you still get an alert for every missed call.</li>
     </ol>
     <div class="act"><a class="btn" href="./">Back to the site</a></div>
   </section>
@@ -190,11 +199,13 @@ const W3F_KEY='36bdbce3-117e-4e7c-a0c1-588e2e236373';
 const f=document.getElementById('f'),steps=[...f.querySelectorAll('.step:not(.done)')],bar=document.getElementById('bar'),
   next=document.getElementById('next'),err=document.getElementById('err'),act=document.getElementById('act'),key=document.getElementById('key');
 let i=0;
+// the welcome email's link carries what we already know: ?biz=&name=&email=&cell=
+const q=new URLSearchParams(location.search),prefilled=!!q.get('biz');
 const val=n=>(f.elements[n]?.value||'').trim();
 function show(k){
   steps[i].classList.remove('on');i=k;steps[i].classList.add('on');err.textContent='';
   bar.style.width=(i/steps.length*100)+'%';
-  next.textContent=i===steps.length-1?'Send':(steps[i].dataset.req?'Next':'Next, or skip');
+  next.textContent=step(i,1)>=steps.length?'Send':i===0&&prefilled?'Start':(steps[i].dataset.req?'Next':'Next, or skip');
   const first=steps[i].querySelector('input:not([type=hidden]):not(.hp),textarea,.chip');
   if(first&&!(first.closest('.more')))first.focus({preventScroll:true});
   keep();
@@ -212,7 +223,7 @@ f.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
   if(more&&more.classList.contains('more'))more.classList.toggle('on',open);
   if(open)more.querySelector('input,textarea').focus();else setTimeout(go,180);
 }));
-f.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(i-1)));
+f.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(step(i,-1))));
 function ok(){
   const s=steps[i],req=(s.dataset.req||'').split(',').filter(Boolean);
   for(const n of req){if(!val(n)){err.textContent=f.elements[n].type==='hidden'?'Pick one to keep going.':'Please fill this in.';return false}}
@@ -220,7 +231,11 @@ function ok(){
   if(s.contains(f.elements.EIN)&&val('EIN')&&val('EIN').replace(/\D/g,'').length!==9){err.textContent="An EIN is 9 digits. Leave it blank if you don't have one.";return false}
   return true;
 }
-function go(){if(!ok())return;if(i<steps.length-1)show(i+1);else send()}
+// a step we can answer ourselves is skipped: the business type when the legal name already says it
+function autoType(){const n=val('Legal name');return /\bl\.?l\.?c\b/i.test(n)?'LLC':/\b(inc|incorporated|corp|corporation)\b/i.test(n)?'Corporation (Inc.)':/\bl\.?l?\.?p\b/i.test(n)?'Partnership':''}
+function skip(s){if(s.dataset.req==='Business type'){const t=autoType();if(t){f.elements['Business type'].value=t;return true}}return false}
+function step(k,d){k+=d;while(steps[k]&&skip(steps[k]))k+=d;return k}
+function go(){if(!ok())return;const n=step(i,1);if(n<steps.length)show(n);else send()}
 f.addEventListener('submit',e=>{e.preventDefault();go()});
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();go()}});
 
@@ -262,7 +277,18 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){
   f.querySelectorAll('.chips').forEach(g=>{const v=f.elements[g.dataset.for].value;g.querySelectorAll('.chip').forEach(c=>{const on=!!v&&(c.dataset.val||c.textContent)===v;c.setAttribute('aria-pressed',on);if(on&&c.hasAttribute('data-more'))g.nextElementSibling.classList.add('on')})});
   if(o.i>0&&o.i<steps.length)show(o.i);
 }}catch(e){}
-if(i===0)f.elements.Business.focus();
+const fill=(n,v)=>{if(v&&!f.elements[n].value){f.elements[n].value=v;return 1}return 0};
+fill('Business',q.get('biz'));
+const got=fill('Alert name',q.get('name'))+fill('Alert email',q.get('email'))+fill('Alert cell',q.get('cell'));
+if(got||q.get('name')||q.get('email')||q.get('cell'))document.getElementById('filled').hidden=false;
+if(prefilled){
+  const first=(q.get('name')||'').split(' ')[0];
+  document.querySelector('h1.q').textContent="You're in"+(first?', '+first:'')+". Let's set up "+q.get('biz')+'.';
+  f.elements.Business.closest('.field').hidden=true;
+  if(i===0)next.textContent='Start';
+}
+keep();
+if(i===0&&!prefilled)f.elements.Business.focus();
 console.assert(steps.length===9,'9 questions');
 </script>
 </body>
