@@ -30,6 +30,7 @@ form{width:min(640px,100%);margin:0 auto}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .q{font-size:clamp(30px,4.2vw,44px);font-weight:500;letter-spacing:-.035em;color:var(--navy);line-height:1.15}
 .hint{color:var(--mute);font-size:18px;margin-top:12px;line-height:1.55}
+ol.hint{padding-left:1.3em}ol.hint li{margin:4px 0;padding-left:4px}
 .field{margin-top:32px;display:grid;gap:12px}
 input,textarea{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:inherit;font-size:clamp(20px,2.4vw,24px);padding:10px 2px;border-radius:0;transition:border-color .2s}
 textarea{resize:none;min-height:96px;line-height:1.4}
@@ -71,14 +72,21 @@ a.btn{text-decoration:none}
 
   <section class="step on" data-req="Business">
     <h1 class="q">You're in. Let's get you set up.</h1>
-    <p class="hint">Answers save as you go, so you can stop and finish later on this device. Everything else (services, hours) we look up ourselves. First, which business?</p>
+    <p class="hint">Just the basics. We look up the rest ourselves. Your answers save as you go.</p>
     <div class="field"><input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization"></div>
   </section>
 
   <section class="step" data-req="Google access">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Add me to your Google profile</h2>
-    <p class="hint">On your Google Business Profile: <b>More</b> → <b>Business Profile settings</b> → <b>People and access</b> → <b>Add</b>. Enter <b>everett@veloclose.com</b>, choose <b>Manager</b>, tap Invite. A manager can't delete or take over your profile. We use it only to put your new number on your listing, so people who call from Google get the text back too. Can't see Add? Try the Google Maps app.</p>
+    <p class="hint">So we can put your new number on Google.</p>
+    <ol class="hint">
+      <li>Google your business name while signed in</li>
+      <li>Click <b>⋮ More</b>, then <b>Business Profile settings</b></li>
+      <li>Click <b>People and access</b>, then <b>Add</b></li>
+      <li>Type <b>everett@veloclose.com</b>, pick <b>Manager</b>, click <b>Invite</b></li>
+    </ol>
+    <p class="hint">A manager can't delete your profile or take it over.</p>
     <input type="hidden" name="Google access">
     <div class="chips" data-for="Google access">
       <button class="chip" type="button">Done, invite sent</button><button class="chip" type="button">I'll do it later today</button><button class="chip" type="button">I can't find it</button>
@@ -88,14 +96,14 @@ a.btn{text-decoration:none}
   <section class="step" data-req="Ring cell">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Which phone should calls ring?</h2>
-    <p class="hint">We add a local number to your Google listing and website. Calls to it ring this phone like normal. If nobody picks up, the caller gets a text back in seconds. Your current number keeps working.</p>
+    <p class="hint">Usually your cell or the office line. We give you a new local number for Google and your website. When it rings, this phone rings. Miss it, and they get a text back. Your current number stays the same.</p>
     <div class="field"><input name="Ring cell" type="tel" aria-label="Phone that calls ring" placeholder="(612) 555-0100" autocomplete="tel"></div>
   </section>
 
   <section class="step" data-req="Alert name,Alert cell,Alert email">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Who gets the new-lead alerts?</h2>
-    <p class="hint">Every new request and missed call sends this person the customer's name, number and what they need. You, or whoever runs the office.</p>
+    <p class="hint">You, or whoever runs the office. They get a text and email with every new lead.</p>
     <div class="field">
       <input name="Alert name" aria-label="Their name" placeholder="Name" autocomplete="name">
       <input name="Alert cell" type="tel" aria-label="Their cell" placeholder="Cell" autocomplete="tel">
@@ -106,7 +114,7 @@ a.btn{text-decoration:none}
   <section class="step" data-req="Booking">
     <button class="back" type="button">← Back</button>
     <h2 class="q">When can customers book an estimate?</h2>
-    <p class="hint">New leads get a link to pick a time. They only see the hours you choose here.</p>
+    <p class="hint">New leads get a link to pick a time. They only see these hours.</p>
     <input type="hidden" name="Booking">
     <div class="chips" data-for="Booking">
       <button class="chip" type="button">Mon to Fri, 8 to 5</button><button class="chip" type="button">Mon to Sat, 8 to 5</button><button class="chip" type="button" data-more>Different hours</button><button class="chip" type="button">No booking link, we call them back</button>
@@ -114,14 +122,10 @@ a.btn{text-decoration:none}
     <div class="more"><input name="Booking hours" data-need aria-label="Your hours" placeholder="e.g. Mon to Fri 7 to 6, Sat 8 to 12"></div>
   </section>
 
-  <section class="step" data-req="Domain name,Site help">
+  <section class="step" data-req="Site help">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">Your website</h2>
-    <p class="hint">Your site stays as it is. The phone carriers require a small chat box and privacy and terms pages before a business can text, so we send one short code to add. We also connect your web address so our emails to your customers land in the inbox, not spam.</p>
-    <div class="field">
-      <input name="Domain name" aria-label="Your web address" placeholder="yourbusiness.com" inputmode="url">
-      <input name="Domain company" aria-label="Where your web address is registered" placeholder="Where the address is registered (GoDaddy, Squarespace...), if you know">
-    </div>
+    <h2 class="q">Who can add a small code to your website?</h2>
+    <p class="hint">The phone companies require it before you can text customers. It's one copy-and-paste. We send the steps. Your site stays the same.</p>
     <input type="hidden" name="Site help">
     <div class="chips" data-for="Site help">
       <button class="chip" type="button">I can add the code myself</button><button class="chip" type="button" data-more>My web person does it</button><button class="chip" type="button">Not sure, help me</button>
@@ -132,7 +136,7 @@ a.btn{text-decoration:none}
   <section class="step" data-req="Business type">
     <button class="back" type="button">← Back</button>
     <h2 class="q">What kind of business is it on paper?</h2>
-    <p class="hint">Phone carriers need this before any business can text customers. It's on your tax papers.</p>
+    <p class="hint">The phone companies ask for this. It's on your tax papers.</p>
     <input type="hidden" name="Business type">
     <div class="chips" data-for="Business type">
       <button class="chip" type="button">LLC</button><button class="chip" type="button">Corporation (Inc.)</button><button class="chip" type="button">Partnership</button><button class="chip" type="button">Sole proprietor</button>
@@ -142,7 +146,7 @@ a.btn{text-decoration:none}
   <section class="step" data-req="Legal name,Address,Your title">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Texting registration</h2>
-    <p class="hint">Exactly as on your IRS EIN letter (CP-575). They go only to the phone carriers and stay private.</p>
+    <p class="hint">Copy it exactly from your IRS letter with your EIN on it. It goes only to the phone companies.</p>
     <div class="field">
       <input name="Legal name" aria-label="Legal business name" placeholder="Legal name (e.g. Smith Heating & Air LLC)" autocomplete="organization">
       <input name="EIN" aria-label="EIN" placeholder="EIN, 9 digits (leave blank if you don't have one)" inputmode="numeric">
@@ -155,7 +159,7 @@ a.btn{text-decoration:none}
   <section class="step" data-req="Tools">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Anything already texting your customers?</h2>
-    <p class="hint">Like a job app or another texting tool. We turn off whatever overlaps, so no customer ever gets two messages.</p>
+    <p class="hint">So no customer gets the same text twice.</p>
     <input type="hidden" name="Tools">
     <div class="chips" data-for="Tools">
       <button class="chip" type="button">Podium or Birdeye</button><button class="chip" type="button">ServiceTitan, Housecall Pro or Jobber</button><button class="chip" type="button" data-more>Something else</button><button class="chip" type="button">Nothing like that</button>
@@ -169,7 +173,7 @@ a.btn{text-decoration:none}
   <section class="step done" id="done" tabindex="-1">
     <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#d1a04a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 class="q">Thanks. I'm on it.</h2>
-    <p class="hint">I'll set everything up and email you from everett@veloclose.com as each part goes live. Texting turns on once the phone carriers approve your business, usually a few business days. Until then, replies go out by email and you still get an alert for every missed call.</p>
+    <p class="hint">I'll set everything up and email you from everett@veloclose.com as each part goes live. Texting turns on once the phone companies approve your business, usually a few business days. Until then, replies go out by email and you still get an alert for every missed call.</p>
     <div class="act"><a class="btn" href="./">Back to the site</a></div>
   </section>
 </form>
@@ -219,7 +223,7 @@ async function send(){
   if(val('botcheck'))return;
   // ?demo shows the thank-you screen without sending (used by demo/flow.html)
   if(new URLSearchParams(location.search).has('demo')){steps[i].classList.remove('on');act.style.display='none';bar.style.width='100%';document.getElementById('done').classList.add('on');return}
-  const dom=val('Domain name')+(val('Domain company')?' (registered with '+val('Domain company')+')':'')+' | Code added by: '+val('Site help')+(val('Web person')?' ('+val('Web person')+')':'');
+  const dom='Code added by: '+val('Site help')+(val('Web person')?' ('+val('Web person')+')':'');
   const body={
     access_key:W3F_KEY,
     subject:'PAID CLIENT onboarding - '+val('Business'),
