@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2313233f%27/%3E%3Cpath d=%27M8 14 14 23.5 24.5 9%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%273.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <title>Your setup | VeloClose</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,36 +63,16 @@ b{color:#fff;font-weight:600}
 </style>
 </head>
 <body>
-<header><a class="logo" href="./">VeloClose</a><span class="count" id="count"></span></header>
+<header><a class="logo" href="./">VeloClose</a></header>
 
 <main id="page">
-  <h1 id="hi">3 quick jobs and you're set.</h1>
-  <p class="lead">Each one is a few clicks. Tap <b>Done</b> when you finish one, and we take it from there. Someone else runs your website? Send them this page.</p>
-  <ol class="tl" id="tl">
-    <li class="done"><b>Setup form</b>Done.</li>
-    <li class="done"><b>We built your account</b>Done.</li>
-    <li class="now" id="tl-you"><b>You: the 3 jobs below</b>After this, you're done on your end.</li>
-    <li id="tl-check"><b>Us, within 1 business day of your last Done</b>We check each job and test your new number. Your phone may ring once from us.</li>
-    <li><b>Phone companies, usually a few business days</b>They approve your texting. Then you get one "You're live" email.</li>
-  </ol>
-
-  <section class="job" data-job="Google">
-    <h2><span class="n">1</span>Add us to your Google profile</h2>
-    <p class="why">So we can put your new number on Google.</p>
-    <ol class="steps">
-      <li>Google your business name while signed in</li>
-      <li>Click <b>⋮ More</b>, then <b>Business Profile settings</b></li>
-      <li>Click <b>People and access</b>, then <b>Add</b></li>
-      <li>Type <b>everett@veloclose.com</b>, pick <b>Manager</b>, click <b>Invite</b></li>
-    </ol>
-    <p class="note">A manager can't delete your profile or take it over. Already sent it from the form? Just tap Done.</p>
-    <button class="btn" type="button">Done</button>
-  </section>
+  <h1 id="hi">Website steps for your business</h1>
+  <p class="lead" id="lead">The business asked us to add a chat box to its website, so customers who message get an answer in under a minute. It's one code and two short pages. Tap <b>Done</b> at the end and we check it ourselves.</p>
 
   <section class="job" data-job="Website">
-    <h2><span class="n">2</span>Add the chat box to your website</h2>
-    <p class="why">The phone companies need it before you can text customers. Your site stays the same.</p>
-    <p class="note">What is your website built on?</p>
+    <h2>Add the chat box</h2>
+    <p class="why">The phone companies need it before the business can text customers. Nothing else on the site changes.</p>
+    <p class="note">What is the website built on?</p>
     <div class="chips" id="site">
       <button class="chip" type="button" data-p="wix">Wix</button><button class="chip" type="button" data-p="sq">Squarespace</button><button class="chip" type="button" data-p="wp">WordPress</button><button class="chip" type="button" data-p="other">Something else / not sure</button>
     </div>
@@ -112,12 +93,13 @@ b{color:#fff;font-weight:600}
     <div class="pane" id="p-wp"><ol class="steps">
       <li>In WordPress, go to <b>Plugins</b>, then <b>Add New</b></li>
       <li>Search <b>LeadConnector</b>, click <b>Install Now</b>, then <b>Activate</b></li>
-      <li>Open the LeadConnector plugin and sign in with the login we emailed you</li>
+      <li>Open the LeadConnector plugin and sign in with the login we emailed you (no login yet? reply to our email)</li>
       <li>In its <b>Chat Widget</b> settings, tick <b>Enable Chat Widget</b>, click <b>Save</b></li>
     </ol></div>
     <div class="pane" id="p-other"><ol class="steps">
-      <li>Send this page to whoever runs your website: <button class="copy" type="button" id="cplink">Copy page link</button> or <a id="mail" href="#">email it</a></li>
-      <li>Tap Done once you've sent it. We'll check the site ourselves.</li>
+      <li>Copy the code below</li>
+      <li>Paste it on every page, just before the closing <b>&lt;/body&gt;</b> tag (most builders have a "footer code" or "custom code" box)</li>
+      <li>Stuck? Reply to our email and we'll help</li>
     </ol></div>
     <div class="pane" id="codebox">
       <div class="code" id="code"></div>
@@ -129,45 +111,21 @@ b{color:#fff;font-weight:600}
     <button class="btn" type="button">Done</button>
   </section>
 
-  <section class="job" data-job="Email">
-    <h2><span class="n">3</span>Add 5 email settings</h2>
-    <p class="why">So our replies to your customers come from your business and land in the inbox, not spam.</p>
-    <ol class="steps">
-      <li>Log in where you bought your web address (GoDaddy, Namecheap, Squarespace, Cloudflare...)</li>
-      <li>Open <b>DNS</b> for your domain (often under <b>Manage DNS</b>)</li>
-      <li>For each row below, click <b>Add record</b>, pick the type, paste the name and value, save</li>
-    </ol>
-    <div id="recs"></div>
-    <p class="note">Leave everything else as it is. On Cloudflare, set each one to <b>DNS only</b>. Not sure where it is? Send this page to your web person.</p>
-    <button class="btn" type="button">Done</button>
-  </section>
-
   <div class="end" id="end" tabindex="-1">
-    <h2>You're done on your end.</h2>
-    <p class="lead">Within 1 business day we check everything and test your number. Then the phone companies approve your texting, usually a few business days, and you get one "You're live" email. Nothing else needed from you.</p>
+    <h2>Thanks, that's everything.</h2>
+    <p class="lead">We check the site within 1 business day. If anything needs a fix, we email you.</p>
   </div>
 
-  <section class="after">
-    <h2>Once you're live: one habit</h2>
-    <p class="why">When you send a customer a quote, tell us, so the follow-up starts on its own.</p>
-    <ol class="steps">
-      <li>Open the <b>LeadConnector</b> app (we'll send your login)</li>
-      <li>Tap <b>Opportunities</b>, then <b>Pipelines</b></li>
-      <li>On the customer's card, tap <b>Move Opportunity</b> and pick <b>Estimate Sent</b></li>
-    </ol>
-    <p class="note">That's the only thing you ever do. Everything else runs by itself.</p>
-  </section>
 </main>
 
 <!-- our side: setup.html?make builds a client's link from what HighLevel shows -->
 <main id="make">
-  <h1>Make a setup link</h1>
+  <h1>Make a web person link</h1>
   <label>Business name<input id="m-biz"></label>
   <label>Owner first name<input id="m-first"></label>
   <label>Their phone (for the privacy text)<input id="m-phone"></label>
   <label>Their business email (for the privacy text)<input id="m-email"></label>
   <label>Chat widget id (Trust Center → Chat widget setup → the code's data-widget-id)<input id="m-w"></label>
-  <label>DNS records, one per line: TYPE, name, value (Settings → Email Services → Dedicated domain)<textarea id="m-rec" rows="6" placeholder="TXT, mg, v=spf1 include:mailgun.org ~all"></textarea></label>
   <button class="btn" type="button" id="m-go">Make link</button>
   <div class="code" id="out"></div>
 </main>
@@ -182,22 +140,15 @@ if(q.has('make')){
   $('m-go').onclick=()=>{
     const p=new URLSearchParams();
     for(const k of['biz','first','phone','email','w'])if($('m-'+k).value.trim())p.set(k,$('m-'+k).value.trim());
-    const rows=$('m-rec').value.split('\n').map(l=>l.split(',').map(s=>s.trim())).filter(r=>r.length>=3).map(r=>[r[0],r[1],r.slice(2).join(',')].join('|'));
-    rows.forEach(r=>p.append('r',r)); // one param per record: DKIM values contain ';'
     $('out').textContent=location.origin+location.pathname+'?'+p;
   };
 }
 
-if(first)$('hi').textContent=first+', 3 quick jobs and you\'re set.';
-document.title=biz+' setup | VeloClose';
+$('hi').textContent='Website steps for '+biz;
+if(q.get('biz'))$('lead').firstChild.textContent=biz+' asked us to add a chat box to its website, so customers who message get an answer in under a minute. It\'s one code and two short pages. Tap ';
+document.title=biz+' website steps | VeloClose';
 const code='<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="'+(q.get('w')||'')+'"><\/script>';
 $('code').textContent=code;
-const recs=q.getAll('r').map(r=>r.split('|'));
-recs.forEach((r,k)=>{const d=document.createElement('div');d.className='rec';
-  d.innerHTML='<div class="t"></div>'+['Name','Value'].map((l,j)=>'<div class="row"><span class="k">'+l+'</span><span class="v" id="r'+j+'-'+k+'"></span><button class="copy" type="button" data-copy="r'+j+'-'+k+'">Copy</button></div>').join('');
-  d.querySelector('.t').textContent=(k+1)+'. Type: '+r[0];d.querySelector('#r0-'+k).textContent=r[1];d.querySelector('#r1-'+k).textContent=r[2]||'';
-  $('recs').appendChild(d)});
-if(!recs.length)$('recs').innerHTML='<p class="note">We\'ll email these to you.</p>';
 
 // the text of site-template/legal.html, as plain text to paste into a page
 const upd=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'}),contact=biz+'. Call or text '+phone+(email?', or email '+email:'')+'.';
@@ -251,14 +202,12 @@ function copy(txt,btn){navigator.clipboard.writeText(txt).then(()=>{const o=btn.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy($(b.dataset.copy).textContent,b)});
 $('cppriv').onclick=e=>copy(priv,e.target);
 $('cpterms').onclick=e=>copy(terms,e.target);
-$('cplink').onclick=e=>copy(location.href,e.target);
-$('mail').href='mailto:?subject='+encodeURIComponent('Website code for '+biz)+'&body='+encodeURIComponent('Hi, could you add this to our website? Everything is on this page, step by step:\n\n'+location.href+'\n\nThanks!');
 
 // which site builder: shows its steps
 $('site').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
   $('site').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
   ['wix','sq','wp','other'].forEach(p=>$('p-'+p).classList.toggle('on',p===c.dataset.p));
-  $('codebox').classList.toggle('on',c.dataset.p!=='other');
+  $('codebox').classList.add('on');
   $('code').parentElement.querySelectorAll('#code,[data-copy=code]').forEach(x=>x.style.display=c.dataset.p==='wp'?'none':'')});
 
 // Done: saved on this device and emailed to us, one email per job
@@ -266,7 +215,7 @@ const KEY='vc-setup-'+biz,jobs=[...document.querySelectorAll('.job')];
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function paint(){
   let n=0;jobs.forEach(j=>{const ok=!!done[j.dataset.job];j.classList.toggle('ok',ok);const b=j.querySelector('.btn');b.textContent=ok?'Done ✓':'Done';b.disabled=ok;if(ok)n++});
-  $('count').textContent=n+' of 3 done';$('tl-you').className=n===3?'done':'now';$('tl-check').className=n===3?'now':'';$('end').classList.toggle('on',n===3);return n;
+  $('end').classList.toggle('on',n===1);return n;
 }
 jobs.forEach(j=>j.querySelector('.btn').addEventListener('click',async e=>{
   const b=e.target,job=j.dataset.job;b.disabled=true;b.textContent='Saving...';
@@ -274,12 +223,12 @@ jobs.forEach(j=>j.querySelector('.btn').addEventListener('click',async e=>{
   try{
     if(!q.has('demo')){
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({access_key:W3F_KEY,subject:'SETUP: '+biz+' - '+job+' done',from_name:'VeloClose setup page',
+        body:JSON.stringify({access_key:W3F_KEY,subject:'SETUP: '+biz+' - '+job+' done (web person)',from_name:'VeloClose web person page',
           'Business':biz,'Job done':job,'Website built on':job==='Website'?(site?site.textContent:'not picked'):'','Next':'Check it ourselves, then the next NEW-CLIENT step'})});
       if(!(await r.json()).success)throw 0;
     }
     done[job]=1;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
-    if(paint()===3)$('end').focus();
+    if(paint()===1)$('end').focus();
   }catch(_){b.disabled=false;b.textContent='Done';alert("That didn't save. Please try again, or email everett@veloclose.com.")}
 }));
 paint();

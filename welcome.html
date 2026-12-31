@@ -61,6 +61,7 @@ input:focus,textarea:focus{outline:0;border-bottom-color:var(--navy)}
 .tick{width:64px;height:64px;margin-bottom:28px}
 .done:focus{outline:0}
 a.btn{text-decoration:none}
+.link{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
 @media(prefers-reduced-motion:reduce){.step.on{animation:none}.bar{transition:none}}
 </style>
@@ -78,8 +79,22 @@ a.btn{text-decoration:none}
 
   <section class="step on" data-req="Business">
     <h1 class="q">You're in. Let's get you set up.</h1>
-    <p class="hint">Just the basics. We look up the rest ourselves. Your answers save as you go.</p>
+    <p class="hint">4 quick steps and you're done. We look up the rest ourselves. Your answers save as you go.</p>
     <div class="field"><input name="Business" aria-label="Business name" placeholder="Business name" autocomplete="organization"></div>
+  </section>
+
+  <section class="step" data-req="Ring cell,Alert name,Alert cell,Alert email">
+    <button class="back" type="button">← Back</button>
+    <h2 class="q">Where should calls and alerts go?</h2>
+    <p class="hint" id="filled" hidden>We filled in what we have. Fix anything that's wrong.</p>
+    <p class="hint"><b>Calls ring this phone.</b> Your current business number is fine. Miss a call, and the caller gets a text back.</p>
+    <div class="field"><input name="Ring cell" type="tel" aria-label="Phone that calls ring" placeholder="(612) 555-0100" autocomplete="tel"></div>
+    <p class="hint"><b>New-lead alerts go to</b> you, or whoever runs the office. A text and an email with every new lead.</p>
+    <div class="field">
+      <input name="Alert name" aria-label="Their name" placeholder="Name" autocomplete="name">
+      <input name="Alert cell" type="tel" aria-label="Their cell" placeholder="Cell, for the alert texts" autocomplete="tel">
+      <input name="Alert email" type="email" aria-label="Their email" placeholder="Email" autocomplete="email">
+    </div>
   </section>
 
   <section class="step" data-req="Google access">
@@ -99,48 +114,45 @@ a.btn{text-decoration:none}
     </div>
   </section>
 
-  <section class="step" data-req="Ring cell">
+  <section class="step" data-req="Site">
     <button class="back" type="button">← Back</button>
-    <h2 class="q">Which phone should calls ring?</h2>
-    <p class="hint">Usually your cell or the office line. We give you a new local number for Google and your website. When it rings, this phone rings. Miss it, and they get a text back. Your current number stays the same.</p>
-    <div class="field"><input name="Ring cell" type="tel" aria-label="Phone that calls ring" placeholder="(612) 555-0100" autocomplete="tel"></div>
-  </section>
-
-  <section class="step" data-req="Alert name,Alert cell,Alert email">
-    <button class="back" type="button">← Back</button>
-    <h2 class="q">Who gets the new-lead alerts?</h2>
-    <p class="hint">You, or whoever runs the office. They get a text and email with every new lead.</p>
-    <p class="hint" id="filled" hidden>We filled in what we have. Fix anything that's wrong.</p>
-    <div class="field">
-      <input name="Alert name" aria-label="Their name" placeholder="Name" autocomplete="name">
-      <input name="Alert cell" type="tel" aria-label="Their cell" placeholder="Cell" autocomplete="tel">
-      <input name="Alert email" type="email" aria-label="Their email" placeholder="Email" autocomplete="email">
+    <h2 class="q">Add me to your website</h2>
+    <p class="hint">We add the chat box and the privacy page the phone companies require. You don't change a thing. What's your site on?</p>
+    <input type="hidden" name="Site">
+    <div class="chips" data-for="Site">
+      <button class="chip" type="button" data-more>Wix</button><button class="chip" type="button" data-more>Squarespace</button><button class="chip" type="button" data-more>WordPress</button><button class="chip" type="button" data-more>GoDaddy</button><button class="chip" type="button" data-more>Someone else runs it</button><button class="chip" type="button">Not sure</button><button class="chip" type="button">No website</button>
+    </div>
+    <div class="more">
+      <ol class="hint" data-p="Wix">
+        <li>Open your site's dashboard, then <b>Settings</b></li>
+        <li>Click <b>Roles &amp; Permissions</b>, then <b>Invite People</b></li>
+        <li>Type <b>everett@veloclose.com</b>, tick <b>Website Designer</b>, click <b>Send Invite</b></li>
+      </ol>
+      <ol class="hint" data-p="Squarespace">
+        <li>Click <b>Settings</b>, then <b>Permissions &amp; Ownership</b></li>
+        <li>Click <b>Invite Contributor</b></li>
+        <li>Type <b>VeloClose</b> and <b>everett@veloclose.com</b>, turn on <b>Administrator</b>, click <b>Invite</b></li>
+      </ol>
+      <ol class="hint" data-p="WordPress">
+        <li>Sign in to your site's dashboard, click <b>Users</b>, then <b>Add New User</b></li>
+        <li>Username <b>veloclose</b>, email <b>everett@veloclose.com</b></li>
+        <li>Role: <b>Administrator</b> (needed to add the chat plugin), click <b>Add New User</b></li>
+      </ol>
+      <ol class="hint" data-p="GoDaddy">
+        <li>Sign in to GoDaddy, open your name (top right), then <b>Account Settings</b> and <b>Delegate Access</b></li>
+        <li>Click <b>Invite to Access</b></li>
+        <li>Name <b>VeloClose</b>, email <b>everett@veloclose.com</b>, pick <b>Products &amp; Domains</b>, click <b>Invite</b></li>
+      </ol>
+      <p class="hint" data-p="Wix|Squarespace|WordPress|GoDaddy">You can remove us any time.</p>
+      <input type="hidden" name="Site invite" data-need data-p="Wix|Squarespace|WordPress|GoDaddy">
+      <div class="chips" data-for="Site invite" data-p="Wix|Squarespace|WordPress|GoDaddy">
+        <button class="chip" type="button">Done, invite sent</button><button class="chip" type="button">I'll do it later today</button>
+      </div>
+      <div class="field" data-p="Someone else runs it"><input name="Web person" data-need type="email" aria-label="Their email" placeholder="Their email. We send them the steps."></div>
     </div>
   </section>
 
-  <section class="step" data-req="Booking">
-    <button class="back" type="button">← Back</button>
-    <h2 class="q">When can customers book an estimate?</h2>
-    <p class="hint">New leads get a link to pick a time. They only see these hours.</p>
-    <input type="hidden" name="Booking">
-    <div class="chips" data-for="Booking">
-      <button class="chip" type="button">Same as my Google hours</button><button class="chip" type="button">Mon to Fri, 8 to 5</button><button class="chip" type="button">Mon to Sat, 8 to 5</button><button class="chip" type="button" data-more>Different hours</button><button class="chip" type="button">No booking link, we call them back</button>
-    </div>
-    <div class="more"><input name="Booking hours" data-need aria-label="Your hours" placeholder="e.g. Mon to Fri 7 to 6, Sat 8 to 12"></div>
-  </section>
-
-  <section class="step" data-req="Site help">
-    <button class="back" type="button">← Back</button>
-    <h2 class="q">Who can add a small code to your website?</h2>
-    <p class="hint">The phone companies require it before you can text customers. It's one copy-and-paste. We send the steps. Your site stays the same.</p>
-    <input type="hidden" name="Site help">
-    <div class="chips" data-for="Site help">
-      <button class="chip" type="button">I can add the code myself</button><button class="chip" type="button" data-more>My web person does it</button><button class="chip" type="button">Not sure, help me</button>
-    </div>
-    <div class="more"><input name="Web person" data-need type="email" aria-label="Your web person's email" placeholder="Their email, we'll send it to them"></div>
-  </section>
-
-  <section class="step" data-req="Legal name,Address,Your title">
+  <section class="step" data-req="Legal name,Address">
     <button class="back" type="button">← Back</button>
     <h2 class="q">Texting registration</h2>
     <p class="hint">Copy it exactly from your IRS letter with your EIN on it. It goes only to the phone companies.</p>
@@ -148,9 +160,8 @@ a.btn{text-decoration:none}
       <input name="Legal name" aria-label="Legal business name" placeholder="Legal name (e.g. Smith Heating & Air LLC)" autocomplete="organization">
       <input name="EIN" aria-label="EIN" placeholder="EIN, 9 digits (leave blank if you don't have one)" inputmode="numeric">
       <input name="Address" aria-label="Business address" placeholder="Address on your IRS letter, city, state, ZIP" autocomplete="street-address">
-      <input name="Your title" aria-label="Your title" placeholder="Your title (Owner, President, GM)" autocomplete="organization-title">
-      <input name="Business email" type="email" aria-label="Business email" placeholder="Email on your web address, like you@yourbusiness.com (if you have one)" autocomplete="email">
     </div>
+    <p class="hint">Don't have the letter handy? <button class="link" type="button" id="later">Send the rest now</button> and reply with it later.</p>
   </section>
 
   <section class="step" data-req="Business type">
@@ -163,31 +174,21 @@ a.btn{text-decoration:none}
     </div>
   </section>
 
-  <section class="step" data-req="Tools">
-    <button class="back" type="button">← Back</button>
-    <h2 class="q">Anything already texting your customers?</h2>
-    <p class="hint">So no customer gets the same text twice.</p>
-    <input type="hidden" name="Tools">
-    <div class="chips" data-for="Tools">
-      <button class="chip" type="button">Podium or Birdeye</button><button class="chip" type="button">ServiceTitan, Housecall Pro or Jobber</button><button class="chip" type="button" data-more>Something else</button><button class="chip" type="button">Nothing like that</button>
-    </div>
-    <div class="more"><input name="Other tools" data-need aria-label="Which tool" placeholder="Which one?"></div>
-  </section>
-
   <div class="act" id="act"><button class="btn" id="next" type="submit">Next</button><span class="key" id="key">or press Enter</span></div>
   <p class="err" id="err" role="alert"></p>
 
   <section class="step done" id="done" tabindex="-1">
     <svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5 13.5 25 26.5 7.5" fill="none" stroke="#d1a04a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h2 class="q">Thanks. I'm on it.</h2>
+    <h2 class="q">You're done on your end.</h2>
+    <p class="hint" id="done-later" hidden>We start now. Reply to our email with the IRS details when you have them.</p>
     <p class="hint">Here's what happens next:</p>
     <ol class="tl">
-      <li class="done"><b>Setup form</b>Done.</li>
-      <li class="now"><b>Us, within 1 business day</b>We build your account and email you your setup page from everett@veloclose.com.</li>
-      <li><b>You: 3 quick jobs on that page</b>Click by click. After that, you're done on your end.</li>
-      <li><b>Us, within 1 business day of your last job</b>We check everything and test your new number.</li>
+      <li class="done"><b>You: this form</b>Done.</li>
+      <li class="now"><b>Us, within 1 business day</b>We build your account, add the chat box to your website and put your new number on Google.</li>
+      <li><b>Us, the same day</b>We test your new number. Your phone may ring once from us.</li>
       <li><b>Phone companies, usually a few business days</b>They approve your texting, and you get one "You're live" email. Until then, replies go out by email and you still get an alert for every missed call.</li>
     </ol>
+    <p class="hint">Estimate times follow your Google hours. Want different ones? Just reply to any of our emails.</p>
     <div class="act"><a class="btn" href="./">Back to the site</a></div>
   </section>
 </form>
@@ -220,14 +221,16 @@ f.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
   g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
   f.elements[g.dataset.for].value=c.dataset.val||c.textContent;keep();
   const more=g.nextElementSibling,open=c.hasAttribute('data-more');
-  if(more&&more.classList.contains('more'))more.classList.toggle('on',open);
-  if(open)more.querySelector('input,textarea').focus();else setTimeout(go,180);
+  if(more&&more.classList.contains('more')){more.classList.toggle('on',open);panes(more,f.elements[g.dataset.for].value)}
+  if(open){const t=more.querySelector('[data-p]:not([hidden]) input:not([type=hidden])');if(t)t.focus()}else setTimeout(go,180);
 }));
+// one .more can hold several panes; data-p lists the answers that show it ("Wix|Squarespace")
+function panes(more,v){more.querySelectorAll('[data-p]').forEach(p=>p.hidden=!p.dataset.p.split('|').includes(v))}
 f.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(step(i,-1))));
 function ok(){
   const s=steps[i],req=(s.dataset.req||'').split(',').filter(Boolean);
   for(const n of req){if(!val(n)){err.textContent=f.elements[n].type==='hidden'?'Pick one to keep going.':'Please fill this in.';return false}}
-  for(const x of s.querySelectorAll('.more.on [data-need]'))if(!x.value.trim()){err.textContent='Please fill this in.';x.focus();return false}
+  for(const x of s.querySelectorAll('.more.on [data-need]'))if(!x.closest('[hidden]')&&!x.value.trim()){err.textContent=x.type==='hidden'?'Pick one to keep going.':'Please fill this in.';if(x.type!=='hidden')x.focus();return false}
   if(s.contains(f.elements.EIN)&&val('EIN')&&val('EIN').replace(/\D/g,'').length!==9){err.textContent="An EIN is 9 digits. Leave it blank if you don't have one.";return false}
   return true;
 }
@@ -237,27 +240,28 @@ function skip(s){if(s.dataset.req==='Business type'){const t=autoType();if(t){f.
 function step(k,d){k+=d;while(steps[k]&&skip(steps[k]))k+=d;return k}
 function go(){if(!ok())return;const n=step(i,1);if(n<steps.length)show(n);else send()}
 f.addEventListener('submit',e=>{e.preventDefault();go()});
+document.getElementById('later').addEventListener('click',()=>send(true));
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();go()}});
 
-async function send(){
+async function send(later){
   if(val('botcheck'))return;
   // ?demo shows the thank-you screen without sending (used by demo/flow.html)
-  if(new URLSearchParams(location.search).has('demo')){steps[i].classList.remove('on');act.style.display='none';bar.style.width='100%';document.getElementById('done').classList.add('on');return}
-  const dom='Code added by: '+val('Site help')+(val('Web person')?' ('+val('Web person')+')':'');
+  if(new URLSearchParams(location.search).has('demo')){steps[i].classList.remove('on');act.style.display='none';bar.style.width='100%';document.getElementById('done').classList.add('on');document.getElementById('done-later').hidden=!later;return}
+  const site=val('Site')+(val('Site invite')&&/^(Wix|Squarespace|WordPress|GoDaddy)$/.test(val('Site'))?': '+val('Site invite'):'')+(val('Site')==='Someone else runs it'?': send the web person page to '+val('Web person'):'');
   const body={
     access_key:W3F_KEY,
-    subject:'PAID CLIENT onboarding - '+val('Business'),
+    subject:'PAID CLIENT onboarding'+(later?' (IRS later)':'')+' - '+val('Business'),
     from_name:'VeloClose onboarding',
     'From':'PAID CLIENT. This client paid and filled in the onboarding form. Ready to set up.',
     'Business name':val('Business'),
     'Google Manager invite':val('Google access'),
-    'Website':dom,
+    'Website invite':site,
     'Calls ring (forward the new local number to)':val('Ring cell'),
     'Lead alerts go to':val('Alert name')+' | '+val('Alert cell')+' | '+val('Alert email'),
-    'Estimate booking hours':val('Booking')+(val('Booking hours')?': '+val('Booking hours'):''),
-    'Texting registration (A2P)':'Type: '+val('Business type')+' | Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address')+' | Signer title: '+val('Your title')+' | Business email: '+(val('Business email')||'none given'),
-    'Tools they already use (turn off overlaps)':val('Tools')+(val('Other tools')?': '+val('Other tools'):''),
-    'Status':'paid, ready to set up (Everett). Submit A2P today'
+    'Estimate booking hours':'Their Google hours (default)',
+    'Texting registration (A2P)':later?'NOT YET: they will reply with the IRS details. Build everything else now.':'Type: '+val('Business type')+' | Legal name: '+val('Legal name')+' | EIN: '+(val('EIN')||'none given')+' | Address: '+val('Address')+' | Signer: '+val('Alert name')+', Owner | Email: '+val('Alert email'),
+    'Tools they already use':'Not asked: check their website for Podium, Birdeye, ServiceTitan, Housecall Pro, Jobber',
+    'Status':later?'paid, build now; A2P waits for the IRS details':'paid, ready to set up. Submit A2P today'
   };
   next.disabled=true;next.textContent='Sending...';
   try{
@@ -265,7 +269,7 @@ async function send(){
     const j=await r.json();
     if(!j.success)throw new Error(j.message);
     steps[i].classList.remove('on');act.style.display='none';err.textContent='';bar.style.width='100%';
-    const d=document.getElementById('done');d.classList.add('on');d.focus();
+    const d=document.getElementById('done');d.classList.add('on');document.getElementById('done-later').hidden=!later;d.focus();
     try{localStorage.removeItem(KEY)}catch(e){}
   }catch(e){
     next.disabled=false;next.textContent='Send';
@@ -274,13 +278,17 @@ async function send(){
 }
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){
   for(const el of f.elements)if(el.name&&el.name!=='botcheck'&&o[el.name]!=null)el.value=o[el.name];
-  f.querySelectorAll('.chips').forEach(g=>{const v=f.elements[g.dataset.for].value;g.querySelectorAll('.chip').forEach(c=>{const on=!!v&&(c.dataset.val||c.textContent)===v;c.setAttribute('aria-pressed',on);if(on&&c.hasAttribute('data-more'))g.nextElementSibling.classList.add('on')})});
+  f.querySelectorAll('.chips').forEach(g=>{const v=f.elements[g.dataset.for].value;g.querySelectorAll('.chip').forEach(c=>{const on=!!v&&(c.dataset.val||c.textContent)===v;c.setAttribute('aria-pressed',on);if(on&&c.hasAttribute('data-more')){g.nextElementSibling.classList.add('on');panes(g.nextElementSibling,v)}})});
   if(o.i>0&&o.i<steps.length)show(o.i);
 }}catch(e){}
 const fill=(n,v)=>{if(v&&!f.elements[n].value){f.elements[n].value=v;return 1}return 0};
 fill('Business',q.get('biz'));
-const got=fill('Alert name',q.get('name'))+fill('Alert email',q.get('email'))+fill('Alert cell',q.get('cell'));
-if(got||q.get('name')||q.get('email')||q.get('cell'))document.getElementById('filled').hidden=false;
+const got=fill('Alert name',q.get('name'))+fill('Alert email',q.get('email'))+fill('Alert cell',q.get('cell'))+fill('Ring cell',q.get('phone'));
+if(got||q.get('name')||q.get('email')||q.get('cell')||q.get('phone'))document.getElementById('filled').hidden=false;
+fill('Legal name',q.get('legal'));fill('Address',q.get('addr'));
+// ?site=wix|squarespace|wordpress|godaddy|none preselects the website platform (the bots look it up)
+const SITES={wix:'Wix',squarespace:'Squarespace',wordpress:'WordPress',godaddy:'GoDaddy',none:'No website'},sv=SITES[(q.get('site')||'').toLowerCase()];
+if(sv&&!val('Site')){f.elements.Site.value=sv;const g=f.querySelector('.chips[data-for="Site"]');g.querySelectorAll('.chip').forEach(c=>{const on=c.textContent===sv;c.setAttribute('aria-pressed',on);if(on&&c.hasAttribute('data-more')){g.nextElementSibling.classList.add('on');panes(g.nextElementSibling,sv)}})}
 if(prefilled){
   const first=(q.get('name')||'').split(' ')[0];
   document.querySelector('h1.q').textContent="You're in"+(first?', '+first:'')+". Let's set up "+q.get('biz')+'.';
@@ -289,7 +297,7 @@ if(prefilled){
 }
 keep();
 if(i===0&&!prefilled)f.elements.Business.focus();
-console.assert(steps.length===9,'9 questions');
+console.assert(steps.length===6,'6 screens, the last skipped for LLC/Inc');
 </script>
 </body>
 </html>
